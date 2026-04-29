@@ -35,6 +35,11 @@ require_once DBCORE_DIR . 'includes/class-settings-page.php';
 require_once DBCORE_DIR . 'includes/class-meta-boxes.php';
 
 /* ============================================================
+   Admin Dashboard (New Unified Menu)
+   ============================================================ */
+require_once DBCORE_DIR . 'includes/class-admin-dashboard.php';
+
+/* ============================================================
    Importer Engine
    ============================================================ */
 require_once DBCORE_DIR . 'includes/importer/class-import-logger.php';
@@ -71,12 +76,10 @@ function dbcore_init() {
 	DBCORE_Shortcodes::register_all();
 	DBCORE_Ajax_Handlers::register_all();
 	DBCORE_REST_API::register_all();
-	DBCORE_Settings_Page::init();
 	DBCORE_Meta_Boxes::init();
 
-	if ( is_admin() ) {
-		DBCORE_Import_Admin_Page::init();
-	}
+	/* Admin Dashboard - Unified menu */
+	DBCORE_Admin_Dashboard::init();
 
 	load_plugin_textdomain( 'digitalbridge-core', false, dirname( DBCORE_BASENAME ) . '/languages' );
 }
