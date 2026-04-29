@@ -1,0 +1,72 @@
+<?php
+/**
+ * Template part for the navbar
+ *
+ * @package DigitalBridge
+ */
+
+$nav_items = array(
+	array( 'name' => __( 'Home', 'digitalbridge' ), 'path' => home_url( '/' ) ),
+	array( 'name' => __( 'Services', 'digitalbridge' ), 'path' => home_url( '/services' ) ),
+	array( 'name' => __( 'About', 'digitalbridge' ), 'path' => home_url( '/about' ) ),
+	array( 'name' => __( 'Resources', 'digitalbridge' ), 'path' => home_url( '/resources' ) ),
+	array( 'name' => __( 'Insights', 'digitalbridge' ), 'path' => home_url( '/insights' ) ),
+	array( 'name' => __( 'Contact', 'digitalbridge' ), 'path' => home_url( '/contact' ) ),
+);
+
+$current_url = esc_url_raw( home_url( add_query_arg( array(), $wp->request ) ) );
+?>
+<nav class="db-navbar" aria-label="<?php esc_attr_e( 'Main navigation', 'digitalbridge' ); ?>">
+	<div class="db-navbar__container">
+		<div class="db-navbar__inner">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-navbar__brand" aria-label="<?php esc_attr_e( 'DigitalBridge Home', 'digitalbridge' ); ?>">
+				<div class="db-navbar__logo">DB</div>
+				<span class="db-navbar__title"><?php bloginfo( 'name' ); ?> <span><?php echo esc_html( get_theme_mod( 'digitalbridge_brand_suffix', 'Bridge' ) ); ?></span></span>
+			</a>
+
+			<div class="db-navbar__desktop">
+				<div class="db-navbar__links">
+					<?php foreach ( $nav_items as $item ) : ?>
+						<?php $is_active = ( $current_url === $item['path'] || ( '/' === $item['path'] && is_front_page() ) ) ? ' active' : ''; ?>
+						<a href="<?php echo esc_url( $item['path'] ); ?>" class="db-navbar__link<?php echo esc_attr( $is_active ); ?>">
+							<?php echo esc_html( $item['name'] ); ?>
+						</a>
+					<?php endforeach; ?>
+				</div>
+				<div class="db-navbar__divider"></div>
+				<div class="db-navbar__actions">
+					<button type="button" class="db-navbar__theme-btn" aria-label="<?php esc_attr_e( 'Toggle dark mode', 'digitalbridge' ); ?>">
+						<svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+						<svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+					</button>
+					<a href="<?php echo esc_url( home_url( '/contact' ) ); ?>" class="db-navbar__cta"><?php esc_html_e( 'Get Started', 'digitalbridge' ); ?></a>
+				</div>
+			</div>
+
+			<div class="db-navbar__mobile-toggle">
+				<button type="button" class="db-navbar__theme-btn--mobile" aria-label="<?php esc_attr_e( 'Toggle dark mode', 'digitalbridge' ); ?>">
+					<svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+					<svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+				</button>
+				<button type="button" class="db-navbar__hamburger" aria-label="<?php esc_attr_e( 'Toggle menu', 'digitalbridge' ); ?>" aria-expanded="false">
+					<svg class="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+					<svg class="menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="db-navbar__mobile-menu" id="mobile-menu">
+		<div class="glass-card">
+			<?php foreach ( $nav_items as $item ) : ?>
+				<?php $is_active = ( $current_url === $item['path'] || ( '/' === $item['path'] && is_front_page() ) ) ? ' active' : ''; ?>
+				<a href="<?php echo esc_url( $item['path'] ); ?>" class="db-navbar__mobile-link<?php echo esc_attr( $is_active ); ?>">
+					<?php echo esc_html( $item['name'] ); ?>
+				</a>
+			<?php endforeach; ?>
+			<div class="db-navbar__mobile-cta">
+				<a href="<?php echo esc_url( home_url( '/contact' ) ); ?>" class="pill-button"><?php esc_html_e( 'Partner', 'digitalbridge' ); ?></a>
+			</div>
+		</div>
+	</div>
+</nav>

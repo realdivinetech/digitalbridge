@@ -1,0 +1,263 @@
+<?php
+/**
+ * Content Importer (Orchestrator)
+ * Coordinates the full import process using the manifest file.
+ * Executes import steps in the correct dependency order.
+ *
+ * @package DigitalBridge Core
+ */
+class DBCORE_Content_Importer {
+	private $manifest;
+	private $media_importer;
+	private $style_mapper;
+	private $page_generator;
+	private $cpt_importer;
+	private $sample_content_importer;
+	private $nav_menu_importer;
+
+	/**
+	 * Load manifest from plugin assets.
+	 */
+	public static function get_manifest() {
+		$manifest_path = DBCORE_DIR . 'assets/importer-manifest.json';
+		if ( ! file_exists( $manifest_path ) ) {
+			DBCORE_Import_Logger::error( 'Import manifest not found: ' . $manifest_path );
+			return array();
+		}
+
+		$raw = file_get_contents( $manifest_path );
+		$decoded = json_decode( $raw, true );
+
+		if ( json_last_error() !== JSON_ERROR_NONE ) {
+			DBCORE_Import_Logger::error( sprintf( 'Invalid manifest JSON: %s', json_last_error_msg() ) );
+			return array();
+		}
+
+		return $decoded;
+	}
+
+	/**
+	 * Initialize all importer instances.
+	 */
+	private function init() {
+		DBCORE_Import_Logger::init();
+
+		$this->manifest = self::get_manifest();
+		if ( empty( $this->manifest ) ) {
+			return false;
+		}
+
+		$this->media_importer = new DBCORE_Media_Importer();
+		$this->style_mapper = new DBCORE_Style_Mapper();
+		$this->page_generator = new DBCORE_Page_Generator();
+		$this->cpt_importer = new DBCORE_CPT_Importer( $this->media_importer );
+		$this->sample_content_importer = new DBCORE_Sample_Content_Importer( $this->media_importer );
+		$this->nav_menu_importer = new DBCORE_Nav_Menu_Importer();
+
+		return true;
+	}
+
+	/**
+	 * Execute the full import process.
+	 */
+	public function run( $steps = array() ) {
+		if ( ! $this->init() ) {
+			return array( 'success' => false, 'message' => 'Failed to load manifest.' );
+		}
+
+		/* Default import order (respects dependencies) */
+		if ( empty( $steps ) ) {
+			$steps = array( 'media', 'styles', 'pages', 'cpt', 'sample_content', 'menus' );
+		}
+
+		foreach ( $steps as $step ) {
+			DBCORE_Import_Logger::info( sprintf( '--- Starting step: %s ---', $step ) );
+
+			switch ( $step ) {
+				case 'media':
+					$this->import_media();
+					break;
+				case 'styles':
+					$this->import_styles();
+					break;
+				case 'pages':
+					$this->import_pages();
+					break;
+				case 'cpt':
+					$this->import_cpt();
+					break;
+				case 'sample_content':
+					$this->import_sample_content();
+					break;
+				case 'menus':
+					$this->import_menus();
+					break;
+				default:
+					DBCORE_Import_Logger::warning( sprintf( 'Unknown import step: %s', $step ) );
+			}
+		}
+
+		$summary = DBCORE_Import_Logger::get_summary();
+		$summary['steps_completed'] = $steps;
+
+		$error = DBCORE_Import_Logger::get_last_error();
+
+		return array(
+			'success' => (bool) ! $error,
+			'summary' => $summary,
+			'logs'    => DBCORE_Import_Logger::get_logs(),
+		);
+	}
+
+	/**
+	 * Step: Import media assets.
+	 */
+	private function import_media() {
+		if ( empty( $this->manifest['media'] ) ) {
+			DBCORE_Import_Logger::info( 'No media assets in manifest.' );
+			return;
+		}
+
+		$ids = $this->media_importer->import_batch( $this->manifest['media'] );
+		DBCORE_Import_Logger::success( sprintf( 'Media import complete: %d imported.', $this->media_importer->get_imported_count() ) );
+	}
+
+	/**
+	 * Step: Import styles/theme_mods.
+	 */
+	private function import_styles() {
+		if ( empty( $this->manifest['styles'] ) ) {
+			DBCORE_Import_Logger::info( 'No styles in manifest.' );
+			return;
+		}
+
+		$this->style_mapper->apply( $this->manifest['styles'] );
+	}
+
+	/**
+	 * Step: Import pages.
+	 */
+	private function import_pages() {
+		if ( empty( $this->manifest['pages'] ) ) {
+			DBCORE_Import_Logger::info( 'No pages in manifest.' );
+			return;
+		}
+
+		$page_ids = $this->page_generator->generate_pages( $this->manifest['pages'] );
+		DBCORE_Import_Logger::info( sprintf( 'Page IDs: %s', wp_json_encode( $page_ids ) ) );
+	}
+
+	/**
+	 * Step: Import custom post types.
+	 */
+	private function import_cpt() {
+		if ( empty( $this->manifest['custom_post_types'] ) ) {
+			DBCORE_Import_Logger::info( 'No CPT data in manifest.' );
+			return;
+		}
+
+		$this->cpt_importer->import_all( $this->manifest['custom_post_types'] );
+	}
+
+	/**
+	 * Step: Import sample blog posts.
+	 */
+	private function import_sample_content() {
+		if ( empty( $this->manifest['sample_posts'] ) ) {
+			DBCORE_Import_Logger::info( 'No sample content in manifest.' );
+			return;
+		}
+
+		$this->sample_content_importer->import_posts( $this->manifest['sample_posts'] );
+
+		/* Apply reading settings */
+		if ( ! empty( $this->manifest['settings'] ) ) {
+			$this->sample_content_importer->apply_reading_settings( $this->manifest['settings'] );
+		}
+	}
+
+	/**
+	 * Step: Import navigation menus.
+	 */
+	private function import_menus() {
+		if ( empty( $this->manifest['navigation'] ) ) {
+			DBCORE_Import_Logger::info( 'No navigation data in manifest.' );
+			return;
+		}
+
+		/* Transform manifest navigation into menu importer format */
+		$menus = array();
+
+		foreach ( $this->manifest['navigation'] as $location => $items ) {
+			if ( ! is_array( $items ) ) {
+				continue;
+			}
+
+			$menu_name = ucfirst( str_replace( '_', ' ', $location ) ) . ' Menu';
+
+			$menus[ $menu_name ] = array(
+				'theme_location' => $location,
+				'items'          => $this->transform_nav_items( $items ),
+			);
+		}
+
+		$this->nav_menu_importer->import_menus( $menus );
+	}
+
+	/**
+	 * Transform manifest nav items into menu item format.
+	 */
+	private function transform_nav_items( $items ) {
+		$transformed = array();
+
+		foreach ( $items as $item ) {
+			$transformed_item = array(
+				'label' => $item['label'] ?? '',
+				'url'   => $item['url'] ?? '#',
+			);
+
+			/* Determine if it's an internal page link */
+			if ( ! empty( $item['type'] ) && in_array( $item['type'], array( 'page', 'home' ), true ) ) {
+				$slug = trim( $item['url'], '/' );
+				if ( 'home' === $item['type'] || empty( $slug ) ) {
+					$transformed_item['page_slug'] = 'home';
+				} else {
+					$transformed_item['page_slug'] = $slug;
+				}
+			}
+
+			/* Handle children if present */
+			if ( ! empty( $item['children'] ) && is_array( $item['children'] ) ) {
+				$transformed_item['children'] = $this->transform_nav_items( $item['children'] );
+			}
+
+			$transformed[] = $transformed_item;
+		}
+
+		return $transformed;
+	}
+
+	/**
+	 * Get the current manifest for preview purposes.
+	 */
+	public function get_manifest_preview() {
+		if ( empty( $this->manifest ) ) {
+			$this->manifest = self::get_manifest();
+		}
+
+		$menu_names = array();
+		if ( ! empty( $this->manifest['navigation'] ) && is_array( $this->manifest['navigation'] ) ) {
+			foreach ( $this->manifest['navigation'] as $key => $items ) {
+				$menu_names[] = ucfirst( str_replace( '_', ' ', $key ) );
+			}
+		}
+
+		return array(
+			'version'     => $this->manifest['version'] ?? 'unknown',
+			'pages'       => ! empty( $this->manifest['pages'] ) ? count( $this->manifest['pages'] ) : 0,
+			'cpt_types'   => ! empty( $this->manifest['custom_post_types'] ) ? array_keys( $this->manifest['custom_post_types'] ) : array(),
+			'media_count' => ! empty( $this->manifest['media'] ) ? count( $this->manifest['media'] ) : 0,
+			'menus'       => $menu_names,
+		);
+	}
+}

@@ -1,0 +1,71 @@
+<?php
+/**
+ * Featured Books Section Template Part (from CPT)
+ *
+ * @package DigitalBridge
+ */
+
+$books = new WP_Query( array(
+	'post_type'      => 'db_book',
+	'posts_per_page' => 3,
+	'post_status'    => 'publish',
+) );
+
+$section_label = get_theme_mod( 'digitalbridge_books_caption', __( 'Media Catalog', 'digitalbridge' ) );
+$section_heading = get_theme_mod( 'digitalbridge_books_heading', __( 'Featured <span style="color:var(--color-primary);font-style:italic;">Publications.</span>', 'digitalbridge' ) );
+$browse_text = get_theme_mod( 'digitalbridge_books_link', __( 'Browse All Media', 'digitalbridge' ) );
+
+$default_images = array(
+	'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=600',
+	'https://images.unsplash.com/photo-1497633762265-9a177c809852?auto=format&fit=crop&q=80&w=600',
+	'https://images.unsplash.com/photo-1566121316354-91b3563a2fa8?auto=format&fit=crop&q=80&w=600',
+);
+?>
+<section class="db-books">
+	<div class="db-container">
+		<div class="db-books__header">
+			<div>
+				<span class="caption-mono animate-on-scroll animate-fade-in-right"><?php echo esc_html( $section_label ); ?></span>
+				<h2 class="db-books__title animate-on-scroll animate-fade-in-up animate-delay-100"><?php echo wp_kses_post( $section_heading ); ?></h2>
+			</div>
+			<a href="<?php echo esc_url( home_url( '/services' ) ); ?>" class="db-books__link animate-on-scroll animate-fade-in animate-delay-200">
+				<?php echo esc_html( $browse_text ); ?>
+				<span class="db-books__link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+			</a>
+		</div>
+
+		<?php if ( $books->have_posts() ) : ?>
+			<div class="db-books__grid">
+				<?php
+				$i = 0;
+				while ( $books->have_posts() ) : $books->the_post();
+					$cat = get_post_meta( get_the_ID(), '_db_book_category', true ) ?: get_the_excerpt();
+					$id  = get_post_meta( get_the_ID(), '_db_book_id', true ) ?: 'DB-' . str_pad( $i + 1, 3, '0', STR_PAD_LEFT );
+					$vol = get_post_meta( get_the_ID(), '_db_book_vol', true ) ?: '';
+					$image = has_post_thumbnail() ? get_the_post_thumbnail_url( get_the_ID(), 'db-book' ) : $default_images[ $i % count( $default_images ) ];
+					?>
+					<div class="db-books__card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
+						<div class="db-books__card-image-wrapper">
+							<img src="<?php echo esc_url( $image ); ?>" alt="<?php the_title_attribute(); ?>" class="db-books__card-image">
+							<div class="db-books__card-gradient"></div>
+							<div class="db-books__card-badge"><div class="db-books__card-badge-dot"></div></div>
+							<div class="db-books__card-content">
+								<div class="db-books__card-category"><?php echo esc_html( $cat ); ?></div>
+								<h3 class="db-books__card-title"><?php the_title(); ?></h3>
+								<div class="db-books__card-meta">
+									<?php if ( $vol ) : ?><span class="db-books__card-vol"><?php echo esc_html( $vol ); ?></span><?php endif; ?>
+									<div class="db-books__card-meta-line"></div>
+									<span class="db-books__card-id"><?php echo esc_html( $id ); ?></span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<?php
+					$i++;
+				endwhile;
+				wp_reset_postdata();
+				?>
+			</div>
+		<?php endif; ?>
+	</div>
+</section>

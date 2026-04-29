@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #EE6C4D;
+  --color-dark: #0D0D0D;
+  --color-light: #F8F9FA;
+  --color-gray: #B8B8B8;
+  --color-white: #FFFFFF;
+  --color-secondary: #293241; 
+
+  --color-brand-terracotta: var(--color-primary);
+  --color-brand-charcoal: var(--color-dark);
+  --color-brand-off-white: var(--color-light);
+  --color-brand-gray: var(--color-gray);
+
+  --shadow-premium: 0 10px 40px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 30px rgba(238, 108, 77, 0.25);
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-light text-dark dark:bg-dark dark:text-gray-100 transition-colors duration-500 font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ffilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-size: 100px 100px;
+    background-repeat: repeat;
+    background-attachment: fixed;
+    mix-blend-mode: normal;
+    opacity: 0.99;
+  }
+  body::after {
+    content: "";
+    @apply fixed inset-0 pointer-events-none z-[100] opacity-[0.01] dark:opacity-[0.02];
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 1) 2px,
+      rgba(0, 0, 0, 1) 4px
+    );
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark/10 dark:bg-white/10 rounded-full hover:bg-primary/40 transition-colors;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.pill-button {
+  @apply px-9 py-4 rounded-full font-bold transition-all duration-500 active:scale-95 relative overflow-hidden flex items-center justify-center gap-2;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+}
+
+.pill-button:hover {
+  @apply -translate-y-0.5 shadow-xl;
+}
+
+.glass-card {
+  @apply bg-white/60 dark:bg-dark/40 backdrop-blur-2xl border border-white/40 dark:border-white/5 shadow-premium transition-all duration-500 will-change-[transform,opacity];
+}
+
+.glow-hover {
+  @apply transition-all duration-500;
+}
+.glow-hover:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+.heading-xl {
+  @apply font-display text-6xl md:text-8xl lg:text-[112px] font-bold tracking-tighter leading-[0.85] text-balance;
+}
+
+.heading-lg {
+  @apply font-display text-5xl md:text-7xl font-bold tracking-tighter leading-[0.92] text-balance;
+}
+
+.caption-mono {
+  @apply font-mono text-[9px] font-bold uppercase tracking-[0.45em] mb-4 block;
+}
+
+.bento-grid {
+  @apply grid grid-cols-1 md:grid-cols-12 gap-5 auto-rows-[250px];
+}
+
+.bento-item {
+  @apply relative overflow-hidden rounded-[2.8rem] bg-white/40 dark:bg-white/5 border border-black/5 dark:border-white/5 p-8 transition-all duration-700 hover:shadow-2xl hover:-translate-y-2 will-change-transform;
+}
+
