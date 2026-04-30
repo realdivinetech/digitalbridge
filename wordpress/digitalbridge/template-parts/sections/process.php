@@ -32,9 +32,9 @@ $default_images = array(
 		<div class="db-process__header">
 			<div>
 				<span class="caption-mono animate-on-scroll animate-fade-in-right"><?php echo esc_html( $section_label ); ?></span>
-				<h2 class="db-process__title animate-on-scroll animate-fade-in-up animate-delay-100"><?php echo wp_kses_post( $section_heading ); ?></h2>
+				<h2 class="heading-lg animate-on-scroll animate-fade-in-up animate-delay-100"><?php echo wp_kses_post( $section_heading ); ?></h2>
 			</div>
-			<p class="db-process__desc animate-on-scroll animate-fade-in animate-delay-300"><?php echo esc_html( $section_desc ); ?></p>
+			<p class="text-lg text-gray dark:text-white/60 font-medium leading-relaxed transition-colors animate-on-scroll animate-fade-in animate-delay-300"><?php echo esc_html( $section_desc ); ?></p>
 		</div>
 
 		<div class="db-process__timeline">

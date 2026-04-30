@@ -22,8 +22,8 @@ $view_all_text = get_theme_mod( 'digitalbridge_blog_link', __( 'View All Article
 	<div class="db-container">
 		<div class="db-blog-preview__header">
 			<div>
-				<h2 class="db-blog-preview__title animate-on-scroll animate-fade-in-up"><?php echo esc_html( $section_title ); ?></h2>
-				<p class="db-blog-preview__desc animate-on-scroll animate-fade-in-up animate-delay-100"><?php echo esc_html( $section_desc ); ?></p>
+				<h2 class="font-display text-5xl font-bold text-dark dark:text-white mb-4 tracking-tight transition-colors animate-on-scroll animate-fade-in-up"><?php echo esc_html( $section_title ); ?></h2>
+				<p class="text-dark/60 dark:text-white/60 max-w-md font-medium transition-colors animate-on-scroll animate-fade-in-up animate-delay-100"><?php echo esc_html( $section_desc ); ?></p>
 			</div>
 			<a href="<?php echo esc_url( home_url( '/insights' ) ); ?>" class="db-blog-preview__link animate-on-scroll animate-fade-in animate-delay-200"><?php echo esc_html( $view_all_text ); ?></a>
 		</div>

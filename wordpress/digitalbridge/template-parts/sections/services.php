@@ -44,9 +44,9 @@ $default_images = array(
 		<div class="db-services__header">
 			<div class="db-services__header-text">
 				<span class="caption-mono animate-on-scroll animate-fade-in-right"><?php echo esc_html( $section_caption ); ?></span>
-				<h2 class="db-services__subtitle animate-on-scroll animate-fade-in-up animate-delay-100"><?php echo wp_kses_post( $section_heading ); ?></h2>
+				<h2 class="heading-lg animate-on-scroll animate-fade-in-up animate-delay-100"><?php echo wp_kses_post( $section_heading ); ?></h2>
 			</div>
-			<p class="db-services__tagline animate-on-scroll animate-fade-in animate-delay-400"><?php echo esc_html( $section_tagline ); ?></p>
+			<p class="caption-mono animate-on-scroll animate-fade-in animate-delay-400"><?php echo esc_html( $section_tagline ); ?></p>
 		</div>
 
 		<div class="db-services__bento">

@@ -48,8 +48,8 @@ $default_testimonials = array(
 		<div class="db-testimonials__grid">
 			<div class="db-testimonials__sidebar animate-on-scroll animate-fade-in-left">
 				<span class="caption-mono"><?php echo esc_html( $section_label ); ?></span>
-				<h2 class="db-testimonials__title"><?php echo wp_kses_post( $section_title ); ?></h2>
-				<p class="db-testimonials__subtitle"><?php echo esc_html( $section_subtitle ); ?></p>
+				<h2 class="heading-lg"><?php echo wp_kses_post( $section_title ); ?></h2>
+				<p class="text-gray dark:text-white/40 font-medium mb-10"><?php echo esc_html( $section_subtitle ); ?></p>
 				<div class="db-testimonials__dots" role="tablist">
 					<?php
 					$count = ! empty( $testimonials ) ? count( $testimonials ) : count( $default_testimonials );

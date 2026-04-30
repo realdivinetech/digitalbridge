@@ -46,10 +46,10 @@ $default_descs = array(
 						<div class="db-stats__icon">
 							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
 						</div>
-						<div class="db-stats__number">
+						<div class="stat-number">
 							<span class="stat-counter" data-value="<?php echo esc_attr( $value ); ?>" data-suffix="<?php echo esc_attr( $suffix ); ?>">0</span>
 						</div>
-						<p class="db-stats__label"><?php echo esc_html( get_the_title() ); ?></p>
+						<p class="stat-label"><?php echo esc_html( get_the_title() ); ?></p>
 						<p class="db-stats__desc"><?php echo esc_html( $desc ); ?></p>
 					</div>
 					<?php
