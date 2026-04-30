@@ -31,6 +31,9 @@ class DBCORE_Admin_Dashboard {
 	}
 
 	public static function sanitize_settings( $input ) {
+		if ( ! is_array( $input ) ) {
+			return get_option( 'dbcore_settings', array() );
+		}
 		$sanitized = array();
 		$sanitized['api_key']       = sanitize_text_field( $input['api_key'] ?? '' );
 		$sanitized['default_email'] = sanitize_email( $input['default_email'] ?? get_option( 'admin_email' ) );
@@ -38,6 +41,9 @@ class DBCORE_Admin_Dashboard {
 	}
 
 	public static function sanitize_theme_options( $input ) {
+		if ( ! is_array( $input ) ) {
+			return get_option( 'dbcore_theme_options', array() );
+		}
 		$sanitized = array();
 		$sanitized['preset']            = sanitize_text_field( $input['preset'] ?? 'default' );
 		$sanitized['enable_animations'] = isset( $input['enable_animations'] ) ? 1 : 0;
@@ -993,6 +999,11 @@ class DBCORE_Admin_Dashboard {
 				'logs'    => $result['logs'] ?? array(),
 				'summary' => $result['summary'] ?? array(),
 			);
+
+			if ( isset( $result['extra'] ) && isset( $result['extra']['has_more'] ) && $result['extra']['has_more'] ) {
+				$step_results[ $step ]['has_more'] = true;
+				$step_results[ $step ]['total']    = $result['extra']['total'] ?? 0;
+			}
 
 			if ( ! $result['success'] ) {
 				DBCORE_Import_Logger::warning( sprintf( 'Step "%s" completed with errors.', $step ) );

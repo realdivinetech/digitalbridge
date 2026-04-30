@@ -3,25 +3,39 @@
     'use strict';
 
     $(document).ready(function() {
-        var $btn = $('#dbcore-import-btn');
-        if (!$btn.length) {
-            return;
-        }
         if (typeof dbcore_import === 'undefined') {
             console.error('DigitalBridge Import: dbcore_import not defined. Check wp_localize_script.');
             return;
         }
 
+        var currentStep = 0;
+        var hasError = false;
+        var mediaBatchSize = 5;
+
+        var $body = $(document.body);
+        var $btn = $('#dbcore-import-btn');
         var $log = $('#dbcore-import-log');
         var $progress = $('#dbcore-import-progress .dbcore-progress-bar__inner');
         var $summary = $('#dbcore-import-summary');
         var $steps = $('.dbcore-step');
         var totalSteps = $steps.length;
-        var currentStep = 0;
-        var hasError = false;
-        var mediaBatchSize = 5; // Process 5 images at a time
+
+        if (!$btn.length) {
+            console.warn('DigitalBridge Import: Import button not found on DOM ready. Panel may be loaded via AJAX.');
+        }
+
+        function refreshSelectors() {
+            $btn = $('#dbcore-import-btn');
+            $log = $('#dbcore-import-log');
+            $progress = $('#dbcore-import-progress .dbcore-progress-bar__inner');
+            $summary = $('#dbcore-import-summary');
+            $steps = $('.dbcore-step');
+            if (!$btn || !$btn.length) return;
+            totalSteps = $steps.length;
+        }
 
         function addLog(type, message, time) {
+            if (!$log || !$log.length) return;
             $log.find('.dbcore-log-placeholder').remove();
             var timeStr = time ? '[' + time.toFixed(2) + 's] ' : '';
             var icon = type === 'success' ? 'yes-alt' : type === 'error' ? 'dismiss' : 'info-outline';
@@ -35,6 +49,7 @@
         }
 
         function addSummary(summary) {
+            if (!$summary || !$summary.length) return;
             var hasErrors = hasError || summary.error > 0;
             var cls = 'dbcore-import-summary' + (hasErrors ? ' has-errors' : ' is-success');
             var title = hasErrors ? 'Import Complete (with errors)' : 'Import Complete';
@@ -51,6 +66,7 @@
         }
 
         function updateStepStatus(stepName, status) {
+            if (!$steps || !$steps.length) return;
             var $step = $steps.filter('[data-step="' + stepName + '"]');
             $step.removeClass('pending running success error').addClass(status);
             var label = status.charAt(0).toUpperCase() + status.slice(1);
@@ -58,18 +74,21 @@
         }
 
         function updateProgress() {
+            if (!$progress || !$progress.length) return;
             var pct = Math.round((currentStep / totalSteps) * 100);
             $progress.css('width', pct + '%');
         }
 
         function runImportSteps(steps, index, offset) {
             if (index >= steps.length) {
-                if (hasError) {
-                    $btn.prop('disabled', false).html('<span class="dashicons dashicons-warning"></span> Complete with Errors');
-                } else {
-                    $btn.prop('disabled', false).html('<span class="dashicons dashicons-yes-alt"></span> Import Complete');
+                if ($btn && $btn.length) {
+                    if (hasError) {
+                        $btn.prop('disabled', false).html('<span class="dashicons dashicons-warning"></span> Complete with Errors');
+                    } else {
+                        $btn.prop('disabled', false).html('<span class="dashicons dashicons-yes-alt"></span> Import Complete');
+                    }
                 }
-                $progress.css('width', '100%');
+                if ($progress && $progress.length) $progress.css('width', '100%');
                 addLog('info', '=== Import finished ===');
                 return;
             }
@@ -77,7 +96,6 @@
             var step = steps[index];
             offset = offset || 0;
 
-            // Update UI only on first chunk of a step
             if (offset === 0) {
                 currentStep = index + 1;
                 updateProgress();
@@ -91,7 +109,6 @@
                 steps: [step]
             };
 
-            // Add chunking params for media step
             if (step === 'media') {
                 ajaxData.offset = offset;
                 ajaxData.limit = mediaBatchSize;
@@ -113,23 +130,10 @@
                             addSummary(response.data.summary);
                         }
 
-                        // Check if we need more chunks for media
-                        if (step === 'media' && response.data.steps && response.data.steps.media) {
-                            var mediaResult = response.data.steps.media;
-                            // If we imported anything in this chunk, try the next chunk
-                            // The PHP side will return success:true even if chunk is smaller than limit
-                            // We use a simple heuristic: if logs contain "Processing media chunk", keep going
-                            // Better: PHP could return 'has_more'
-                            var logText = JSON.stringify(response.data.logs);
-                            if (logText.indexOf('Processing media chunk') !== -1 && logText.indexOf('total') !== -1) {
-                                var nextOffset = offset + mediaBatchSize;
-                                // Extract total from log if possible to be precise
-                                var totalMatch = logText.match(/of (\d+) total/);
-                                if (totalMatch && nextOffset < parseInt(totalMatch[1])) {
-                                    runImportSteps(steps, index, nextOffset);
-                                    return;
-                                }
-                            }
+                        if (step === 'media' && response.data?.steps?.media?.has_more === true) {
+                            var nextOffset = offset + mediaBatchSize;
+                            runImportSteps(steps, index, nextOffset);
+                            return;
                         }
 
                         updateStepStatus(step, 'success');
@@ -156,10 +160,12 @@
             });
         }
 
-        $btn.on('click', function() {
+        $body.on('click', '#dbcore-import-btn', function() {
             if (!confirm(dbcore_import.strings.confirm)) {
                 return;
             }
+
+            refreshSelectors();
             hasError = false;
             $btn.prop('disabled', true).html('<span class="dashicons dashicons-update spin"></span> ' + dbcore_import.strings.running);
             $log.empty();

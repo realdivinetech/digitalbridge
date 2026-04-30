@@ -118,9 +118,10 @@ class DBCORE_Content_Importer {
 		foreach ( $steps as $step ) {
 			DBCORE_Import_Logger::info( sprintf( '--- Starting step: %s ---', $step ) );
 
+			$step_extra = array();
 			switch ( $step ) {
 				case 'media':
-					$this->import_media( $args );
+					$step_extra = $this->import_media( $args );
 					break;
 				case 'styles':
 					$this->import_styles();
@@ -148,17 +149,23 @@ class DBCORE_Content_Importer {
 
 		$error = DBCORE_Import_Logger::get_last_error();
 
-		return array(
+		$result = array(
 			'success' => (bool) ! $error,
 			'summary' => $summary,
 			'logs'    => DBCORE_Import_Logger::get_logs(),
 		);
+
+		if ( ! empty( $step_extra ) ) {
+			$result['extra'] = $step_extra;
+		}
+
+		return $result;
 	}
 
 	/**
 	 * Step: Import media assets.
 	 */
-    private function import_media( $args = array() ) {
+    private function import_media( $args = array() ): array {
 		// Collect media URLs from pages, posts, and CPTs
 		$media_urls = array();
 
@@ -220,9 +227,13 @@ class DBCORE_Content_Importer {
 
 		// Implement chunking if offset/limit are provided
 		$total_media = count( $media_urls );
+		$has_more  = false;
 		if ( isset( $args['offset'] ) && isset( $args['limit'] ) ) {
-			$media_urls = array_slice( $media_urls, (int) $args['offset'], (int) $args['limit'] );
-			DBCORE_Import_Logger::info( sprintf( 'Processing media chunk: %d to %d (of %d total)', $args['offset'], $args['offset'] + count( $media_urls ), $total_media ) );
+			$offset = (int) $args['offset'];
+			$limit  = (int) $args['limit'];
+			$has_more = ( $offset + $limit < $total_media );
+			$media_urls = array_slice( $media_urls, $offset, $limit );
+			DBCORE_Import_Logger::info( sprintf( 'Processing media chunk: %d to %d (of %d total)', $offset, $offset + count( $media_urls ), $total_media ) );
 		}
 
         $ids = $this->media_importer->import_batch( $media_urls );
@@ -234,6 +245,8 @@ class DBCORE_Content_Importer {
         $imported = $this->media_importer->get_imported_count();
         $skipped  = $this->media_importer->get_skipped_count();
         DBCORE_Import_Logger::success( sprintf( 'Media import complete: %d imported, %d skipped.', $imported, $skipped ) );
+
+        return array( 'has_more' => $has_more, 'total' => $total_media );
     }
 
 	/**
