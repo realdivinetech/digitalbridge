@@ -98,6 +98,13 @@ class DBCORE_Page_Generator {
 			'template-insights.php' => 'page-insights.php',
 			'template-resources.php'=> 'page-resources.php',
 			'template-contact.php'  => 'page-contact.php',
+			/* Also map standard names from manifest */
+			'front-page.php'        => 'front-page.php',
+			'page-about.php'        => 'page-about.php',
+			'page-services.php'     => 'page-services.php',
+			'page-insights.php'     => 'page-insights.php',
+			'page-resources.php'    => 'page-resources.php',
+			'page-contact.php'      => 'page-contact.php',
 		);
 
 		if ( isset( $template_map[ $template_name ] ) ) {

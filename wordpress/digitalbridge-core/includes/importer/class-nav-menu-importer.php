@@ -31,7 +31,16 @@ class DBCORE_Nav_Menu_Importer {
 		$existing = wp_get_nav_menu_object( $menu_name );
 		if ( $existing ) {
 			$menu_id = $existing->term_id;
-			DBCORE_Import_Logger::info( sprintf( 'Menu already exists: %s (ID: %d)', $menu_name, $menu_id ) );
+			DBCORE_Import_Logger::info( sprintf( 'Menu already exists: %s (ID: %d). Clearing existing items for update.', $menu_name, $menu_id ) );
+			
+			/* Clear existing items to prevent duplicates on re-import */
+			$existing_items = wp_get_nav_menu_items( $menu_id );
+			if ( $existing_items ) {
+				foreach ( $existing_items as $item ) {
+					wp_delete_post( $item->ID, true );
+				}
+			}
+			
 			$this->skipped_count++;
 		} else {
 			$menu_id = wp_create_nav_menu( $menu_name );

@@ -10,7 +10,6 @@ class DBCORE_Admin_Dashboard {
 
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'register_menu' ) );
-		add_action( 'admin_menu', array( __CLASS__, 'ensure_menu' ), 0 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 		add_action( 'admin_post_dbcore_apply_preset', array( __CLASS__, 'apply_preset' ) );
@@ -56,7 +55,7 @@ class DBCORE_Admin_Dashboard {
 			self::$menu_slug,
 			array( __CLASS__, 'render_dashboard' ),
 			'dashicons-building',
-			31
+			30
 		);
 	}
 
@@ -835,10 +834,14 @@ class DBCORE_Admin_Dashboard {
 
 		$requested_steps = $steps;
 		$step_results = array();
+		$import_args = array(
+			'offset' => isset( $_POST['offset'] ) ? (int) $_POST['offset'] : 0,
+			'limit'  => isset( $_POST['limit'] ) ? (int) $_POST['limit'] : 0,
+		);
 
 		foreach ( $steps as $step ) {
 			$single_importer = new DBCORE_Content_Importer();
-			$result = $single_importer->run( array( $step ) );
+			$result = $single_importer->run( array( $step ), $import_args );
 
 			$step_results[ $step ] = array(
 				'success' => $result['success'],
@@ -894,23 +897,5 @@ class DBCORE_Admin_Dashboard {
 			),
 			'steps'     => $step_results,
 		) );
-	}
-
-	/**
-	 * Ensure the DigitalBridge admin menu exists.
-	 * Acts as a safeguard if the menu is missing due to load-order quirks.
-	 */
-	public static function ensure_menu() {
-		global $menu;
-		$exists = false;
-		foreach ( $menu as $m ) {
-			if ( isset( $m[2] ) && $m[2] === self::$menu_slug ) {
-				$exists = true;
-				break;
-			}
-		}
-		if ( ! $exists ) {
-			self::register_menu();
-		}
 	}
 }

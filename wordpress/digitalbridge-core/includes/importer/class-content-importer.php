@@ -84,7 +84,7 @@ class DBCORE_Content_Importer {
 			DBCORE_Import_Logger::warning( 'Manifest missing version key.' );
 		}
 
-		$known_sections = array( 'media', 'pages', 'custom_post_types', 'navigation', 'styles', 'sample_posts', 'settings' );
+		$known_sections = array( 'pages', 'posts', 'customizer', 'nav_menus', 'cpts' );
 		$found = array_intersect( array_keys( $manifest ), $known_sections );
 
 		if ( empty( $found ) ) {
@@ -105,7 +105,7 @@ class DBCORE_Content_Importer {
 	/**
 	 * Execute the full import process.
 	 */
-	public function run( $steps = array() ) {
+	public function run( $steps = array(), $args = array() ) {
 		if ( ! $this->init() ) {
 			return array( 'success' => false, 'message' => 'Failed to load manifest.' );
 		}
@@ -120,7 +120,7 @@ class DBCORE_Content_Importer {
 
 			switch ( $step ) {
 				case 'media':
-					$this->import_media();
+					$this->import_media( $args );
 					break;
 				case 'styles':
 					$this->import_styles();
@@ -157,7 +157,7 @@ class DBCORE_Content_Importer {
 	/**
 	 * Step: Import media assets.
 	 */
-    private function import_media() {
+    private function import_media( $args = array() ) {
 		// Collect media URLs from pages, posts, and CPTs
 		$media_urls = array();
 
@@ -209,7 +209,18 @@ class DBCORE_Content_Importer {
 		// Remove duplicates
 		$media_urls = array_unique( $media_urls );
 
+		// Implement chunking if offset/limit are provided
+		$total_media = count( $media_urls );
+		if ( isset( $args['offset'] ) && isset( $args['limit'] ) ) {
+			$media_urls = array_slice( $media_urls, (int) $args['offset'], (int) $args['limit'] );
+			DBCORE_Import_Logger::info( sprintf( 'Processing media chunk: %d to %d (of %d total)', $args['offset'], $args['offset'] + count( $media_urls ), $total_media ) );
+		}
+
         $ids = $this->media_importer->import_batch( $media_urls );
+        
+        // Persist the media map once after the batch
+        $this->media_importer->persist();
+        
         // Log a detailed summary, including imported and skipped media
         $imported = $this->media_importer->get_imported_count();
         $skipped  = $this->media_importer->get_skipped_count();
@@ -299,15 +310,19 @@ class DBCORE_Content_Importer {
 		$transformed = array();
 
 		foreach ( $items as $item ) {
+			/* Manifest uses 'title' and 'url' */
+			$label = $item['title'] ?? $item['label'] ?? '';
+			$url   = $item['url'] ?? '#';
+
 			$transformed_item = array(
-				'label' => $item['label'] ?? '',
-				'url'   => $item['url'] ?? '#',
+				'label' => $label,
+				'url'   => $url,
 			);
 
-			/* Determine if it's an internal page link */
-			if ( ! empty( $item['type'] ) && in_array( $item['type'], array( 'page', 'home' ), true ) ) {
-				$slug = trim( $item['url'], '/' );
-				if ( 'home' === $item['type'] || empty( $slug ) ) {
+			/* Determine if it's an internal page link by checking if URL starts with / */
+			if ( strpos( $url, '/' ) === 0 ) {
+				$slug = trim( $url, '/' );
+				if ( empty( $slug ) ) {
 					$transformed_item['page_slug'] = 'home';
 				} else {
 					$transformed_item['page_slug'] = $slug;
@@ -334,16 +349,16 @@ class DBCORE_Content_Importer {
 		}
 
 		$menu_names = array();
-		if ( ! empty( $this->manifest['navigation'] ) && is_array( $this->manifest['navigation'] ) ) {
-			foreach ( $this->manifest['navigation'] as $key => $items ) {
+		if ( ! empty( $this->manifest['nav_menus'] ) && is_array( $this->manifest['nav_menus'] ) ) {
+			foreach ( $this->manifest['nav_menus'] as $key => $items ) {
 				$menu_names[] = ucfirst( str_replace( '_', ' ', $key ) );
 			}
 		}
 
 		return array(
-			'version'     => $this->manifest['version'] ?? 'unknown',
+			'version'     => $this->manifest['version'] ?? '1.0.0',
 			'pages'       => ! empty( $this->manifest['pages'] ) ? count( $this->manifest['pages'] ) : 0,
-			'cpt_types'   => ! empty( $this->manifest['custom_post_types'] ) ? array_keys( $this->manifest['custom_post_types'] ) : array(),
+			'cpt_types'   => ! empty( $this->manifest['cpts'] ) ? array_keys( $this->manifest['cpts'] ) : array(),
 			'media_count' => ! empty( $this->manifest['media'] ) ? count( $this->manifest['media'] ) : 0,
 			'menus'       => $menu_names,
 		);

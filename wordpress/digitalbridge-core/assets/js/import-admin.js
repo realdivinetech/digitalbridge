@@ -19,6 +19,7 @@
         var totalSteps = $steps.length;
         var currentStep = 0;
         var hasError = false;
+        var mediaBatchSize = 5; // Process 5 images at a time
 
         function addLog(type, message, time) {
             $log.find('.dbcore-log-placeholder').remove();
@@ -61,7 +62,7 @@
             $progress.css('width', pct + '%');
         }
 
-        function runImportSteps(steps, index) {
+        function runImportSteps(steps, index, offset) {
             if (index >= steps.length) {
                 if (hasError) {
                     $btn.prop('disabled', false).html('<span class="dashicons dashicons-warning"></span> Complete with Errors');
@@ -74,23 +75,35 @@
             }
 
             var step = steps[index];
-            currentStep = index + 1;
-            updateProgress();
-            updateStepStatus(step, 'running');
-            addLog('info', 'Starting: ' + step.replace('_', ' '));
+            offset = offset || 0;
+
+            // Update UI only on first chunk of a step
+            if (offset === 0) {
+                currentStep = index + 1;
+                updateProgress();
+                updateStepStatus(step, 'running');
+                addLog('info', 'Starting: ' + step.replace('_', ' '));
+            }
+
+            var ajaxData = {
+                action: 'dbcore_run_import',
+                nonce: dbcore_import.nonce,
+                steps: [step]
+            };
+
+            // Add chunking params for media step
+            if (step === 'media') {
+                ajaxData.offset = offset;
+                ajaxData.limit = mediaBatchSize;
+            }
 
             $.ajax({
                 url: dbcore_import.ajax_url,
                 type: 'POST',
-                data: {
-                    action: 'dbcore_run_import',
-                    nonce: dbcore_import.nonce,
-                    steps: [step]
-                },
+                data: ajaxData,
                 timeout: 120000,
                 success: function(response) {
                     if (response.success) {
-                        updateStepStatus(step, 'success');
                         if (response.data.logs) {
                             $.each(response.data.logs, function(i, log) {
                                 addLog(log.type, log.message, log.time);
@@ -99,13 +112,34 @@
                         if (response.data.summary) {
                             addSummary(response.data.summary);
                         }
+
+                        // Check if we need more chunks for media
+                        if (step === 'media' && response.data.steps && response.data.steps.media) {
+                            var mediaResult = response.data.steps.media;
+                            // If we imported anything in this chunk, try the next chunk
+                            // The PHP side will return success:true even if chunk is smaller than limit
+                            // We use a simple heuristic: if logs contain "Processing media chunk", keep going
+                            // Better: PHP could return 'has_more'
+                            var logText = JSON.stringify(response.data.logs);
+                            if (logText.indexOf('Processing media chunk') !== -1 && logText.indexOf('total') !== -1) {
+                                var nextOffset = offset + mediaBatchSize;
+                                // Extract total from log if possible to be precise
+                                var totalMatch = logText.match(/of (\d+) total/);
+                                if (totalMatch && nextOffset < parseInt(totalMatch[1])) {
+                                    runImportSteps(steps, index, nextOffset);
+                                    return;
+                                }
+                            }
+                        }
+
+                        updateStepStatus(step, 'success');
                     } else {
                         hasError = true;
                         updateStepStatus(step, 'error');
                         var msg = response.data && response.data.message ? response.data.message : 'Unknown error';
                         addLog('error', 'Failed: ' + step + ' - ' + msg);
                     }
-                    runImportSteps(steps, index + 1);
+                    runImportSteps(steps, index + 1, 0);
                 },
                 error: function(xhr) {
                     hasError = true;
@@ -117,7 +151,7 @@
                         errorMsg += ' (Server error)';
                     }
                     addLog('error', errorMsg);
-                    runImportSteps(steps, index + 1);
+                    runImportSteps(steps, index + 1, 0);
                 }
             });
         }
@@ -140,7 +174,7 @@
 
             var steps = ['media', 'styles', 'pages', 'cpt', 'sample_content', 'menus'];
             addLog('info', '=== Import started ===');
-            runImportSteps(steps, 0);
+            runImportSteps(steps, 0, 0);
         });
 
         console.log('DigitalBridge Import: Ready.');

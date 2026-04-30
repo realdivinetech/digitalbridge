@@ -13,6 +13,9 @@ class DBCORE_Media_Importer {
 
 	public function __construct() {
 		$this->media_map = get_option( 'dbcore_imported_media', array() );
+		if ( ! is_array( $this->media_map ) ) {
+			$this->media_map = array();
+		}
 	}
 
 	/**
@@ -108,7 +111,7 @@ class DBCORE_Media_Importer {
 
 		/* Cache the mapping */
 		$this->media_map[ $cache_key ] = $attachment_id;
-		update_option( 'dbcore_imported_media', $this->media_map, false );
+		// Removed: update_option( 'dbcore_imported_media', $this->media_map, false ); // Moved to persist() for performance
 
 		$this->imported_count++;
 		DBCORE_Import_Logger::success( sprintf( 'Imported media: %s (ID: %d)', basename( $url ), $attachment_id ) );
@@ -166,5 +169,13 @@ class DBCORE_Media_Importer {
 	public function get_id( $original_url ) {
 		$cache_key = md5( $original_url );
 		return $this->media_map[ $cache_key ] ?? null;
+	}
+
+	/**
+	 * Persist the current media map to the database.
+	 * Call this after batch operations to avoid write amplification.
+	 */
+	public function persist() {
+		update_option( 'dbcore_imported_media', $this->media_map, false );
 	}
 }
