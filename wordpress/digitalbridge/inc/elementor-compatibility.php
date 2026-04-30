@@ -150,8 +150,9 @@ function digitalbridge_is_elementor_page( $post_id = null ) {
 		return false;
 	}
 
-	if ( ! did_action( 'elementor/init' ) ) {
-		return false;
+	/* Force true if we are in the Elementor Editor */
+	if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+		return true;
 	}
 
 	try {

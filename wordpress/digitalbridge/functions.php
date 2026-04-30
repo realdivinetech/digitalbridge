@@ -38,6 +38,7 @@ function digitalbridge_setup() {
 	add_theme_support( 'customize-selective-refresh-widgets' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'elementor' ); // Added explicit Elementor support
 
 	/* Custom Logo */
 	add_theme_support( 'custom-logo', array(

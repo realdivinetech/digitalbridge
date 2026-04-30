@@ -76,6 +76,11 @@ class DBCORE_Page_Generator {
 		/* Store page ID mapping */
 		$this->page_ids[ $slug ] = $page_id;
 
+		/* Ensure Elementor compatibility: Set template to full-width if it's an Elementor-friendly page */
+		if ( class_exists( '\Elementor\Plugin' ) ) {
+			update_post_meta( $page_id, '_wp_page_template', 'elementor_header_footer' );
+		}
+
 		/* Set as front page if specified */
 		if ( ! empty( $page_data['is_front_page'] ) ) {
 			update_option( 'show_on_front', 'page' );
