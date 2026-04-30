@@ -12,12 +12,23 @@ class DBCORE_Style_Mapper {
 	 * Apply all styles from a manifest's styles section.
 	 */
 	public function apply( $styles ) {
+		if ( empty( $styles ) || ! is_array( $styles ) ) {
+			return;
+		}
+
 		$sections = array( 'colors', 'fonts', 'typography', 'layout', 'header', 'footer', 'hero', 'contact', 'social', 'branding', 'animations' );
+		$found_section = false;
 
 		foreach ( $sections as $section ) {
 			if ( isset( $styles[ $section ] ) && is_array( $styles[ $section ] ) ) {
 				$this->apply_section( $styles[ $section ] );
+				$found_section = true;
 			}
+		}
+
+		/* If no recognized sections found, assume it's a flat array of settings */
+		if ( ! $found_section ) {
+			$this->apply_section( $styles );
 		}
 
 		DBCORE_Import_Logger::success( sprintf( 'Mapped %d style settings from React theme to WordPress Customizer.', $this->mapped_count ) );

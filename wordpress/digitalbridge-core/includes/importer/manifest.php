@@ -13,6 +13,7 @@ class DBCORE_Manifest {
 	 */
 	public static function get() {
 		return array(
+			'version' => '1.0.0',
 			'pages' => self::get_pages(),
 			'posts' => self::get_posts(),
 			'customizer' => self::get_customizer_settings(),

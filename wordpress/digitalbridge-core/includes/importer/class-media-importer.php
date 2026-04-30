@@ -66,8 +66,15 @@ class DBCORE_Media_Importer {
 		}
 
 		/* Prepare file for sideload */
+		$file_name = sanitize_file_name( basename( parse_url( $url, PHP_URL_PATH ) ) );
+		
+		/* Force extension if missing (common with Unsplash URLs) */
+		if ( ! pathinfo( $file_name, PATHINFO_EXTENSION ) ) {
+			$file_name .= '.jpg';
+		}
+
 		$file_array = array(
-			'name'     => sanitize_file_name( basename( parse_url( $url, PHP_URL_PATH ) ) ),
+			'name'     => $file_name,
 			'tmp_name' => $tmp_file,
 		);
 
@@ -126,18 +133,26 @@ class DBCORE_Media_Importer {
 		$ids = array();
 
 		foreach ( $media_items as $item ) {
-			if ( empty( $item['url'] ) ) {
+			$url = is_array( $item ) ? ( $item['url'] ?? '' ) : $item;
+
+			if ( empty( $url ) ) {
 				continue;
 			}
 
-			$attachment_id = $this->import( $item['url'], array(
-				'post_title'   => $item['id'] ?? basename( $item['url'] ),
-				'post_excerpt' => $item['alt'] ?? '',
-				'alt_text'     => $item['alt'] ?? '',
-			) );
+			$args = array();
+			if ( is_array( $item ) ) {
+				$args['post_title']   = $item['id'] ?? basename( $url );
+				$args['post_excerpt'] = $item['alt'] ?? '';
+				$args['alt_text']     = $item['alt'] ?? '';
+			} else {
+				$args['post_title']   = basename( $url );
+			}
+
+			$attachment_id = $this->import( $url, $args );
 
 			if ( $attachment_id ) {
-				$ids[ $item['id'] ?? $item['url'] ] = $attachment_id;
+				$key = is_array( $item ) ? ( $item['id'] ?? $url ) : $url;
+				$ids[ $key ] = $attachment_id;
 			}
 		}
 

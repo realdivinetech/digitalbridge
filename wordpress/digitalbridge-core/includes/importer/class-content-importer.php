@@ -167,6 +167,14 @@ class DBCORE_Content_Importer {
 				if ( ! empty( $page['featured_image'] ) ) {
 					$media_urls[] = $page['featured_image'];
 				}
+				// Also check meta for images
+				if ( ! empty( $page['meta'] ) ) {
+					foreach ( $page['meta'] as $val ) {
+						if ( is_string( $val ) && ( strpos( $val, 'http' ) === 0 ) && preg_match( '/\.(jpg|jpeg|png|gif|webp)/i', $val ) ) {
+							$media_urls[] = $val;
+						}
+					}
+				}
 			}
 		}
 
@@ -355,11 +363,19 @@ class DBCORE_Content_Importer {
 			}
 		}
 
+		/* Estimate media count from all sections */
+		$media_count = 0;
+		if ( ! empty( $this->manifest['posts'] ) ) $media_count += count( $this->manifest['posts'] );
+		if ( ! empty( $this->manifest['cpts'] ) ) {
+			foreach ( $this->manifest['cpts'] as $items ) $media_count += count( $items );
+		}
+		if ( ! empty( $this->manifest['customizer']['digitalbridge_hero_image'] ) ) $media_count++;
+
 		return array(
 			'version'     => $this->manifest['version'] ?? '1.0.0',
 			'pages'       => ! empty( $this->manifest['pages'] ) ? count( $this->manifest['pages'] ) : 0,
 			'cpt_types'   => ! empty( $this->manifest['cpts'] ) ? array_keys( $this->manifest['cpts'] ) : array(),
-			'media_count' => ! empty( $this->manifest['media'] ) ? count( $this->manifest['media'] ) : 0,
+			'media_count' => $media_count,
 			'menus'       => $menu_names,
 		);
 	}
