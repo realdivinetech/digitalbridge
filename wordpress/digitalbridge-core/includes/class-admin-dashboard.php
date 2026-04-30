@@ -70,9 +70,24 @@ class DBCORE_Admin_Dashboard {
 			DBCORE_VERSION
 		);
 
+		wp_enqueue_style(
+			'dbcore-import-admin',
+			DBCORE_URL . 'assets/css/import-admin.css',
+			array(),
+			DBCORE_VERSION
+		);
+
 		wp_enqueue_script(
 			'dbcore-admin-dashboard',
 			DBCORE_URL . 'assets/js/admin-dashboard.js',
+			array( 'jquery' ),
+			DBCORE_VERSION,
+			true
+		);
+
+		wp_enqueue_script(
+			'dbcore-import-admin',
+			DBCORE_URL . 'assets/js/import-admin.js',
 			array( 'jquery' ),
 			DBCORE_VERSION,
 			true
@@ -82,15 +97,6 @@ class DBCORE_Admin_Dashboard {
 			'ajax_url' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'dbcore_admin_nonce' ),
 		) );
-
-		/* Enqueue Import Admin script for the import panel */
-		wp_enqueue_script(
-			'dbcore-import-admin',
-			DBCORE_URL . 'assets/js/import-admin.js',
-			array( 'jquery' ),
-			DBCORE_VERSION,
-			true
-		);
 
 		wp_localize_script( 'dbcore-import-admin', 'dbcore_import', array(
 			'ajax_url' => admin_url( 'admin-ajax.php' ),

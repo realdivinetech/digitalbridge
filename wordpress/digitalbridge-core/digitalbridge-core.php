@@ -43,13 +43,13 @@ require_once DBCORE_DIR . 'includes/class-admin-dashboard.php';
    Importer Engine
    ============================================================ */
 require_once DBCORE_DIR . 'includes/importer/class-import-logger.php';
+require_once DBCORE_DIR . 'includes/importer/class-content-importer.php';
 require_once DBCORE_DIR . 'includes/importer/class-media-importer.php';
 require_once DBCORE_DIR . 'includes/importer/class-style-mapper.php';
 require_once DBCORE_DIR . 'includes/importer/class-page-generator.php';
 require_once DBCORE_DIR . 'includes/importer/class-cpt-importer.php';
 require_once DBCORE_DIR . 'includes/importer/class-sample-content-importer.php';
 require_once DBCORE_DIR . 'includes/importer/class-nav-menu-importer.php';
-require_once DBCORE_DIR . 'includes/importer/class-content-importer.php';
 require_once DBCORE_DIR . 'includes/importer/class-import-admin-page.php';
 
 /* ============================================================

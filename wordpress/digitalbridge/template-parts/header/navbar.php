@@ -5,6 +5,9 @@
  * @package DigitalBridge
  */
 
+global $wp;
+$current_url = home_url( add_query_arg( array(), $wp->request ) );
+
 $nav_items = array(
 	array( 'name' => __( 'Home', 'digitalbridge' ), 'path' => home_url( '/' ) ),
 	array( 'name' => __( 'Services', 'digitalbridge' ), 'path' => home_url( '/services' ) ),
@@ -13,8 +16,6 @@ $nav_items = array(
 	array( 'name' => __( 'Insights', 'digitalbridge' ), 'path' => home_url( '/insights' ) ),
 	array( 'name' => __( 'Contact', 'digitalbridge' ), 'path' => home_url( '/contact' ) ),
 );
-
-$current_url = esc_url( home_url( add_query_arg( array(), $wp->request ) ) );
 ?>
 <nav class="db-navbar" aria-label="<?php echo esc_attr__( 'Main navigation', 'digitalbridge' ); ?>">
 	<div class="db-navbar__container">

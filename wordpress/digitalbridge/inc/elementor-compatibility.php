@@ -139,8 +139,8 @@ function digitalbridge_is_elementor_active() {
 }
 
 /* ============================================================
-   Get Elementor Page Template Check
-   ============================================================ */
+    Get Elementor Page Template Check
+    ============================================================ */
 function digitalbridge_is_elementor_page( $post_id = null ) {
 	if ( ! $post_id ) {
 		$post_id = get_the_ID();
@@ -150,6 +150,14 @@ function digitalbridge_is_elementor_page( $post_id = null ) {
 		return false;
 	}
 
-	$builder = \Elementor\Plugin::$instance->documents->get( $post_id );
-	return $builder && $builder->is_built_with_elementor();
+	if ( ! did_action( 'elementor/init' ) ) {
+		return false;
+	}
+
+	try {
+		$builder = \Elementor\Plugin::$instance->documents->get( $post_id );
+		return $builder && $builder->is_built_with_elementor();
+	} catch ( Exception $e ) {
+		return false;
+	}
 }
