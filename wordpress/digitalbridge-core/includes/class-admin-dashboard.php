@@ -82,6 +82,26 @@ class DBCORE_Admin_Dashboard {
 			'ajax_url' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'dbcore_admin_nonce' ),
 		) );
+
+		/* Enqueue Import Admin script for the import panel */
+		wp_enqueue_script(
+			'dbcore-import-admin',
+			DBCORE_URL . 'assets/js/import-admin.js',
+			array( 'jquery' ),
+			DBCORE_VERSION,
+			true
+		);
+
+		wp_localize_script( 'dbcore-import-admin', 'dbcore_import', array(
+			'ajax_url' => admin_url( 'admin-ajax.php' ),
+			'nonce'    => wp_create_nonce( 'dbcore_import_nonce' ),
+			'strings'  => array(
+				'running'  => esc_html__( 'Running import...', 'digitalbridge-core' ),
+				'complete' => esc_html__( 'Import complete!', 'digitalbridge-core' ),
+				'error'    => esc_html__( 'Import failed.', 'digitalbridge-core' ),
+				'confirm'  => esc_html__( 'This will import content from the React manifest. Continue?', 'digitalbridge-core' ),
+			),
+		) );
 	}
 
 	public static function render_dashboard() {
@@ -89,10 +109,22 @@ class DBCORE_Admin_Dashboard {
 		?>
 		<div class="dbcore-admin">
 			<header class="dbcore-admin__header">
-				<div class="dbcore-admin__branding">
-					<span class="dbcore-admin__logo">DB</span>
-					<h1><?php esc_html_e( 'DigitalBridge', 'digitalbridge-core' ); ?></h1>
-				</div>
+            <div class="dbcore-admin__branding">
+                <?php
+                // Replace the textual DB logo with the Site Icon when configured, otherwise fall back to text.
+                if ( function_exists( 'get_site_icon_url' ) ) {
+                    $site_icon = get_site_icon_url( 32 );
+                    if ( $site_icon ) {
+                        echo '<img class="dbcore-admin__logo-image" src="' . esc_url( $site_icon ) . '" alt="' . esc_attr__( 'Site Icon', 'digitalbridge-core' ) . '" width="32" height="32" />';
+                    } else {
+                        echo '<span class="dbcore-admin__logo">DB</span>';
+                    }
+                } else {
+                    echo '<span class="dbcore-admin__logo">DB</span>';
+                }
+                echo '<h1>' . esc_html( get_bloginfo( 'name' ) ?: 'DigitalBridge' ) . '</h1>';
+                ?>
+            </div>
 				<div class="dbcore-admin__version">
 					<span><?php echo esc_html( 'v' . DBCORE_VERSION ); ?></span>
 				</div>
@@ -449,6 +481,8 @@ class DBCORE_Admin_Dashboard {
 	}
 
 	private static function render_import_panel() {
+		$importer = new DBCORE_Content_Importer();
+		$preview  = $importer->get_manifest_preview();
 		?>
 		<div class="dbcore-panel">
 			<h2 class="dbcore-panel__title"><?php esc_html_e( 'Import Content', 'digitalbridge-core' ); ?></h2>
@@ -456,7 +490,30 @@ class DBCORE_Admin_Dashboard {
 			<div id="dbcore-import-app">
 				<div class="dbcore-import-card">
 					<h3><?php esc_html_e( 'Manifest Overview', 'digitalbridge-core' ); ?></h3>
-					<div id="dbcore-import-overview">Loading...</div>
+					<table class="widefat striped">
+						<tbody>
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Version', 'digitalbridge-core' ); ?></th>
+								<td><?php echo esc_html( $preview['version'] ?? 'N/A' ); ?></td>
+							</tr>
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Pages', 'digitalbridge-core' ); ?></th>
+								<td><?php echo intval( $preview['pages'] ?? 0 ); ?></td>
+							</tr>
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Custom Post Types', 'digitalbridge-core' ); ?></th>
+								<td><?php echo esc_html( ! empty( $preview['cpt_types'] ) ? implode( ', ', array_map( 'ucfirst', (array) $preview['cpt_types'] ) ) : 'None' ); ?></td>
+							</tr>
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Media Assets', 'digitalbridge-core' ); ?></th>
+								<td><?php echo intval( $preview['media_count'] ?? 0 ); ?></td>
+							</tr>
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Navigation Menus', 'digitalbridge-core' ); ?></th>
+								<td><?php echo esc_html( ! empty( $preview['menus'] ) ? implode( ', ', array_map( 'ucfirst', (array) $preview['menus'] ) ) : 'None' ); ?></td>
+							</tr>
+						</tbody>
+					</table>
 				</div>
 				<button type="button" id="dbcore-import-btn" class="button button-primary button-hero">
 					<?php esc_html_e( 'Start Import', 'digitalbridge-core' ); ?>

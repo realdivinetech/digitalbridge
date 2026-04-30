@@ -131,10 +131,13 @@ class DBCORE_Import_Admin_Page {
 			</div>
 
 			<div class="dbcore-import-actions">
-				<button type="button" id="dbcore-import-btn" class="button button-primary button-hero">
-					<?php esc_html_e( 'Start Import', 'digitalbridge-core' ); ?>
-				</button>
-				<div id="dbcore-import-progress" class="dbcore-progress-bar">
+				<div class="dbcore-import-btn-wrapper">
+					<button type="button" id="dbcore-import-btn" class="button button-primary button-hero">
+						<?php esc_html_e( 'Start Import', 'digitalbridge-core' ); ?>
+					</button>
+					<span id="dbcore-import-status" class="dbcore-import-status">Ready</span>
+				</div>
+				<div id="dbcore-import-progress" class="dbcore-progress-container">
 					<div class="dbcore-progress-bar__inner" style="width: 0%"></div>
 				</div>
 			</div>

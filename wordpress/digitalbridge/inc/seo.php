@@ -473,8 +473,9 @@ function digitalbridge_nofollow_external_links( $content ) {
 		return $content;
 	}
 
-	$site_url = home_url();
-	$pattern  = '/<a\s+([^>]*?)href=["\']((?!' . preg_quote( $site_url, '/' ) ).*?)["\']([^>]*?)>/i';
+	$site_url    = home_url();
+	$escaped_url = preg_quote( $site_url, '/' );
+	$pattern     = '/<a\s+([^>]*?)href=["\']((?!' . $escaped_url . ').*?)["\']([^>]*?)>/i';
 
 	$content = preg_replace_callback(
 		$pattern,

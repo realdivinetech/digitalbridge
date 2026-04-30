@@ -6,13 +6,15 @@
 	var $log    = $( '#dbcore-import-log' );
 	var $progress = $( '#dbcore-import-progress .dbcore-progress-bar__inner' );
 	var $steps  = $( '.dbcore-step' );
+	var $status = $( '#dbcore-import-status' );
 
 	var totalSteps = $steps.length;
 	var currentStep = 0;
+	var startTime = 0;
 
 	function addLog( type, message, time ) {
 		$log.find( '.dbcore-log-placeholder' ).remove();
-		var timeStr = time ? '[' + time + 's] ' : '';
+		var timeStr = time ? '[' + time.toFixed( 2 ) + 's] ' : '';
 		var html = '<div class="dbcore-log-entry type-' + type + '">';
 		html += '<span class="dbcore-log-time">' + timeStr + '</span>';
 		html += message;
@@ -117,6 +119,7 @@
 		$log.empty();
 		$progress.css( 'width', '0%' );
 		currentStep = 0;
+		startTime = Date.now();
 
 		var steps = [ 'media', 'styles', 'pages', 'cpt', 'sample_content', 'menus' ];
 
