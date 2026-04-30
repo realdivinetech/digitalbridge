@@ -6,7 +6,7 @@
 			<div class="db-blog-preview__grid">
 				<?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
 					<article class="db-blog-preview__card">
-						<div class="db-blog-preview__card-image"><?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'db-card', array( 'loading' => 'lazy' ) ); } ?></div>
+						<div class="db-blog-preview__card-image"><?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'db-card', array( 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(max-width: 600px) 100vw, (max-width: 1024px) 33vw, 25vw' ) ); } ?></div>
 						<div class="db-blog-preview__card-body">
 							<span class="db-blog-preview__card-category"><?php $cats = get_the_category(); echo !empty($cats) ? esc_html($cats[0]->name) : 'Insights'; ?></span>
 							<h3 class="db-blog-preview__card-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>

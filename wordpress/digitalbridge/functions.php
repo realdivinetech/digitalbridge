@@ -116,6 +116,15 @@ function digitalbridge_google_fonts_url() {
 }
 
 /* ============================================================
+   Google Fonts Preconnect
+   ============================================================ */
+function digitalbridge_font_preconnect() {
+	echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
+	echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+}
+add_action( 'wp_head', 'digitalbridge_font_preconnect', 1 );
+
+/* ============================================================
    Styles & Scripts
    ============================================================ */
 function digitalbridge_enqueue_scripts() {

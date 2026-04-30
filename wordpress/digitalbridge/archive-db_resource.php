@@ -17,7 +17,7 @@ get_header(); ?>
 				<article id="post-<?php the_ID(); ?>" <?php post_class( 'db-resource-card' ); ?>>
 					<?php if ( has_post_thumbnail() ) : ?>
 						<a href="<?php the_permalink(); ?>" class="db-resource-card__cover">
-							<?php the_post_thumbnail( 'medium', array( 'loading' => 'lazy' ) ); ?>
+							<?php the_post_thumbnail( 'medium', array( 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(max-width: 600px) 100vw, (max-width: 1024px) 33vw, 25vw' ) ); ?>
 						</a>
 					<?php endif; ?>
 					<header class="db-resource-card__header">
