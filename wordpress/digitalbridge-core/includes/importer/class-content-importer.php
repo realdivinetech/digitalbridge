@@ -127,6 +127,7 @@ class DBCORE_Content_Importer {
 					break;
 				case 'pages':
 					$this->import_pages();
+					set_theme_mod( 'db_demo_imported', true );
 					break;
 				case 'cpt':
 					$this->import_cpt();

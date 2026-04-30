@@ -48,7 +48,7 @@ class DBCORE_Admin_Dashboard {
 	}
 
 	public static function register_menu() {
-		// Main Top Level Menu
+		// Main Top Level Menu - Dashboard is the target
 		add_menu_page(
 			__( 'DigitalBridge', 'digitalbridge-core' ),
 			__( 'DigitalBridge', 'digitalbridge-core' ),
@@ -59,32 +59,13 @@ class DBCORE_Admin_Dashboard {
 			30
 		);
 
-		// Explicitly add Dashboard as the first submenu to prevent CPTs from hijacking the parent click
+		// Ensure Dashboard is the very first submenu (matching the parent slug)
 		add_submenu_page(
 			self::$menu_slug,
 			__( 'Dashboard', 'digitalbridge-core' ),
 			__( 'Dashboard', 'digitalbridge-core' ),
 			'manage_options',
 			self::$menu_slug,
-			array( __CLASS__, 'render_dashboard' )
-		);
-
-		// Add specific submenus for better discoverability in the sidebar
-		add_submenu_page(
-			self::$menu_slug,
-			__( 'Settings', 'digitalbridge-core' ),
-			__( 'Settings', 'digitalbridge-core' ),
-			'manage_options',
-			self::$menu_slug . '-settings',
-			array( __CLASS__, 'render_dashboard' )
-		);
-
-		add_submenu_page(
-			self::$menu_slug,
-			__( 'Import Content', 'digitalbridge-core' ),
-			__( 'Import Content', 'digitalbridge-core' ),
-			'manage_options',
-			self::$menu_slug . '-import',
 			array( __CLASS__, 'render_dashboard' )
 		);
 	}
