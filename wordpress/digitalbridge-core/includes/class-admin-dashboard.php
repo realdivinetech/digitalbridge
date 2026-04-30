@@ -970,18 +970,18 @@ class DBCORE_Admin_Dashboard {
 			check_ajax_referer( 'dbcore_import_nonce', 'nonce' );
 
 			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_send_json_error( array( 'message' => 'Permission denied.' ) );
+				wp_send_json_error( array( 'message' => __( 'Permission denied.', 'digitalbridge-core' ) ) );
 			}
 
 			$steps = isset( $_POST['steps'] ) ? array_map( 'sanitize_text_field', (array) $_POST['steps'] ) : array();
 
 			if ( empty( $steps ) ) {
-				wp_send_json_error( array( 'message' => 'No import steps specified.' ) );
+				wp_send_json_error( array( 'message' => __( 'No import steps specified.', 'digitalbridge-core' ) ) );
 			}
 
 			$manifest = DBCORE_Content_Importer::get_manifest();
 			if ( empty( $manifest ) ) {
-				wp_send_json_error( array( 'message' => 'No manifest found.' ) );
+				wp_send_json_error( array( 'message' => __( 'No valid manifest found.', 'digitalbridge-core' ) ) );
 			}
 
 			$requested_steps = $steps;

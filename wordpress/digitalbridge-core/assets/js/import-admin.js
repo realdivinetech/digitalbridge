@@ -4,7 +4,7 @@
 
     window.dbcoreImportStart = function(btn) {
         var $button = $(btn);
-        var confirmMsg = 'This will import content from the React manifest. Continue?';
+        var confirmMsg = dbcore_import && dbcore_import.strings && dbcore_import.strings.confirm ? dbcore_import.strings.confirm : 'This will import content from the React manifest. Continue?';
         
         if (!confirm(confirmMsg)) {
             console.log('Import cancelled by user.');
@@ -32,7 +32,8 @@
         
         if (typeof dbcore_import === 'undefined') {
             console.error('dbcore_import not defined!');
-            alert('Error: Import configuration missing. Please reload the page.');
+            var errorMsg = dbcore_import && dbcore_import.strings && dbcore_import.strings.error ? dbcore_import.strings.error : 'Error: Import configuration missing. Please reload the page.';
+            alert(errorMsg);
             $button.prop('disabled', false).html('<span class="dashicons dashicons-upload"></span> Start Import');
             return false;
         }
