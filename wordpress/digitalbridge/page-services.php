@@ -8,6 +8,9 @@
 get_header();
 ?>
 <main id="primary" class="site-main" tabindex="-1">
+	<div class="db-container">
+		<?php digitalbridge_the_breadcrumbs(); ?>
+	</div>
 	<?php
 	/* Elementor support */
 	if ( digitalbridge_is_elementor_page() ) {
@@ -62,7 +65,7 @@ get_header();
 							</div>
 						</div>
 						<div class="db-detailed-services__item-image animate-on-scroll animate-fade-in-right">
-							<img src="<?php echo esc_url( $d['image'] ); ?>" alt="<?php echo esc_attr( $d['title'] ); ?>">
+							<img src="<?php echo esc_url( $d['image'] ); ?>" alt="<?php echo esc_attr( $d['title'] . ' - DigitalBridge educational service' ); ?>" loading="lazy">
 							<div class="db-detailed-services__item-image-tint"></div>
 						</div>
 					</div>

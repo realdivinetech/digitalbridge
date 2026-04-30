@@ -8,6 +8,9 @@
 get_header();
 ?>
 <main id="primary" class="site-main" tabindex="-1">
+	<div class="db-container">
+		<?php digitalbridge_the_breadcrumbs(); ?>
+	</div>
 	<?php
 	/* Elementor support */
 	if ( digitalbridge_is_elementor_page() ) {

@@ -1,5 +1,8 @@
 <?php get_header(); ?>
 <main id="primary" class="site-main" tabindex="-1">
+	<div class="db-container">
+		<?php digitalbridge_the_breadcrumbs(); ?>
+	</div>
 	<?php get_template_part( 'template-parts/global/page-header', null, array( 'caption' => __( 'Blog', 'digitalbridge' ), 'title' => __( 'Latest <span style="color:var(--color-primary);font-style:italic;">Articles.</span>', 'digitalbridge' ), 'subtitle' => __( 'Exploring the intersection of technology, education, and publishing excellence.', 'digitalbridge' ) ) ); ?>
 	<section class="db-blog-preview">
 		<div class="db-container">

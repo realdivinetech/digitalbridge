@@ -1,6 +1,7 @@
 <?php get_header(); ?>
 <main id="primary" class="site-main" tabindex="-1">
 	<div class="db-container">
+		<?php digitalbridge_the_breadcrumbs(); ?>
 		<?php while ( have_posts() ) : the_post(); ?>
 			<article class="db-single-post">
 				<header class="db-single-post__header">

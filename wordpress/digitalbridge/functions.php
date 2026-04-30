@@ -70,19 +70,20 @@ add_action( 'after_setup_theme', 'digitalbridge_setup' );
    Security Headers & Cache Control
    ============================================================ */
 function digitalbridge_send_headers() {
-	if ( ! is_admin() ) {
-		header( 'X-Content-Type-Options: nosniff' );
-		header( 'X-Frame-Options: SAMEORIGIN' );
-		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
-		header( 'Permissions-Policy: geolocation=(), microphone=(), camera=()' );
+	if ( is_admin() ) {
+		return;
+	}
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'X-Frame-Options: SAMEORIGIN' );
+	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+	header( 'Permissions-Policy: geolocation=(), microphone=(), camera=()' );
 
-		/* Cache control for public content */
-		if ( ! is_user_logged_in() ) {
-			header( 'Cache-Control: public, max-age=3600, must-revalidate' );
-		}
+	/* Cache control for public content */
+	if ( ! is_user_logged_in() ) {
+		header( 'Cache-Control: public, max-age=3600, must-revalidate' );
 	}
 }
-add_action( 'template_redirect', 'digitalbridge_send_headers' );
+add_action( 'send_headers', 'digitalbridge_send_headers' );
 
 /* ============================================================
    Google Fonts Loading (Dynamic based on Customizer)
@@ -157,17 +158,20 @@ function digitalbridge_enqueue_scripts() {
 	) );
 
 	/* Conditional scripts - load only where needed */
-	$has_testimonials = has_shortcode( get_post_field( 'post_content', get_the_ID() ), 'digitalbridge_testimonials' )
+	$post_id = get_the_ID();
+	$post_content = $post_id ? get_post_field( 'post_content', $post_id ) : '';
+
+	$has_testimonials = has_shortcode( $post_content, 'digitalbridge_testimonials' )
 		|| is_front_page() || is_page_template( array( 'page-about.php', 'page-services.php' ) );
-	$has_stats = has_shortcode( get_post_field( 'post_content', get_the_ID() ), 'digitalbridge_stats' )
+	$has_stats = has_shortcode( $post_content, 'digitalbridge_stats' )
 		|| is_front_page() || is_page( 'about' );
-	$has_contact = has_shortcode( get_post_field( 'post_content', get_the_ID() ), 'digitalbridge_contact' )
+	$has_contact = has_shortcode( $post_content, 'digitalbridge_contact' )
 		|| is_page_template( 'page-contact.php' );
-	$has_faq = has_shortcode( get_post_field( 'post_content', get_the_ID() ), 'digitalbridge_faq' )
+	$has_faq = has_shortcode( $post_content, 'digitalbridge_faq' )
 		|| is_page_template( 'page-contact.php' ) || is_post_type_archive( 'db_faq' );
 	$has_resource_search = is_page_template( 'page-resources.php' )
 		|| is_post_type_archive( 'db_resource' );
-	$has_newsletter = has_shortcode( get_post_field( 'post_content', get_the_ID() ), 'digitalbridge_newsletter' )
+	$has_newsletter = has_shortcode( $post_content, 'digitalbridge_newsletter' )
 		|| is_front_page() || is_page_template( array( 'page-insights.php', 'page-contact.php' ) );
 
 	if ( $has_testimonials ) {
@@ -482,6 +486,7 @@ require DIGITALBRIDGE_DIR . '/inc/template-functions.php';
 require DIGITALBRIDGE_DIR . '/inc/template-tags.php';
 require DIGITALBRIDGE_DIR . '/inc/elementor-compatibility.php';
 require DIGITALBRIDGE_DIR . '/inc/block-patterns.php';
+require DIGITALBRIDGE_DIR . '/inc/seo.php';
 
 /* ============================================================
    Excerpt Length & More
@@ -571,7 +576,10 @@ function digitalbridge_cached_query( $cache_key, $query_args, $ttl = HOUR_IN_SEC
 	return $posts;
 }
 
-function digitalbridge_invalidate_query_cache() {
+function digitalbridge_invalidate_query_cache( $post_id ) {
+	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+		return;
+	}
 	global $wpdb;
 	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '_transient_db_query_%'" );
 }

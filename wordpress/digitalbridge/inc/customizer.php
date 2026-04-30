@@ -1049,5 +1049,90 @@ function digitalbridge_customizer_register( $wp_customize ) {
 		'sanitize_callback' => 'sanitize_textarea_field',
 		'control_type'      => 'textarea',
 	) );
+
+	/* ============================================================
+	   30. SEO SETTINGS
+	   ============================================================ */
+	$wp_customize->add_section( 'digitalbridge_seo', array(
+		'title'    => __( '🔍 SEO Settings', 'digitalbridge' ),
+		'priority' => 60,
+	) );
+
+	$seo_fields = array(
+		'digitalbridge_seo_homepage_title' => array(
+			'label'     => __( 'Homepage SEO Title', 'digitalbridge' ),
+			'default'   => 'DigitalBridge | Educational Publishing & Digital Literacy Hub in Africa',
+			'type'      => 'text',
+			'desc'      => __( 'Recommended: 50-60 characters', 'digitalbridge' ),
+		),
+		'digitalbridge_seo_homepage_desc' => array(
+			'label'     => __( 'Homepage Meta Description', 'digitalbridge' ),
+			'default'   => 'DigitalBridge is a specialized educational publishing hub within the Afrinoverse Ecosystem, delivering digital literacy, content innovation, and collaborative learning solutions across Africa.',
+			'type'      => 'textarea',
+			'desc'      => __( 'Recommended: 150-160 characters', 'digitalbridge' ),
+		),
+		'digitalbridge_seo_about_title' => array(
+			'label'     => __( 'About Page SEO Title', 'digitalbridge' ),
+			'default'   => 'About DigitalBridge | Our Mission, Team & Vision for Educational Innovation',
+			'type'      => 'text',
+		),
+		'digitalbridge_seo_services_title' => array(
+			'label'     => __( 'Services Page SEO Title', 'digitalbridge' ),
+			'default'   => 'DigitalBridge Services | Digital Publishing, Curriculum & Learning Solutions',
+			'type'      => 'text',
+		),
+		'digitalbridge_seo_resources_title' => array(
+			'label'     => __( 'Resources Page SEO Title', 'digitalbridge' ),
+			'default'   => 'DigitalBridge Resources | Educational Publications, Guides & Learning Materials',
+			'type'      => 'text',
+		),
+		'digitalbridge_seo_insights_title' => array(
+			'label'     => __( 'Insights Page SEO Title', 'digitalbridge' ),
+			'default'   => 'DigitalBridge Insights | Education Technology Trends & Publishing Innovation',
+			'type'      => 'text',
+		),
+		'digitalbridge_seo_contact_title' => array(
+			'label'     => __( 'Contact Page SEO Title', 'digitalbridge' ),
+			'default'   => 'Contact DigitalBridge | Partner With Us for Educational Innovation',
+			'type'      => 'text',
+		),
+		'digitalbridge_og_default_image' => array(
+			'label'     => __( 'Default Social Sharing Image', 'digitalbridge' ),
+			'default'   => '',
+			'type'      => 'text',
+			'desc'      => __( 'URL for Open Graph/Twitter Card image (1200x630px recommended)', 'digitalbridge' ),
+		),
+		'digitalbridge_social_facebook' => array(
+			'label'     => __( 'Facebook URL', 'digitalbridge' ),
+			'default'   => '',
+			'type'      => 'text',
+		),
+		'digitalbridge_social_twitter' => array(
+			'label'     => __( 'Twitter/X URL', 'digitalbridge' ),
+			'default'   => '',
+			'type'      => 'text',
+		),
+		'digitalbridge_social_linkedin' => array(
+			'label'     => __( 'LinkedIn URL', 'digitalbridge' ),
+			'default'   => '',
+			'type'      => 'text',
+		),
+		'digitalbridge_social_instagram' => array(
+			'label'     => __( 'Instagram URL', 'digitalbridge' ),
+			'default'   => '',
+			'type'      => 'text',
+		),
+	);
+
+	foreach ( $seo_fields as $id => $args ) {
+		db_customizer_field( $wp_customize, $id, array(
+			'label'             => $args['label'],
+			'section'           => 'digitalbridge_seo',
+			'default'           => $args['default'],
+			'description'       => $args['desc'] ?? '',
+			'sanitize_callback' => ( 'textarea' === $args['type'] ) ? 'sanitize_textarea_field' : 'sanitize_text_field',
+			'control_type'      => 'textarea' === $args['type'] ? 'textarea' : 'text',
+		) );
+	}
 }
 add_action( 'customize_register', 'digitalbridge_customizer_register' );

@@ -8,6 +8,9 @@
 get_header();
 ?>
 <main id="primary" class="site-main" tabindex="-1">
+	<div class="db-container">
+		<?php digitalbridge_the_breadcrumbs(); ?>
+	</div>
 	<?php
 	/* Elementor support */
 	if ( digitalbridge_is_elementor_page() ) {
@@ -45,7 +48,7 @@ get_header();
 				</div>
 				<div class="db-philosophy__image animate-on-scroll animate-fade-in-scale">
 					<div class="db-philosophy__image-wrapper">
-						<img src="<?php echo esc_url( 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1000' ); ?>" alt="<?php esc_attr_e( 'Team Collaboration', 'digitalbridge' ); ?>">
+						<img src="<?php echo esc_url( 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1000' ); ?>" alt="<?php esc_attr_e( 'DigitalBridge team collaborating on educational publishing projects', 'digitalbridge' ); ?>" loading="lazy">
 					</div>
 					<div class="db-philosophy__experience-badge">
 						<div class="db-philosophy__experience-value">10+</div>
@@ -94,7 +97,7 @@ get_header();
 							</div>
 							<div class="db-roadmap__item-number"><?php echo esc_html( $j + 1 ); ?></div>
 							<div class="db-roadmap__item-image-wrapper animate-on-scroll animate-fade-in-scale">
-								<img src="<?php echo esc_url( $image ); ?>" alt="<?php the_title_attribute(); ?>">
+								<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( the_title_attribute( array( 'echo' => false ) ) ); ?>" loading="lazy">
 							</div>
 						</div>
 						<?php
