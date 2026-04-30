@@ -30,11 +30,11 @@ $features = array_filter( array_map( 'trim', explode( "\n", $features_raw ) ) );
 				</div>
 			</div>
 			<div class="db-ecosystem__visual animate-on-scroll animate-fade-in-scale animate-delay-300">
-				<div class="db-ecosystem__visual-brand">
-					<div class="db-ecosystem__visual-name"><?php esc_html_e( 'AFRINOVERSE', 'digitalbridge' ); ?></div>
+				<div class="db-ecosystem__visual-inner">
+					<div class="db-ecosystem__visual-brand">AFRINOVERSE</div>
 					<div class="db-ecosystem__visual-card">
 						<div class="db-ecosystem__visual-logo">DB</div>
-						<div class="db-ecosystem__visual-label"><?php esc_html_e( 'DigitalBridge Engine', 'digitalbridge' ); ?></div>
+						<div class="db-ecosystem__visual-label">DigitalBridge Engine</div>
 					</div>
 				</div>
 			</div>
