@@ -41,13 +41,13 @@ var DBAnimations = (function() {
 		];
 		for (var i = 0; i < types.length; i++) {
 			if (el.classList.contains(types[i])) {
-				return types[i].replace('animate-', '');
+				return types[i];
 			}
 		}
-		return getSettings().defaultType;
+		return 'animate-' + getSettings().defaultType;
 	}
 
-	function applyAnimationDelay(el, index) {
+	function applyAnimationDelay(el) {
 		var delayClasses = [
 			'animate-delay-100',
 			'animate-delay-200',
@@ -58,8 +58,7 @@ var DBAnimations = (function() {
 		];
 		for (var i = 0; i < delayClasses.length; i++) {
 			if (el.classList.contains(delayClasses[i])) {
-				var delay = (i + 1) * 100;
-				el.style.animationDelay = delay + 'ms';
+				el.style.transitionDelay = (i + 1) * 100 + 'ms';
 				return;
 			}
 		}

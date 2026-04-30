@@ -484,44 +484,87 @@ class DBCORE_Admin_Dashboard {
 		$importer = new DBCORE_Content_Importer();
 		$preview  = $importer->get_manifest_preview();
 		?>
-		<div class="dbcore-panel">
-			<h2 class="dbcore-panel__title"><?php esc_html_e( 'Import Content', 'digitalbridge-core' ); ?></h2>
-			<p class="dbcore-panel__desc"><?php esc_html_e( 'Import content from the React manifest.', 'digitalbridge-core' ); ?></p>
-			<div id="dbcore-import-app">
-				<div class="dbcore-import-card">
-					<h3><?php esc_html_e( 'Manifest Overview', 'digitalbridge-core' ); ?></h3>
-					<table class="widefat striped">
-						<tbody>
-							<tr>
-								<th scope="row"><?php esc_html_e( 'Version', 'digitalbridge-core' ); ?></th>
-								<td><?php echo esc_html( $preview['version'] ?? 'N/A' ); ?></td>
-							</tr>
-							<tr>
-								<th scope="row"><?php esc_html_e( 'Pages', 'digitalbridge-core' ); ?></th>
-								<td><?php echo intval( $preview['pages'] ?? 0 ); ?></td>
-							</tr>
-							<tr>
-								<th scope="row"><?php esc_html_e( 'Custom Post Types', 'digitalbridge-core' ); ?></th>
-								<td><?php echo esc_html( ! empty( $preview['cpt_types'] ) ? implode( ', ', array_map( 'ucfirst', (array) $preview['cpt_types'] ) ) : 'None' ); ?></td>
-							</tr>
-							<tr>
-								<th scope="row"><?php esc_html_e( 'Media Assets', 'digitalbridge-core' ); ?></th>
-								<td><?php echo intval( $preview['media_count'] ?? 0 ); ?></td>
-							</tr>
-							<tr>
-								<th scope="row"><?php esc_html_e( 'Navigation Menus', 'digitalbridge-core' ); ?></th>
-								<td><?php echo esc_html( ! empty( $preview['menus'] ) ? implode( ', ', array_map( 'ucfirst', (array) $preview['menus'] ) ) : 'None' ); ?></td>
-							</tr>
-						</tbody>
-					</table>
+		<div class="dbcore-panel dbcore-panel--import">
+			<div class="dbcore-import-header">
+				<div class="dbcore-import-header__info">
+					<h2 class="dbcore-panel__title" style="margin-bottom:0;"><?php esc_html_e( 'Import Content', 'digitalbridge-core' ); ?></h2>
+					<p class="dbcore-panel__desc" style="margin-bottom:0;"><?php esc_html_e( 'Import pages, posts, custom post types, media, and settings from the React manifest.', 'digitalbridge-core' ); ?></p>
 				</div>
-				<button type="button" id="dbcore-import-btn" class="button button-primary button-hero">
-					<?php esc_html_e( 'Start Import', 'digitalbridge-core' ); ?>
-				</button>
-				<div id="dbcore-import-progress" class="dbcore-progress-bar">
-					<div class="dbcore-progress-bar__inner" style="width:0%"></div>
+				<div class="dbcore-import-header__actions">
+					<button type="button" id="dbcore-import-btn" class="button button-primary button-hero">
+						<span class="dashicons dashicons-upload" style="margin-top:3px;"></span>
+						<?php esc_html_e( 'Start Import', 'digitalbridge-core' ); ?>
+					</button>
 				</div>
-				<div id="dbcore-import-log"></div>
+			</div>
+
+			<div class="dbcore-import-grid">
+				<div class="dbcore-import-left">
+					<div class="dbcore-import-card">
+						<h3><?php esc_html_e( 'Manifest Overview', 'digitalbridge-core' ); ?></h3>
+						<table class="widefat striped">
+							<tbody>
+								<tr><th scope="row"><?php esc_html_e( 'Version', 'digitalbridge-core' ); ?></th><td><?php echo esc_html( $preview['version'] ?? 'N/A' ); ?></td></tr>
+								<tr><th scope="row"><?php esc_html_e( 'Pages', 'digitalbridge-core' ); ?></th><td><?php echo intval( $preview['pages'] ?? 0 ); ?></td></tr>
+								<tr><th scope="row"><?php esc_html_e( 'Custom Post Types', 'digitalbridge-core' ); ?></th><td><?php echo esc_html( ! empty( $preview['cpt_types'] ) ? implode( ', ', array_map( 'ucfirst', (array) $preview['cpt_types'] ) ) : 'None' ); ?></td></tr>
+								<tr><th scope="row"><?php esc_html_e( 'Media Assets', 'digitalbridge-core' ); ?></th><td><?php echo intval( $preview['media_count'] ?? 0 ); ?></td></tr>
+								<tr><th scope="row"><?php esc_html_e( 'Navigation Menus', 'digitalbridge-core' ); ?></th><td><?php echo esc_html( ! empty( $preview['menus'] ) ? implode( ', ', array_map( 'ucfirst', (array) $preview['menus'] ) ) : 'None' ); ?></td></tr>
+							</tbody>
+						</table>
+					</div>
+
+					<div class="dbcore-import-card dbcore-import-steps">
+						<h3><?php esc_html_e( 'Import Steps', 'digitalbridge-core' ); ?></h3>
+						<div class="dbcore-step-list">
+							<div class="dbcore-step" data-step="media">
+								<span class="dashicons dashicons-format-image"></span>
+								<span class="dbcore-step-label"><?php esc_html_e( 'Media Import', 'digitalbridge-core' ); ?></span>
+								<span class="dbcore-step-status pending"><?php esc_html_e( 'Pending', 'digitalbridge-core' ); ?></span>
+							</div>
+							<div class="dbcore-step" data-step="styles">
+								<span class="dashicons dashicons-admin-appearance"></span>
+								<span class="dbcore-step-label"><?php esc_html_e( 'Theme Styles', 'digitalbridge-core' ); ?></span>
+								<span class="dbcore-step-status pending"><?php esc_html_e( 'Pending', 'digitalbridge-core' ); ?></span>
+							</div>
+							<div class="dbcore-step" data-step="pages">
+								<span class="dashicons dashicons-welcome-write-blog"></span>
+								<span class="dbcore-step-label"><?php esc_html_e( 'Pages', 'digitalbridge-core' ); ?></span>
+								<span class="dbcore-step-status pending"><?php esc_html_e( 'Pending', 'digitalbridge-core' ); ?></span>
+							</div>
+							<div class="dbcore-step" data-step="cpt">
+								<span class="dashicons dashicons-admin-post"></span>
+								<span class="dbcore-step-label"><?php esc_html_e( 'Custom Post Types', 'digitalbridge-core' ); ?></span>
+								<span class="dbcore-step-status pending"><?php esc_html_e( 'Pending', 'digitalbridge-core' ); ?></span>
+							</div>
+							<div class="dbcore-step" data-step="sample_content">
+								<span class="dashicons dashicons-text-page"></span>
+								<span class="dbcore-step-label"><?php esc_html_e( 'Sample Content', 'digitalbridge-core' ); ?></span>
+								<span class="dbcore-step-status pending"><?php esc_html_e( 'Pending', 'digitalbridge-core' ); ?></span>
+							</div>
+							<div class="dbcore-step" data-step="menus">
+								<span class="dashicons dashicons-menu"></span>
+								<span class="dbcore-step-label"><?php esc_html_e( 'Navigation Menus', 'digitalbridge-core' ); ?></span>
+								<span class="dbcore-step-status pending"><?php esc_html_e( 'Pending', 'digitalbridge-core' ); ?></span>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="dbcore-import-right">
+					<div class="dbcore-import-card">
+						<h3><?php esc_html_e( 'Progress', 'digitalbridge-core' ); ?></h3>
+						<div id="dbcore-import-progress" class="dbcore-progress-bar">
+							<div class="dbcore-progress-bar__inner" style="width:0%"></div>
+						</div>
+						<div id="dbcore-import-summary" class="dbcore-import-summary" style="display:none;"></div>
+					</div>
+					<div class="dbcore-import-card">
+						<h3><?php esc_html_e( 'Import Log', 'digitalbridge-core' ); ?></h3>
+						<div id="dbcore-import-log" class="dbcore-log-panel">
+							<p class="dbcore-log-placeholder"><?php esc_html_e( 'No import has been run yet.', 'digitalbridge-core' ); ?></p>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 		<?php
