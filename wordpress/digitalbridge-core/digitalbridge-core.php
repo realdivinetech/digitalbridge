@@ -33,6 +33,7 @@ require_once DBCORE_DIR . 'includes/class-ajax-handlers.php';
 require_once DBCORE_DIR . 'includes/class-rest-api.php';
 require_once DBCORE_DIR . 'includes/class-settings-page.php';
 require_once DBCORE_DIR . 'includes/class-meta-boxes.php';
+require_once DBCORE_DIR . 'includes/class-elementor-widgets.php';
 
 /* ============================================================
    Admin Dashboard (New Unified Menu)
