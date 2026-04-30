@@ -16,9 +16,18 @@ class DBCORE_Content_Importer {
 	private $nav_menu_importer;
 
 	/**
-	 * Load manifest from plugin assets.
+	 * Load manifest from PHP class (primary) or fallback to JSON.
 	 */
 	public static function get_manifest() {
+		// Try PHP manifest first
+		if ( class_exists( 'DBCORE_Manifest' ) ) {
+			$manifest = DBCORE_Manifest::get();
+			if ( ! empty( $manifest ) ) {
+				return $manifest;
+			}
+		}
+
+		// Fallback to JSON file
 		$manifest_path = DBCORE_DIR . 'assets/importer-manifest.json';
 		if ( ! file_exists( $manifest_path ) ) {
 			DBCORE_Import_Logger::error( 'Import manifest not found: ' . $manifest_path );
@@ -149,12 +158,58 @@ class DBCORE_Content_Importer {
 	 * Step: Import media assets.
 	 */
     private function import_media() {
-		if ( empty( $this->manifest['media'] ) ) {
+		// Collect media URLs from pages, posts, and CPTs
+		$media_urls = array();
+
+		// Get media from pages
+		if ( ! empty( $this->manifest['pages'] ) ) {
+			foreach ( $this->manifest['pages'] as $page ) {
+				if ( ! empty( $page['featured_image'] ) ) {
+					$media_urls[] = $page['featured_image'];
+				}
+			}
+		}
+
+		// Get media from posts
+		if ( ! empty( $this->manifest['posts'] ) ) {
+			foreach ( $this->manifest['posts'] as $post ) {
+				if ( ! empty( $post['image_url'] ) ) {
+					$media_urls[] = $post['image_url'];
+				}
+			}
+		}
+
+		// Get media from CPTs
+		if ( ! empty( $this->manifest['cpts'] ) ) {
+			foreach ( $this->manifest['cpts'] as $cpt_type => $items ) {
+				foreach ( $items as $item ) {
+					if ( ! empty( $item['image_url'] ) ) {
+						$media_urls[] = $item['image_url'];
+					}
+				}
+			}
+		}
+
+		// Get media from customizer settings
+		if ( ! empty( $this->manifest['customizer'] ) ) {
+			$customizer = $this->manifest['customizer'];
+			$image_keys = array( 'digitalbridge_hero_image' );
+			foreach ( $image_keys as $key ) {
+				if ( ! empty( $customizer[ $key ] ) ) {
+					$media_urls[] = $customizer[ $key ];
+				}
+			}
+		}
+
+		if ( empty( $media_urls ) ) {
 			DBCORE_Import_Logger::info( 'No media assets in manifest.' );
 			return;
 		}
 
-        $ids = $this->media_importer->import_batch( $this->manifest['media'] );
+		// Remove duplicates
+		$media_urls = array_unique( $media_urls );
+
+        $ids = $this->media_importer->import_batch( $media_urls );
         // Log a detailed summary, including imported and skipped media
         $imported = $this->media_importer->get_imported_count();
         $skipped  = $this->media_importer->get_skipped_count();
@@ -165,12 +220,12 @@ class DBCORE_Content_Importer {
 	 * Step: Import styles/theme_mods.
 	 */
 	private function import_styles() {
-		if ( empty( $this->manifest['styles'] ) ) {
-			DBCORE_Import_Logger::info( 'No styles in manifest.' );
+		if ( empty( $this->manifest['customizer'] ) ) {
+			DBCORE_Import_Logger::info( 'No customizer settings in manifest.' );
 			return;
 		}
 
-		$this->style_mapper->apply( $this->manifest['styles'] );
+		$this->style_mapper->apply( $this->manifest['customizer'] );
 	}
 
 	/**
@@ -189,36 +244,31 @@ class DBCORE_Content_Importer {
 	 * Step: Import custom post types.
 	 */
 	private function import_cpt() {
-		if ( empty( $this->manifest['custom_post_types'] ) ) {
+		if ( empty( $this->manifest['cpts'] ) ) {
 			DBCORE_Import_Logger::info( 'No CPT data in manifest.' );
 			return;
 		}
 
-		$this->cpt_importer->import_all( $this->manifest['custom_post_types'] );
+		$this->cpt_importer->import_all( $this->manifest['cpts'] );
 	}
 
 	/**
 	 * Step: Import sample blog posts.
 	 */
 	private function import_sample_content() {
-		if ( empty( $this->manifest['sample_posts'] ) ) {
+		if ( empty( $this->manifest['posts'] ) ) {
 			DBCORE_Import_Logger::info( 'No sample content in manifest.' );
 			return;
 		}
 
-		$this->sample_content_importer->import_posts( $this->manifest['sample_posts'] );
-
-		/* Apply reading settings */
-		if ( ! empty( $this->manifest['settings'] ) ) {
-			$this->sample_content_importer->apply_reading_settings( $this->manifest['settings'] );
-		}
+		$this->sample_content_importer->import_posts( $this->manifest['posts'] );
 	}
 
 	/**
 	 * Step: Import navigation menus.
 	 */
 	private function import_menus() {
-		if ( empty( $this->manifest['navigation'] ) ) {
+		if ( empty( $this->manifest['nav_menus'] ) ) {
 			DBCORE_Import_Logger::info( 'No navigation data in manifest.' );
 			return;
 		}
@@ -226,7 +276,7 @@ class DBCORE_Content_Importer {
 		/* Transform manifest navigation into menu importer format */
 		$menus = array();
 
-		foreach ( $this->manifest['navigation'] as $location => $items ) {
+		foreach ( $this->manifest['nav_menus'] as $location => $items ) {
 			if ( ! is_array( $items ) ) {
 				continue;
 			}

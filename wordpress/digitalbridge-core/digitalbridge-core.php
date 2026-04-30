@@ -42,6 +42,7 @@ require_once DBCORE_DIR . 'includes/class-admin-dashboard.php';
 /* ============================================================
    Importer Engine
    ============================================================ */
+require_once DBCORE_DIR . 'includes/importer/manifest.php';
 require_once DBCORE_DIR . 'includes/importer/class-import-logger.php';
 require_once DBCORE_DIR . 'includes/importer/class-importer-utils.php';
 require_once DBCORE_DIR . 'includes/importer/class-content-importer.php';
@@ -102,3 +103,15 @@ function dbcore_action_links( $links ) {
 	return $links;
 }
 add_filter( 'plugin_action_links_' . DBCORE_BASENAME, 'dbcore_action_links' );
+
+// Remove legacy (broken) Import Demo menu if present. Keep only unified Import Content path.
+function dbcore_remove_legacy_import_menu() {
+    if ( function_exists( 'remove_menu_page' ) ) {
+        remove_menu_page( 'digitalbridge-dashboard' );
+    }
+    if ( function_exists( 'remove_submenu_page' ) ) {
+        remove_submenu_page( 'digitalbridge-dashboard', 'digitalbridge-dashboard' );
+        remove_submenu_page( 'digitalbridge-dashboard', 'digitalbridge-import' );
+    }
+}
+add_action( 'admin_menu', 'dbcore_remove_legacy_import_menu', 999 );
