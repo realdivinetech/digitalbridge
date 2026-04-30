@@ -58,7 +58,7 @@ class DBCORE_Elementor_Widgets {
         if ( class_exists( $class_name ) ) return;
 
         $eval_code = "
-        class $class_name extends \Elementor\Widget_Base {
+        class $class_name extends \\Elementor\\Widget_Base {
             public function get_name() { return 'db-$slug'; }
             public function get_title() { return __( '$name', 'digitalbridge-core' ); }
             public function get_icon() { return 'eicon-post-content'; }
@@ -69,14 +69,14 @@ class DBCORE_Elementor_Widgets {
                     'content_section',
                     [
                         'label' => __( 'Settings', 'digitalbridge-core' ),
-                        'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+                        'tab'   => \\Elementor\\Controls_Manager::TAB_CONTENT,
                     ]
                 );
 
                 \$this->add_control(
                     'notice',
                     [
-                        'type' => \Elementor\Controls_Manager::RAW_HTML,
+                        'type' => \\Elementor\\Controls_Manager::RAW_HTML,
                         'raw'  => __( 'This widget renders the premium theme section. Content is managed via Customizer or Manifest.', 'digitalbridge-core' ),
                     ]
                 );
