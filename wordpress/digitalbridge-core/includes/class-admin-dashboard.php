@@ -48,6 +48,7 @@ class DBCORE_Admin_Dashboard {
 	}
 
 	public static function register_menu() {
+		// Main Top Level Menu
 		add_menu_page(
 			__( 'DigitalBridge', 'digitalbridge-core' ),
 			__( 'DigitalBridge', 'digitalbridge-core' ),
@@ -57,10 +58,46 @@ class DBCORE_Admin_Dashboard {
 			'dashicons-building',
 			30
 		);
+
+		// Explicitly add Dashboard as the first submenu to prevent CPTs from hijacking the parent click
+		add_submenu_page(
+			self::$menu_slug,
+			__( 'Dashboard', 'digitalbridge-core' ),
+			__( 'Dashboard', 'digitalbridge-core' ),
+			'manage_options',
+			self::$menu_slug,
+			array( __CLASS__, 'render_dashboard' )
+		);
+
+		// Add specific submenus for better discoverability in the sidebar
+		add_submenu_page(
+			self::$menu_slug,
+			__( 'Settings', 'digitalbridge-core' ),
+			__( 'Settings', 'digitalbridge-core' ),
+			'manage_options',
+			self::$menu_slug . '-settings',
+			array( __CLASS__, 'render_dashboard' )
+		);
+
+		add_submenu_page(
+			self::$menu_slug,
+			__( 'Import Content', 'digitalbridge-core' ),
+			__( 'Import Content', 'digitalbridge-core' ),
+			'manage_options',
+			self::$menu_slug . '-import',
+			array( __CLASS__, 'render_dashboard' )
+		);
 	}
 
 	public static function enqueue_assets( $hook ) {
-		if ( 'toplevel_page_' . self::$menu_slug !== $hook ) {
+		// Load assets on the main dashboard and all our custom submenus
+		if ( strpos( $hook, 'digitalbridge' ) === false ) {
+			return;
+		}
+
+		// Don't load our custom dashboard CSS on CPT list pages to avoid conflicts
+		$screen = get_current_screen();
+		if ( isset( $screen->post_type ) && strpos( $screen->post_type, 'db_' ) === 0 ) {
 			return;
 		}
 
@@ -112,7 +149,17 @@ class DBCORE_Admin_Dashboard {
 	}
 
 	public static function render_dashboard() {
+		$screen = get_current_screen();
 		$active_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'dashboard';
+
+		// Handle tab redirection from specific submenus
+		if ( isset( $screen->id ) ) {
+			if ( strpos( $screen->id, 'digitalbridge-settings' ) !== false ) {
+				$active_tab = 'settings';
+			} elseif ( strpos( $screen->id, 'digitalbridge-import' ) !== false ) {
+				$active_tab = 'import-content';
+			}
+		}
 		?>
 		<div class="dbcore-admin">
 			<header class="dbcore-admin__header">
