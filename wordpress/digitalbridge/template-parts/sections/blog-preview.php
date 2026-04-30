@@ -5,10 +5,11 @@
  * @package DigitalBridge
  */
 
-$posts = new WP_Query( array(
+$posts = digitalbridge_cached_query( 'blog_preview', array(
 	'post_type'      => 'post',
 	'posts_per_page' => 3,
 	'post_status'    => 'publish',
+	'no_found_rows'  => true,
 ) );
 
 $section_title = get_theme_mod( 'digitalbridge_blog_heading', __( 'Latest Insights', 'digitalbridge' ) );
@@ -25,34 +26,23 @@ $view_all_text = get_theme_mod( 'digitalbridge_blog_link', __( 'View All Article
 			<a href="<?php echo esc_url( home_url( '/insights' ) ); ?>" class="db-blog-preview__link animate-on-scroll animate-fade-in animate-delay-200"><?php echo esc_html( $view_all_text ); ?></a>
 		</div>
 
-		<?php if ( $posts->have_posts() ) : ?>
+		<?php if ( ! empty( $posts ) ) : ?>
 			<div class="db-blog-preview__grid">
-				<?php
-				$i = 0;
-				while ( $posts->have_posts() ) : $posts->the_post();
-					$category = get_the_category();
-					$cat_name = ! empty( $category ) ? $category[0]->name : __( 'Insights', 'digitalbridge' );
-					?>
+				<?php foreach ( $posts as $i => $post_data ) : ?>
 					<article class="db-blog-preview__card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 						<div class="db-blog-preview__card-image">
-							<?php if ( has_post_thumbnail() ) : ?>
-								<?php the_post_thumbnail( 'db-card', array( 'alt' => get_the_title() ) ); ?>
-							<?php endif; ?>
+							<?php echo $post_data['thumbnail']; ?>
 						</div>
 						<div class="db-blog-preview__card-body">
-							<span class="db-blog-preview__card-category"><?php echo esc_html( $cat_name ); ?></span>
-							<h3 class="db-blog-preview__card-title"><?php the_title(); ?></h3>
+							<span class="db-blog-preview__card-category"><?php echo ! empty( $post_data['categories'] ) ? esc_html( $post_data['categories'][0]->name ) : esc_html__( 'Insights', 'digitalbridge' ); ?></span>
+							<h3 class="db-blog-preview__card-title"><a href="<?php echo esc_url( $post_data['permalink'] ); ?>"><?php echo esc_html( $post_data['title'] ); ?></a></h3>
 							<div class="db-blog-preview__card-footer">
-								<span class="db-blog-preview__card-date"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></span>
+								<span class="db-blog-preview__card-date"><?php echo esc_html( $post_data['date'] ); ?></span>
 								<span class="db-blog-preview__card-arrow">&rarr;</span>
 							</div>
 						</div>
 					</article>
-					<?php
-					$i++;
-				endwhile;
-				wp_reset_postdata();
-				?>
+				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>
 	</div>

@@ -17,7 +17,7 @@ get_header(); ?>
 				<article id="post-<?php the_ID(); ?>" <?php post_class( 'db-case-study-card' ); ?>>
 					<?php if ( has_post_thumbnail() ) : ?>
 						<a href="<?php the_permalink(); ?>" class="db-case-study-card__image">
-							<?php the_post_thumbnail( 'medium' ); ?>
+							<?php the_post_thumbnail( 'medium', array( 'loading' => 'lazy' ) ); ?>
 						</a>
 					<?php endif; ?>
 					<header class="db-case-study-card__header">

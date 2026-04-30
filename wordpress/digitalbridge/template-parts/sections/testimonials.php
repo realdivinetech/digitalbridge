@@ -5,13 +5,15 @@
  * @package DigitalBridge
  */
 
-$testimonials = new WP_Query( array(
-	'post_type'      => 'db_testimonial',
-	'posts_per_page' => -1,
-	'orderby'        => 'date',
-	'order'          => 'ASC',
-	'post_status'    => 'publish',
-) );
+$testimonials = digitalbridge_cached_query( 'testimonials', array(
+	'post_type'              => 'db_testimonial',
+	'posts_per_page'         => -1,
+	'orderby'                => 'date',
+	'order'                  => 'ASC',
+	'post_status'            => 'publish',
+	'no_found_rows'          => true,
+	'update_post_term_cache' => false,
+), 2 * HOUR_IN_SECONDS );
 
 $section_label = get_theme_mod( 'digitalbridge_testimonials_label', __( 'Institutional Trust', 'digitalbridge' ) );
 $section_title = get_theme_mod( 'digitalbridge_testimonials_title', __( 'Voices of <span style="color:var(--color-primary);font-style:italic;">Innovation.</span>', 'digitalbridge' ) );
@@ -50,7 +52,7 @@ $default_testimonials = array(
 				<p class="db-testimonials__subtitle"><?php echo esc_html( $section_subtitle ); ?></p>
 				<div class="db-testimonials__dots" role="tablist">
 					<?php
-					$count = $testimonials->have_posts() ? $testimonials->post_count : count( $default_testimonials );
+					$count = ! empty( $testimonials ) ? count( $testimonials ) : count( $default_testimonials );
 					for ( $i = 0; $i < $count; $i++ ) : ?>
 						<button type="button" class="db-testimonials__dot <?php echo 0 === $i ? 'db-testimonials__dot--active' : 'db-testimonials__dot--inactive'; ?>" data-index="<?php echo esc_attr( $i ); ?>" role="tab" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-label="<?php printf( esc_attr__( 'Go to testimonial %d', 'digitalbridge' ), $i + 1 ); ?>"></button>
 					<?php endfor; ?>
@@ -60,20 +62,20 @@ $default_testimonials = array(
 			<div class="db-testimonials__carousel">
 				<?php
 				$i = 0;
-				if ( $testimonials->have_posts() ) :
-					while ( $testimonials->have_posts() ) : $testimonials->the_post();
-						$quote  = get_post_meta( get_the_ID(), '_db_testimonial_quote', true );
-						$author = get_post_meta( get_the_ID(), '_db_testimonial_author', true ) ?: get_the_title();
-						$role   = get_post_meta( get_the_ID(), '_db_testimonial_role', true );
-						$image  = has_post_thumbnail() ? get_the_post_thumbnail_url( get_the_ID(), 'db-thumb' ) : '';
+				if ( ! empty( $testimonials ) ) :
+					foreach ( $testimonials as $post_data ) :
+						$quote  = $post_data['meta']['_db_testimonial_quote'][0] ?? '';
+						$author = ( $post_data['meta']['_db_testimonial_author'][0] ?? '' ) ?: $post_data['title'];
+						$role   = $post_data['meta']['_db_testimonial_role'][0] ?? '';
+						$image  = get_the_post_thumbnail_url( $post_data['ID'], 'db-thumb' ) ?: '';
 						?>
 						<div class="db-testimonials__slide <?php echo 0 === $i ? 'db-testimonials__slide--active' : ''; ?>">
 							<div class="db-testimonials__card glass-card">
 								<svg class="db-testimonials__quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-								<p class="db-testimonials__quote-text">"<?php echo esc_html( $quote ?: get_the_excerpt() ); ?>"</p>
+								<p class="db-testimonials__quote-text">"<?php echo esc_html( $quote ?: $post_data['excerpt'] ); ?>"</p>
 								<div class="db-testimonials__author">
 									<?php if ( $image ) : ?>
-										<div class="db-testimonials__author-image"><img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $author ); ?>"></div>
+										<div class="db-testimonials__author-image"><img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $author ); ?>" loading="lazy"></div>
 									<?php else : ?>
 										<div class="db-testimonials__author-image" style="background:var(--color-primary);"></div>
 									<?php endif; ?>
@@ -86,8 +88,7 @@ $default_testimonials = array(
 						</div>
 						<?php
 						$i++;
-					endwhile;
-					wp_reset_postdata();
+					endforeach;
 				else :
 					foreach ( $default_testimonials as $idx => $t ) : ?>
 						<div class="db-testimonials__slide <?php echo 0 === $idx ? 'db-testimonials__slide--active' : ''; ?>">
@@ -95,7 +96,7 @@ $default_testimonials = array(
 								<svg class="db-testimonials__quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
 								<p class="db-testimonials__quote-text">"<?php echo esc_html( $t['quote'] ); ?>"</p>
 								<div class="db-testimonials__author">
-									<div class="db-testimonials__author-image"><img src="<?php echo esc_url( $t['image'] ); ?>" alt="<?php echo esc_attr( $t['author'] ); ?>"></div>
+									<div class="db-testimonials__author-image"><img src="<?php echo esc_url( $t['image'] ); ?>" alt="<?php echo esc_attr( $t['author'] ); ?>" loading="lazy"></div>
 									<div>
 										<div class="db-testimonials__author-name"><?php echo esc_html( $t['author'] ); ?></div>
 										<div class="db-testimonials__author-role"><?php echo esc_html( $t['role'] ); ?></div>

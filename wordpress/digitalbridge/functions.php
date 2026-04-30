@@ -67,6 +67,24 @@ function digitalbridge_setup() {
 add_action( 'after_setup_theme', 'digitalbridge_setup' );
 
 /* ============================================================
+   Security Headers & Cache Control
+   ============================================================ */
+function digitalbridge_send_headers() {
+	if ( ! is_admin() ) {
+		header( 'X-Content-Type-Options: nosniff' );
+		header( 'X-Frame-Options: SAMEORIGIN' );
+		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+		header( 'Permissions-Policy: geolocation=(), microphone=(), camera=()' );
+
+		/* Cache control for public content */
+		if ( ! is_user_logged_in() ) {
+			header( 'Cache-Control: public, max-age=3600, must-revalidate' );
+		}
+	}
+}
+add_action( 'template_redirect', 'digitalbridge_send_headers' );
+
+/* ============================================================
    Google Fonts Loading (Dynamic based on Customizer)
    ============================================================ */
 function digitalbridge_google_fonts_url() {
@@ -110,21 +128,13 @@ function digitalbridge_enqueue_scripts() {
 	/* Dynamic CSS from Customizer */
 	wp_add_inline_style( 'digitalbridge-style', digitalbridge_generate_custom_css() );
 
-	/* Component JS (loaded before main.js which calls their init methods) */
+	/* Core scripts - always loaded */
 	wp_enqueue_script( 'digitalbridge-navbar', DIGITALBRIDGE_URI . '/assets/js/navbar.js', array(), DIGITALBRIDGE_VERSION, true );
 	wp_enqueue_script( 'digitalbridge-theme-toggle', DIGITALBRIDGE_URI . '/assets/js/theme-toggle.js', array(), DIGITALBRIDGE_VERSION, true );
-	wp_enqueue_script( 'digitalbridge-stats-counter', DIGITALBRIDGE_URI . '/assets/js/stats-counter.js', array(), DIGITALBRIDGE_VERSION, true );
-	wp_enqueue_script( 'digitalbridge-testimonials', DIGITALBRIDGE_URI . '/assets/js/testimonials.js', array(), DIGITALBRIDGE_VERSION, true );
-	wp_enqueue_script( 'digitalbridge-contact-form', DIGITALBRIDGE_URI . '/assets/js/contact-form.js', array(), DIGITALBRIDGE_VERSION, true );
-	wp_enqueue_script( 'digitalbridge-resource-search', DIGITALBRIDGE_URI . '/assets/js/resource-search.js', array(), DIGITALBRIDGE_VERSION, true );
-	wp_enqueue_script( 'digitalbridge-faq', DIGITALBRIDGE_URI . '/assets/js/faq.js', array(), DIGITALBRIDGE_VERSION, true );
-	wp_enqueue_script( 'digitalbridge-newsletter', DIGITALBRIDGE_URI . '/assets/js/newsletter.js', array(), DIGITALBRIDGE_VERSION, true );
 	wp_enqueue_script( 'digitalbridge-scroll', DIGITALBRIDGE_URI . '/assets/js/scroll.js', array(), DIGITALBRIDGE_VERSION, true );
-
-	/* Animations JS */
 	wp_enqueue_script( 'digitalbridge-animations', DIGITALBRIDGE_URI . '/assets/js/animations.js', array(), DIGITALBRIDGE_VERSION, true );
 
-	/* Localize scripts with animation settings */
+	/* Localize animations settings */
 	wp_localize_script( 'digitalbridge-animations', 'dbAnimationSettings', array(
 		'enabled'   => get_theme_mod( 'digitalbridge_animations_enabled', true ),
 		'speed'     => get_theme_mod( 'digitalbridge_animation_speed', '0.6' ),
@@ -132,19 +142,74 @@ function digitalbridge_enqueue_scripts() {
 		'type'      => get_theme_mod( 'digitalbridge_animation_type', 'fade-in-up' ),
 	) );
 
+	/* Localize navigation strings */
+	wp_localize_script( 'digitalbridge-navbar', 'dbNavStrings', array(
+		'menuToggle' => esc_html__( 'Toggle menu', 'digitalbridge' ),
+	) );
+
+	/* Conditional scripts - load only where needed */
+	$has_testimonials = has_shortcode( get_post_field( 'post_content', get_the_ID() ), 'digitalbridge_testimonials' )
+		|| is_front_page() || is_page_template( array( 'page-about.php', 'page-services.php' ) );
+	$has_stats = has_shortcode( get_post_field( 'post_content', get_the_ID() ), 'digitalbridge_stats' )
+		|| is_front_page() || is_page( 'about' );
+	$has_contact = has_shortcode( get_post_field( 'post_content', get_the_ID() ), 'digitalbridge_contact' )
+		|| is_page_template( 'page-contact.php' );
+	$has_faq = has_shortcode( get_post_field( 'post_content', get_the_ID() ), 'digitalbridge_faq' )
+		|| is_page_template( 'page-contact.php' ) || is_post_type_archive( 'db_faq' );
+	$has_resource_search = is_page_template( 'page-resources.php' )
+		|| is_post_type_archive( 'db_resource' );
+	$has_newsletter = has_shortcode( get_post_field( 'post_content', get_the_ID() ), 'digitalbridge_newsletter' )
+		|| is_front_page() || is_page_template( array( 'page-insights.php', 'page-contact.php' ) );
+
+	if ( $has_testimonials ) {
+		wp_enqueue_script( 'digitalbridge-testimonials', DIGITALBRIDGE_URI . '/assets/js/testimonials.js', array(), DIGITALBRIDGE_VERSION, true );
+	}
+	if ( $has_stats ) {
+		wp_enqueue_script( 'digitalbridge-stats-counter', DIGITALBRIDGE_URI . '/assets/js/stats-counter.js', array(), DIGITALBRIDGE_VERSION, true );
+	}
+	if ( $has_contact ) {
+		wp_enqueue_script( 'digitalbridge-contact-form', DIGITALBRIDGE_URI . '/assets/js/contact-form.js', array(), DIGITALBRIDGE_VERSION, true );
+		wp_localize_script( 'digitalbridge-contact-form', 'dbContactStrings', array(
+			'success'   => esc_html__( 'Message sent successfully!', 'digitalbridge' ),
+			'error'     => esc_html__( 'An error occurred. Please try again.', 'digitalbridge' ),
+			'network'   => esc_html__( 'Network error. Please try again.', 'digitalbridge' ),
+			'timeout'   => esc_html__( 'Request timed out. Please try again.', 'digitalbridge' ),
+		) );
+	}
+	if ( $has_resource_search ) {
+		wp_enqueue_script( 'digitalbridge-resource-search', DIGITALBRIDGE_URI . '/assets/js/resource-search.js', array(), DIGITALBRIDGE_VERSION, true );
+		wp_localize_script( 'digitalbridge-resource-search', 'dbResourceStrings', array(
+			'noResults' => esc_html__( 'No resources found.', 'digitalbridge' ),
+			'searching' => esc_html__( 'Searching...', 'digitalbridge' ),
+		) );
+	}
+	if ( $has_faq ) {
+		wp_enqueue_script( 'digitalbridge-faq', DIGITALBRIDGE_URI . '/assets/js/faq.js', array(), DIGITALBRIDGE_VERSION, true );
+	}
+	if ( $has_newsletter ) {
+		wp_enqueue_script( 'digitalbridge-newsletter', DIGITALBRIDGE_URI . '/assets/js/newsletter.js', array(), DIGITALBRIDGE_VERSION, true );
+		wp_localize_script( 'digitalbridge-newsletter', 'dbNewsletterStrings', array(
+			'success'   => esc_html__( 'Successfully subscribed!', 'digitalbridge' ),
+			'error'     => esc_html__( 'An error occurred. Please try again.', 'digitalbridge' ),
+			'network'   => esc_html__( 'Network error. Please try again.', 'digitalbridge' ),
+			'timeout'   => esc_html__( 'Request timed out. Please try again.', 'digitalbridge' ),
+		) );
+	}
+
 	/* Main JS (calls init on all components) */
 	$js_deps = array(
 		'digitalbridge-navbar',
 		'digitalbridge-theme-toggle',
-		'digitalbridge-stats-counter',
-		'digitalbridge-testimonials',
-		'digitalbridge-contact-form',
-		'digitalbridge-resource-search',
-		'digitalbridge-faq',
-		'digitalbridge-newsletter',
 		'digitalbridge-scroll',
 		'digitalbridge-animations',
 	);
+	if ( $has_testimonials ) $js_deps[] = 'digitalbridge-testimonials';
+	if ( $has_stats ) $js_deps[] = 'digitalbridge-stats-counter';
+	if ( $has_contact ) $js_deps[] = 'digitalbridge-contact-form';
+	if ( $has_resource_search ) $js_deps[] = 'digitalbridge-resource-search';
+	if ( $has_faq ) $js_deps[] = 'digitalbridge-faq';
+	if ( $has_newsletter ) $js_deps[] = 'digitalbridge-newsletter';
+
 	wp_enqueue_script( 'digitalbridge-main', DIGITALBRIDGE_URI . '/assets/js/main.js', $js_deps, DIGITALBRIDGE_VERSION, true );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
@@ -460,3 +525,102 @@ function digitalbridge_admin_custom_styles() {
 	</style>';
 }
 add_action( 'customize_controls_print_styles', 'digitalbridge_admin_custom_styles' );
+
+/* ============================================================
+   Cached WP_Query Helper
+   Wraps section queries with transient caching for performance.
+   Cache invalidates on save_post, delete_post, or switch_theme.
+   ============================================================ */
+function digitalbridge_cached_query( $cache_key, $query_args, $ttl = HOUR_IN_SECONDS ) {
+	$cached = get_transient( 'db_query_' . $cache_key );
+	if ( false !== $cached && ! is_customize_preview() ) {
+		return $cached;
+	}
+
+	$query = new WP_Query( $query_args );
+	$posts = array();
+
+	if ( $query->have_posts() ) {
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			$posts[] = array(
+				'ID'            => get_the_ID(),
+				'title'         => get_the_title(),
+				'permalink'     => get_permalink(),
+				'excerpt'       => get_the_excerpt(),
+				'thumbnail_url' => get_the_post_thumbnail_url( get_the_ID(), 'db-card' ),
+				'thumbnail'     => has_post_thumbnail() ? get_the_post_thumbnail( get_the_ID(), 'db-card', array( 'loading' => 'lazy' ) ) : '',
+				'date'          => get_the_date( 'F j, Y' ),
+				'categories'    => get_the_category(),
+				'meta'          => get_post_meta( get_the_ID() ),
+			);
+		}
+		wp_reset_postdata();
+	}
+
+	set_transient( 'db_query_' . $cache_key, $posts, $ttl );
+	return $posts;
+}
+
+function digitalbridge_invalidate_query_cache() {
+	global $wpdb;
+	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '_transient_db_query_%'" );
+}
+add_action( 'save_post', 'digitalbridge_invalidate_query_cache' );
+add_action( 'delete_post', 'digitalbridge_invalidate_query_cache' );
+add_action( 'switch_theme', 'digitalbridge_invalidate_query_cache' );
+
+/* ============================================================
+   SEO Meta Tags (Open Graph, Twitter Cards)
+   ============================================================ */
+function digitalbridge_output_seo_meta() {
+	if ( is_admin() ) return;
+
+	$og_type    = 'website';
+	$og_title   = get_bloginfo( 'name' );
+	$og_desc    = get_bloginfo( 'description' );
+	$og_url     = home_url( '/' );
+	$og_image   = get_theme_mod( 'digitalbridge_og_default_image', '' );
+	$site_name  = get_bloginfo( 'name' );
+
+	if ( is_singular() ) {
+		global $post;
+		$og_type  = 'article';
+		$og_title = get_the_title( $post );
+		$og_desc  = wp_trim_words( get_the_excerpt( $post ), 30 );
+		$og_url   = get_permalink( $post );
+
+		if ( has_post_thumbnail( $post ) ) {
+			$og_image = get_the_post_thumbnail_url( $post, 'large' );
+		}
+	} elseif ( is_archive() || is_search() ) {
+		$og_title = wp_get_document_title();
+		$og_desc  = is_category() ? category_description() : wp_trim_words( get_the_archive_description(), 30 );
+	}
+
+	$og_image = $og_image ?: get_theme_mod( 'digitalbridge_og_default_image', '' );
+	if ( ! $og_image ) {
+		$logo_id = get_theme_mod( 'custom_logo' );
+		if ( $logo_id ) {
+			$og_image = wp_get_attachment_image_url( $logo_id, 'large' );
+		}
+	}
+
+	echo '<meta property="og:type" content="' . esc_attr( $og_type ) . '">' . "\n";
+	echo '<meta property="og:title" content="' . esc_attr( $og_title ) . '">' . "\n";
+	echo '<meta property="og:description" content="' . esc_attr( $og_desc ) . '">' . "\n";
+	echo '<meta property="og:url" content="' . esc_url( $og_url ) . '">' . "\n";
+	if ( $og_image ) {
+		echo '<meta property="og:image" content="' . esc_url( $og_image ) . '">' . "\n";
+		echo '<meta property="og:image:width" content="1200">' . "\n";
+		echo '<meta property="og:image:height" content="630">' . "\n";
+	}
+	echo '<meta property="og:site_name" content="' . esc_attr( $site_name ) . '">' . "\n";
+	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+	echo '<meta name="twitter:title" content="' . esc_attr( $og_title ) . '">' . "\n";
+	echo '<meta name="twitter:description" content="' . esc_attr( $og_desc ) . '">' . "\n";
+	if ( $og_image ) {
+		echo '<meta name="twitter:image" content="' . esc_url( $og_image ) . '">' . "\n";
+	}
+}
+add_action( 'wp_head', 'digitalbridge_output_seo_meta', 5 );

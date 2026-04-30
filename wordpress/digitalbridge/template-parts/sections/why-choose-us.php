@@ -5,13 +5,15 @@
  * @package DigitalBridge
  */
 
-$features = new WP_Query( array(
-	'post_type'      => 'db_feature',
-	'posts_per_page' => -1,
-	'orderby'        => 'menu_order',
-	'order'          => 'ASC',
-	'post_status'    => 'publish',
-) );
+$features = digitalbridge_cached_query( 'why_choose_us', array(
+	'post_type'              => 'db_feature',
+	'posts_per_page'         => -1,
+	'orderby'                => 'menu_order',
+	'order'                  => 'ASC',
+	'post_status'            => 'publish',
+	'no_found_rows'          => true,
+	'update_post_term_cache' => false,
+), 3 * HOUR_IN_SECONDS );
 
 $section_label = get_theme_mod( 'digitalbridge_why_label', __( 'System Integrity', 'digitalbridge' ) );
 $section_heading = get_theme_mod( 'digitalbridge_why_heading', __( 'Why Partner <span style="color:var(--color-primary);font-style:italic;">With Us?</span>', 'digitalbridge' ) );
@@ -42,9 +44,9 @@ $default_features = array(
 			<div class="db-why-choose-us__cards">
 				<?php
 				$i = 0;
-				if ( $features->have_posts() ) :
-					while ( $features->have_posts() ) : $features->the_post();
-						$desc = get_post_meta( get_the_ID(), '_db_feature_desc', true ) ?: get_the_excerpt();
+				if ( ! empty( $features ) ) :
+					foreach ( $features as $post_data ) :
+						$desc = ( $post_data['meta']['_db_feature_desc'][0] ?? '' ) ?: $post_data['excerpt'];
 						?>
 						<div class="db-why-choose-us__card glass-card glow-hover animate-on-scroll animate-fade-in-scale animate-delay-<?php echo esc_attr( ( $i + 1 ) * 50 ); ?>">
 							<div class="db-why-choose-us__card-inner">
@@ -52,15 +54,14 @@ $default_features = array(
 									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
 								</div>
 								<div class="db-why-choose-us__card-text">
-									<h4 class="db-why-choose-us__card-title"><?php the_title(); ?></h4>
+									<h4 class="db-why-choose-us__card-title"><?php echo esc_html( $post_data['title'] ); ?></h4>
 									<p class="db-why-choose-us__card-desc"><?php echo esc_html( wp_trim_words( $desc, 8 ) ); ?></p>
 								</div>
 							</div>
 						</div>
 						<?php
 						$i++;
-					endwhile;
-					wp_reset_postdata();
+					endforeach;
 				else :
 					foreach ( $default_features as $idx => $f ) :
 						?>

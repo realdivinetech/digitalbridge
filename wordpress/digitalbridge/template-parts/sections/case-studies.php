@@ -5,11 +5,13 @@
  * @package DigitalBridge
  */
 
-$projects = new WP_Query( array(
-	'post_type'      => 'db_case_study',
-	'posts_per_page' => 3,
-	'post_status'    => 'publish',
-) );
+$projects = digitalbridge_cached_query( 'case_studies', array(
+	'post_type'              => 'db_case_study',
+	'posts_per_page'         => 3,
+	'post_status'            => 'publish',
+	'no_found_rows'          => true,
+	'update_post_term_cache' => false,
+), 2 * HOUR_IN_SECONDS );
 
 $section_label = get_theme_mod( 'digitalbridge_projects_caption', __( 'Case Studies', 'digitalbridge' ) );
 $section_heading = get_theme_mod( 'digitalbridge_projects_heading', __( 'Proven Results in <span style="color:var(--color-primary);">Publishing.</span>', 'digitalbridge' ) );
@@ -34,23 +36,23 @@ $default_images = array(
 			</a>
 		</div>
 
-		<?php if ( $projects->have_posts() ) : ?>
+		<?php if ( ! empty( $projects ) ) : ?>
 			<div class="db-projects__grid">
 				<?php
 				$i = 0;
-				while ( $projects->have_posts() ) : $projects->the_post();
-					$client = get_post_meta( get_the_ID(), '_db_case_study_client', true ) ?: get_the_excerpt();
-					$image  = has_post_thumbnail() ? get_the_post_thumbnail_url( get_the_ID(), 'db-card' ) : $default_images[ $i % count( $default_images ) ];
+				foreach ( $projects as $post_data ) :
+					$client = ( $post_data['meta']['_db_case_study_client'][0] ?? '' ) ?: $post_data['excerpt'];
+					$image  = $post_data['thumbnail_url'] ?: $default_images[ $i % count( $default_images ) ];
 					?>
 					<article class="db-projects__card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 						<div class="db-projects__card-image">
-							<img src="<?php echo esc_url( $image ); ?>" alt="<?php the_title_attribute(); ?>">
+							<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $post_data['title'] ); ?>" loading="lazy">
 							<div class="db-projects__card-image-tint"></div>
 						</div>
 						<div class="db-projects__card-content">
 							<div class="db-projects__card-client"><?php echo esc_html( $client ); ?></div>
-							<h3 class="db-projects__card-title"><?php the_title(); ?></h3>
-							<p class="db-projects__card-desc"><?php echo esc_html( wp_trim_words( get_the_content(), 20 ) ); ?></p>
+							<h3 class="db-projects__card-title"><?php echo esc_html( $post_data['title'] ); ?></h3>
+							<p class="db-projects__card-desc"><?php echo esc_html( wp_trim_words( $post_data['excerpt'], 20 ) ); ?></p>
 						</div>
 					</article>
 					<?php

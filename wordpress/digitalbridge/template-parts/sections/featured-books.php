@@ -5,11 +5,13 @@
  * @package DigitalBridge
  */
 
-$books = new WP_Query( array(
-	'post_type'      => 'db_book',
-	'posts_per_page' => 3,
-	'post_status'    => 'publish',
-) );
+$books = digitalbridge_cached_query( 'featured_books', array(
+	'post_type'              => 'db_book',
+	'posts_per_page'         => 3,
+	'post_status'            => 'publish',
+	'no_found_rows'          => true,
+	'update_post_term_cache' => false,
+), 2 * HOUR_IN_SECONDS );
 
 $section_label = get_theme_mod( 'digitalbridge_books_caption', __( 'Media Catalog', 'digitalbridge' ) );
 $section_heading = get_theme_mod( 'digitalbridge_books_heading', __( 'Featured <span style="color:var(--color-primary);font-style:italic;">Publications.</span>', 'digitalbridge' ) );
@@ -34,24 +36,24 @@ $default_images = array(
 			</a>
 		</div>
 
-		<?php if ( $books->have_posts() ) : ?>
+		<?php if ( ! empty( $books ) ) : ?>
 			<div class="db-books__grid">
 				<?php
 				$i = 0;
-				while ( $books->have_posts() ) : $books->the_post();
-					$cat = get_post_meta( get_the_ID(), '_db_book_category', true ) ?: get_the_excerpt();
-					$id  = get_post_meta( get_the_ID(), '_db_book_id', true ) ?: 'DB-' . str_pad( $i + 1, 3, '0', STR_PAD_LEFT );
-					$vol = get_post_meta( get_the_ID(), '_db_book_vol', true ) ?: '';
-					$image = has_post_thumbnail() ? get_the_post_thumbnail_url( get_the_ID(), 'db-book' ) : $default_images[ $i % count( $default_images ) ];
+				foreach ( $books as $post_data ) :
+					$cat = ( $post_data['meta']['_db_book_category'][0] ?? '' ) ?: $post_data['excerpt'];
+					$id  = ( $post_data['meta']['_db_book_id'][0] ?? '' ) ?: 'DB-' . str_pad( $i + 1, 3, '0', STR_PAD_LEFT );
+					$vol = $post_data['meta']['_db_book_vol'][0] ?? '';
+					$image = $post_data['thumbnail_url'] ?: $default_images[ $i % count( $default_images ) ];
 					?>
 					<div class="db-books__card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 						<div class="db-books__card-image-wrapper">
-							<img src="<?php echo esc_url( $image ); ?>" alt="<?php the_title_attribute(); ?>" class="db-books__card-image">
+							<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $post_data['title'] ); ?>" class="db-books__card-image" loading="lazy">
 							<div class="db-books__card-gradient"></div>
 							<div class="db-books__card-badge"><div class="db-books__card-badge-dot"></div></div>
 							<div class="db-books__card-content">
 								<div class="db-books__card-category"><?php echo esc_html( $cat ); ?></div>
-								<h3 class="db-books__card-title"><?php the_title(); ?></h3>
+								<h3 class="db-books__card-title"><?php echo esc_html( $post_data['title'] ); ?></h3>
 								<div class="db-books__card-meta">
 									<?php if ( $vol ) : ?><span class="db-books__card-vol"><?php echo esc_html( $vol ); ?></span><?php endif; ?>
 									<div class="db-books__card-meta-line"></div>

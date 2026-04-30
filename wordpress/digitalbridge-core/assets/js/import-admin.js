@@ -86,14 +86,24 @@
 				} else {
 					updateStepStatus( step, 'error' );
 					addLog( 'error', 'Failed: ' + step + ( response.data ? ' - ' + response.data.message : '' ) );
+					$btn.prop( 'disabled', false ).text( 'Import Failed - Retry' );
+					addLog( 'error', '=== Import halted due to errors ===' );
+					return;
 				}
 
 				runImportSteps( steps, index + 1 );
 			},
 			error: function( xhr ) {
 				updateStepStatus( step, 'error' );
-				addLog( 'error', 'AJAX error on step: ' + step );
-				runImportSteps( steps, index + 1 );
+				var errorMsg = 'AJAX error on step: ' + step;
+				if ( xhr.status === 0 ) {
+					errorMsg += ' (Connection lost or server timeout)';
+				} else if ( xhr.status === 500 ) {
+					errorMsg += ' (Server error)';
+				}
+				addLog( 'error', errorMsg );
+				$btn.prop( 'disabled', false ).text( 'Import Failed - Retry' );
+				addLog( 'error', '=== Import halted due to errors ===' );
 			}
 		} );
 	}

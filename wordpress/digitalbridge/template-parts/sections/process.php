@@ -5,13 +5,15 @@
  * @package DigitalBridge
  */
 
-$steps = new WP_Query( array(
-	'post_type'      => 'db_process_step',
-	'posts_per_page' => -1,
-	'orderby'        => 'menu_order',
-	'order'          => 'ASC',
-	'post_status'    => 'publish',
-) );
+$steps = digitalbridge_cached_query( 'process', array(
+	'post_type'              => 'db_process_step',
+	'posts_per_page'         => -1,
+	'orderby'                => 'menu_order',
+	'order'                  => 'ASC',
+	'post_status'            => 'publish',
+	'no_found_rows'          => true,
+	'update_post_term_cache' => false,
+), 3 * HOUR_IN_SECONDS );
 
 $section_label = get_theme_mod( 'digitalbridge_process_caption', __( 'Our Methodology', 'digitalbridge' ) );
 $section_heading = get_theme_mod( 'digitalbridge_process_heading', __( 'Precision from <br /><span style="color:var(--color-primary);font-style:italic;">Research to Results.</span>', 'digitalbridge' ) );
@@ -40,20 +42,20 @@ $default_images = array(
 
 			<?php
 			$i = 0;
-			if ( $steps->have_posts() ) :
-				while ( $steps->have_posts() ) : $steps->the_post();
-					$number = get_post_meta( get_the_ID(), '_db_process_number', true ) ?: sprintf( '%02d', $i + 1 );
-					$image  = has_post_thumbnail() ? get_the_post_thumbnail_url( get_the_ID(), 'db-card' ) : $default_images[ $i % count( $default_images ) ];
+			if ( ! empty( $steps ) ) :
+				foreach ( $steps as $post_data ) :
+					$number = ( $post_data['meta']['_db_process_number'][0] ?? '' ) ?: sprintf( '%02d', $i + 1 );
+					$image  = $post_data['thumbnail_url'] ?: $default_images[ $i % count( $default_images ) ];
 					?>
 					<div class="db-process__step">
 						<div class="db-process__step-number animate-on-scroll animate-fade-in-scale"><?php echo esc_html( $number ); ?></div>
 						<div class="db-process__step-content animate-on-scroll animate-fade-in-left">
-							<h3 class="db-process__step-title"><?php the_title(); ?></h3>
-							<p class="db-process__step-desc"><?php echo esc_html( get_the_excerpt() ); ?></p>
+							<h3 class="db-process__step-title"><?php echo esc_html( $post_data['title'] ); ?></h3>
+							<p class="db-process__step-desc"><?php echo esc_html( $post_data['excerpt'] ); ?></p>
 						</div>
 						<div class="db-process__step-image-wrapper animate-on-scroll animate-fade-in-right">
 							<div class="db-process__step-image-card">
-								<img src="<?php echo esc_url( $image ); ?>" alt="<?php the_title_attribute(); ?>" class="db-process__step-image">
+								<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $post_data['title'] ); ?>" class="db-process__step-image" loading="lazy">
 								<div class="db-process__step-image-tint"></div>
 							</div>
 						</div>

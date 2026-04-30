@@ -5,21 +5,25 @@
  * @package DigitalBridge
  */
 
-$services = new WP_Query( array(
-	'post_type'      => 'db_service',
-	'posts_per_page' => 6,
-	'orderby'        => 'menu_order',
-	'order'          => 'ASC',
-	'post_status'    => 'publish',
+$services = digitalbridge_cached_query( 'services', array(
+	'post_type'              => 'db_service',
+	'posts_per_page'         => 6,
+	'orderby'                => 'menu_order',
+	'order'                  => 'ASC',
+	'post_status'            => 'publish',
+	'no_found_rows'          => true,
+	'update_post_term_cache' => false,
 ) );
 
-if ( ! $services->have_posts() ) :
-	$services = new WP_Query( array(
-		'post_type'      => 'post',
-		'posts_per_page' => 6,
-		'post_status'    => 'publish',
+if ( empty( $services ) ) {
+	$services = digitalbridge_cached_query( 'services_fallback', array(
+		'post_type'              => 'post',
+		'posts_per_page'         => 6,
+		'post_status'            => 'publish',
+		'no_found_rows'          => true,
+		'update_post_term_cache' => false,
 	) );
-endif;
+}
 
 $section_caption = get_theme_mod( 'digitalbridge_services_caption', __( 'Strategic Core', 'digitalbridge' ) );
 $section_heading = get_theme_mod( 'digitalbridge_services_heading', __( 'Empowering Minds <span style="color:var(--color-primary);font-style:italic;">Through Systemic Innovation.</span>', 'digitalbridge' ) );
@@ -48,18 +52,18 @@ $default_images = array(
 		<div class="db-services__bento">
 			<?php
 			$i = 0;
-			if ( $services->have_posts() ) :
-				while ( $services->have_posts() ) : $services->the_post();
+			if ( ! empty( $services ) ) :
+				foreach ( $services as $post_data ) :
 					$has_bg   = in_array( $i, array( 0, 3, 4 ), true );
-					$image    = $has_bg ? ( has_post_thumbnail() ? get_the_post_thumbnail_url( get_the_ID(), 'db-card' ) : $default_images[ $i ] ) : '';
-					$title    = get_the_title();
-					$excerpt  = get_the_excerpt();
+					$image    = $has_bg ? ( $post_data['thumbnail_url'] ?: $default_images[ $i ] ) : '';
+					$title    = $post_data['title'];
+					$excerpt  = $post_data['excerpt'];
 					$icon_svg = digitalbridge_get_service_icon( $i );
 					?>
 					<div class="db-services__card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 						<?php if ( $has_bg && $image ) : ?>
 							<div class="db-services__card-bg">
-								<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $title ); ?>">
+								<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy">
 								<div class="db-services__card-gradient"></div>
 							</div>
 						<?php endif; ?>
@@ -79,8 +83,7 @@ $default_images = array(
 					</div>
 					<?php
 					$i++;
-				endwhile;
-				wp_reset_postdata();
+				endforeach;
 			endif;
 			?>
 		</div>

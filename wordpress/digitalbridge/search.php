@@ -4,12 +4,21 @@
 	<section class="db-blog-preview"><div class="db-container"><div class="db-blog-preview__grid">
 		<?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
 			<article class="db-blog-preview__card">
-				<div class="db-blog-preview__card-image"><?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'db-card' ); } ?></div>
+				<div class="db-blog-preview__card-image"><?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'db-card', array( 'loading' => 'lazy' ) ); } ?></div>
 				<div class="db-blog-preview__card-body"><h3 class="db-blog-preview__card-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3></div>
 			</article>
 		<?php endwhile; else : ?>
 			<p style="text-align:center;padding:4rem 0;"><?php esc_html_e( 'No results found. Try a different search.', 'digitalbridge' ); ?></p>
 		<?php endif; ?>
-	</div></div></section>
+	</div>
+	<?php
+	the_posts_pagination( array(
+		'mid_size'  => 2,
+		'prev_text' => sprintf( '<span aria-hidden="true">&larr;</span> %s', __( 'Previous', 'digitalbridge' ) ),
+		'next_text' => sprintf( '%s <span aria-hidden="true">&rarr;</span>', __( 'Next', 'digitalbridge' ) ),
+		'before_page_number' => '<span class="screen-reader-text">' . __( 'Page', 'digitalbridge' ) . ' </span>',
+	) );
+	?>
+	</div></section>
 </main>
 <?php get_footer();

@@ -5,13 +5,15 @@
  * @package DigitalBridge
  */
 
-$stats = new WP_Query( array(
-	'post_type'      => 'db_stat',
-	'posts_per_page' => 4,
-	'orderby'        => 'menu_order',
-	'order'          => 'ASC',
-	'post_status'    => 'publish',
-) );
+$stats = digitalbridge_cached_query( 'stats', array(
+	'post_type'              => 'db_stat',
+	'posts_per_page'         => 4,
+	'orderby'                => 'menu_order',
+	'order'                  => 'ASC',
+	'post_status'            => 'publish',
+	'no_found_rows'          => true,
+	'update_post_term_cache' => false,
+), 3 * HOUR_IN_SECONDS );
 
 $footer_text = get_theme_mod( 'digitalbridge_stats_footer', __( 'Empowering individuals and institutions within the <span style="color:#fff;">Afrinoverse Ecosystem.</span>', 'digitalbridge' ) );
 
@@ -34,11 +36,11 @@ $default_descs = array(
 		<div class="db-stats__grid">
 			<?php
 			$i = 0;
-			if ( $stats->have_posts() ) :
-				while ( $stats->have_posts() ) : $stats->the_post();
-					$value = get_post_meta( get_the_ID(), '_db_stat_value', true ) ?: $default_values[ $i ];
-					$suffix = get_post_meta( get_the_ID(), '_db_stat_suffix', true ) ?: $default_suffixes[ $i ];
-					$desc = get_post_meta( get_the_ID(), '_db_stat_desc', true ) ?: $default_descs[ $i ];
+			if ( ! empty( $stats ) ) :
+				foreach ( $stats as $post_data ) :
+					$value = ( $post_data['meta']['_db_stat_value'][0] ?? '' ) ?: $default_values[ $i ];
+					$suffix = ( $post_data['meta']['_db_stat_suffix'][0] ?? '' ) ?: $default_suffixes[ $i ];
+					$desc = ( $post_data['meta']['_db_stat_desc'][0] ?? '' ) ?: $default_descs[ $i ];
 					?>
 					<div class="db-stats__card animate-on-scroll animate-fade-in-scale animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 						<div class="db-stats__icon">
