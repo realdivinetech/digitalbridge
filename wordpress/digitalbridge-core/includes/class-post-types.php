@@ -146,6 +146,7 @@ class DBCORE_Post_Types {
 			'hierarchical'        => false,
 			'menu_position'       => null,
 			'show_in_menu'        => 'digitalbridge',
+			'show_in_rest'        => true, // Explicitly enable REST
 			'show_in_nav_menus'   => true,
 			'can_export'          => true,
 			'exclude_from_search' => false,
@@ -154,6 +155,12 @@ class DBCORE_Post_Types {
 		);
 
 		$arguments = wp_parse_args( $args, $defaults );
+		
+		/* Safety check for post type registration */
+		if ( empty( $post_type ) || post_type_exists( $post_type ) ) {
+			return;
+		}
+
 		register_post_type( $post_type, $arguments );
 	}
 }

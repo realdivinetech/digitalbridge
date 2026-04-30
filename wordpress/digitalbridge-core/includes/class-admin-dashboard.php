@@ -9,7 +9,7 @@ class DBCORE_Admin_Dashboard {
 	private static $menu_slug = 'digitalbridge';
 
 	public static function init() {
-		add_action( 'admin_menu', array( __CLASS__, 'register_menu' ) );
+		add_action( 'admin_menu', array( __CLASS__, 'register_menu' ), 9 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 		add_action( 'admin_post_dbcore_apply_preset', array( __CLASS__, 'apply_preset' ) );
@@ -48,7 +48,7 @@ class DBCORE_Admin_Dashboard {
 	}
 
 	public static function register_menu() {
-		// Main Top Level Menu - Dashboard is the target
+		// Main Top Level Menu
 		add_menu_page(
 			__( 'DigitalBridge', 'digitalbridge-core' ),
 			__( 'DigitalBridge', 'digitalbridge-core' ),
@@ -59,7 +59,10 @@ class DBCORE_Admin_Dashboard {
 			30
 		);
 
-		// Ensure Dashboard is the very first submenu (matching the parent slug)
+		// Remove the 'DigitalBridge' submenu that WordPress automatically adds
+		remove_submenu_page( self::$menu_slug, self::$menu_slug );
+
+		// Re-add Dashboard as the very first submenu item
 		add_submenu_page(
 			self::$menu_slug,
 			__( 'Dashboard', 'digitalbridge-core' ),
