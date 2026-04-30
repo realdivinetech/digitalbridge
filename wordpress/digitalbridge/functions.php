@@ -271,8 +271,8 @@ function digitalbridge_generate_custom_css() {
 	$css .= "--color-gray:{$gray};";
 	$css .= "--color-white:{$white};";
 	$css .= "--color-accent:{$primary};";
-	$css .= "--color-text:{$dark};";
-	$css .= "--color-text-light:{$gray};";
+	$css .= "--color-text:var(--text-primary);";
+	$css .= "--color-text-light:var(--text-secondary);";
 	$css .= "--color-brand-terracotta:{$primary};";
 	$css .= "--color-brand-charcoal:{$dark};";
 	$css .= "--color-brand-off-white:{$light};";

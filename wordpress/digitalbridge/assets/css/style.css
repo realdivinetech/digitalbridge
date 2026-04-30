@@ -55,16 +55,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 :where(.dark){
---bg-body:var(--color-dark);--bg-surface:rgba(255,255,255,0.05);
---bg-surface-light:rgba(255,255,255,0.1);--text-primary:#F8F9FA;
---text-secondary:rgba(255,255,255,0.5);--text-muted:rgba(255,255,255,0.3);
---border-color:rgba(255,255,255,0.1);
+--bg-body: #020617; /* Deeper, more premium dark blue */
+--bg-surface: rgba(30, 41, 59, 0.7); /* Slate-800 with transparency */
+--bg-surface-light: rgba(51, 65, 85, 0.5); /* Slate-700 with transparency */
+--text-primary: #f8fafc; /* High contrast off-white */
+--text-secondary: #94a3b8; /* Slate-400 for secondary text */
+--text-muted: #64748b; /* Slate-500 for muted text */
+--border-color: rgba(255, 255, 255, 0.1);
+--glass-bg: rgba(15, 23, 42, 0.8);
+--glass-border: rgba(255, 255, 255, 0.1);
 }
 :where(:not(.dark)){
---bg-body:var(--color-light);--bg-surface:rgba(255,255,255,0.6);
---bg-surface-light:rgba(255,255,255,0.4);--text-primary:var(--color-dark);
---text-secondary:rgba(13,13,13,0.5);--text-muted:rgba(13,13,13,0.3);
---border-color:rgba(0,0,0,0.05);
+--bg-body: #f8fafc; /* Slate-50 */
+--bg-surface: rgba(255, 255, 255, 0.8);
+--bg-surface-light: rgba(241, 245, 249, 0.6);
+--text-primary: #0f172a; /* Slate-900 */
+--text-secondary: #475569; /* Slate-600 */
+--text-muted: #94a3b8; /* Slate-400 */
+--border-color: rgba(0, 0, 0, 0.05);
+--glass-bg: rgba(255, 255, 255, 0.7);
+--glass-border: rgba(255, 255, 255, 0.3);
 }
 
 /* ==========================================================================
