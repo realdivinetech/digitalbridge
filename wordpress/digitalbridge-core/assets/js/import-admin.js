@@ -4,14 +4,8 @@
 
 	$(document).ready(function() {
 		var $btn = $( '#dbcore-import-btn' );
-		if ( ! $btn.length ) {
-			return;
-		}
-
-		if ( typeof dbcore_import === 'undefined' ) {
-			console.error( 'DigitalBridge Import: dbcore_import configuration is missing.' );
-			return;
-		}
+		if ( ! $btn.length ) { return; }
+		if ( typeof dbcore_import === 'undefined' ) { return; }
 
 		var $log      = $( '#dbcore-import-log' );
 		var $progress = $( '#dbcore-import-progress .dbcore-progress-bar__inner' );
@@ -19,6 +13,7 @@
 		var $steps    = $( '.dbcore-step' );
 		var totalSteps = $steps.length;
 		var currentStep = 0;
+		var hasError = false;
 
 		function addLog( type, message, time ) {
 			$log.find( '.dbcore-log-placeholder' ).remove();
@@ -34,10 +29,11 @@
 		}
 
 		function addSummary( summary ) {
-			var hasErrors = summary.error > 0;
+			var hasErrors = hasError || summary.error > 0;
 			var cls = 'dbcore-import-summary' + ( hasErrors ? ' has-errors' : ' is-success' );
+			var title = hasErrors ? 'Import Complete (with errors)' : 'Import Complete';
 			var html = '<div class="' + cls + '">';
-			html += '<strong>Import Complete</strong> ';
+			html += '<strong>' + title + '</strong> ';
 			html += '<span class="dashicons dashicons-yes-alt"></span> ';
 			html += summary.success + ' success, ';
 			html += summary.info + ' info, ';
@@ -62,9 +58,13 @@
 
 		function runImportSteps( steps, index ) {
 			if ( index >= steps.length ) {
-				$btn.prop( 'disabled', false ).html( '<span class="dashicons dashicons-yes-alt"></span> Import Complete' );
+				if ( hasError ) {
+					$btn.prop( 'disabled', false ).html( '<span class="dashicons dashicons-warning"></span> Complete with Errors' );
+				} else {
+					$btn.prop( 'disabled', false ).html( '<span class="dashicons dashicons-yes-alt"></span> Import Complete' );
+				}
 				$progress.css( 'width', '100%' );
-				addLog( 'info', '=== Import complete ===' );
+				addLog( 'info', '=== Import finished ===' );
 				return;
 			}
 
@@ -95,15 +95,16 @@
 							addSummary( response.data.summary );
 						}
 					} else {
+						hasError = true;
 						updateStepStatus( step, 'error' );
-						addLog( 'error', 'Failed: ' + step + ( response.data ? ' - ' + response.data.message : '' ) );
-						$btn.prop( 'disabled', false ).html( '<span class="dashicons dashicons-warning"></span> Import Failed - Retry' );
-						addLog( 'error', '=== Import halted due to errors ===' );
-						return;
+						var msg = response.data && response.data.message ? response.data.message : 'Unknown error';
+						addLog( 'error', 'Failed: ' + step + ' - ' + msg );
 					}
+					// Continue to next step even if failed
 					runImportSteps( steps, index + 1 );
 				},
 				error: function( xhr ) {
+					hasError = true;
 					updateStepStatus( step, 'error' );
 					var errorMsg = 'AJAX error on step: ' + step;
 					if ( xhr.status === 0 ) {
@@ -112,8 +113,8 @@
 						errorMsg += ' (Server error)';
 					}
 					addLog( 'error', errorMsg );
-					$btn.prop( 'disabled', false ).html( '<span class="dashicons dashicons-warning"></span> Import Failed - Retry' );
-					addLog( 'error', '=== Import halted due to errors ===' );
+					// Continue to next step even if AJAX failed
+					runImportSteps( steps, index + 1 );
 				}
 			} );
 		}
@@ -122,7 +123,7 @@
 			if ( ! confirm( dbcore_import.strings.confirm ) ) {
 				return;
 			}
-
+			hasError = false;
 			$btn.prop( 'disabled', true ).html( '<span class="dashicons dashicons-update spin"></span> ' + dbcore_import.strings.running );
 			$log.empty();
 			$summary.hide();
