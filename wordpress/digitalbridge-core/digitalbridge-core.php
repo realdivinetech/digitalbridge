@@ -81,6 +81,9 @@ function dbcore_init() {
 	/* Admin Dashboard - Unified menu */
 	DBCORE_Admin_Dashboard::init();
 
+	/* Importer Admin Page */
+	DBCORE_Import_Admin_Page::init();
+
 	load_plugin_textdomain( 'digitalbridge-core', false, dirname( DBCORE_BASENAME ) . '/languages' );
 }
 add_action( 'init', 'dbcore_init' );
