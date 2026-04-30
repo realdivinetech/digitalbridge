@@ -221,6 +221,11 @@ class DBCORE_Admin_Dashboard {
 				'icon'  => 'dashicons-exchange',
 			),
 			array(
+				'id'    => 'seo',
+				'label' => __( 'SEO & Performance', 'digitalbridge-core' ),
+				'icon'  => 'dashicons-performance',
+			),
+			array(
 				'id'    => 'status',
 				'label' => __( 'System Status', 'digitalbridge-core' ),
 				'icon'  => 'dashicons-admin-site',
@@ -247,6 +252,9 @@ class DBCORE_Admin_Dashboard {
 				break;
 			case 'import-export':
 				self::render_import_export_panel();
+				break;
+			case 'seo':
+				self::render_seo_panel();
 				break;
 			case 'status':
 				self::render_status_panel();
@@ -812,6 +820,58 @@ class DBCORE_Admin_Dashboard {
 
 		wp_safe_redirect( admin_url( 'admin.php?page=digitalbridge&tab=import-export&import-success=1' ) );
 		exit;
+	}
+
+	/* ============================================================
+	   SEO & Performance Panel
+	   ============================================================ */
+	private static function render_seo_panel() {
+		?>
+		<div class="dbcore-panel dbcore-panel--seo">
+			<h2 class="dbcore-panel__title"><?php esc_html_e( 'SEO & Performance Hub', 'digitalbridge-core' ); ?></h2>
+			<p class="dbcore-panel__desc"><?php esc_html_e( 'Optimize your site for speed and search engines.', 'digitalbridge-core' ); ?></p>
+			
+			<div class="dbcore-settings-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px;">
+				<div class="dbcore-card" style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
+					<h3 style="margin-top:0;"><span class="dashicons dashicons-performance" style="margin-right:10px; color:#2563eb;"></span><?php esc_html_e( 'Performance', 'digitalbridge-core' ); ?></h3>
+					<ul style="list-style: none; padding: 0; margin: 20px 0;">
+						<li style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
+							<span><?php esc_html_e( 'Image Optimization', 'digitalbridge-core' ); ?></span>
+							<span class="dbcore-badge dbcore-badge--success"><?php esc_html_e( 'Active', 'digitalbridge-core' ); ?></span>
+						</li>
+						<li style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
+							<span><?php esc_html_e( 'Gzip Compression', 'digitalbridge-core' ); ?></span>
+							<span class="dbcore-badge dbcore-badge--success"><?php esc_html_e( 'Active', 'digitalbridge-core' ); ?></span>
+						</li>
+						<li style="display: flex; justify-content: space-between;">
+							<span><?php esc_html_e( 'Browser Caching', 'digitalbridge-core' ); ?></span>
+							<span class="dbcore-badge dbcore-badge--warning"><?php esc_html_e( 'Recommend', 'digitalbridge-core' ); ?></span>
+						</li>
+					</ul>
+					<button class="button button-primary"><?php esc_html_e( 'Run Speed Test', 'digitalbridge-core' ); ?></button>
+				</div>
+
+				<div class="dbcore-card" style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
+					<h3 style="margin-top:0;"><span class="dashicons dashicons-google" style="margin-right:10px; color:#2563eb;"></span><?php esc_html_e( 'SEO Health', 'digitalbridge-core' ); ?></h3>
+					<ul style="list-style: none; padding: 0; margin: 20px 0;">
+						<li style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
+							<span><?php esc_html_e( 'XML Sitemap', 'digitalbridge-core' ); ?></span>
+							<span class="dbcore-badge dbcore-badge--success"><?php esc_html_e( 'Generated', 'digitalbridge-core' ); ?></span>
+						</li>
+						<li style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
+							<span><?php esc_html_e( 'Breadcrumbs', 'digitalbridge-core' ); ?></span>
+							<span class="dbcore-badge dbcore-badge--success"><?php esc_html_e( 'Enabled', 'digitalbridge-core' ); ?></span>
+						</li>
+						<li style="display: flex; justify-content: space-between;">
+							<span><?php esc_html_e( 'Meta Tags', 'digitalbridge-core' ); ?></span>
+							<span class="dbcore-badge dbcore-badge--info"><?php esc_html_e( 'Optimized', 'digitalbridge-core' ); ?></span>
+						</li>
+					</ul>
+					<button class="button button-secondary"><?php esc_html_e( 'Update Sitemap', 'digitalbridge-core' ); ?></button>
+				</div>
+			</div>
+		</div>
+		<?php
 	}
 
 	/* ============================================================

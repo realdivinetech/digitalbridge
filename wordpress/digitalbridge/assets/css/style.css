@@ -853,6 +853,11 @@ text-wrap:balance;color:rgba(13,13,13,0.6);opacity:0;animation:fadeIn 1s ease 0.
 	box-shadow: 0 20px 35px -10px rgba(238, 108, 77, 0.5);
 }
 
+.magnetic-btn {
+	transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+	display: inline-block;
+}
+
 .db-hero__cta-secondary {
 	color: var(--text-primary);
 	font-size: 16px;

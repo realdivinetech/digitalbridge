@@ -46,11 +46,11 @@ $side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
 				<p class="db-hero__description"><?php echo esc_html( $description ); ?></p>
 
 				<div class="db-hero__ctas">
-					<a href="<?php echo esc_url( $cta_primary_link ); ?>" class="db-hero__cta-primary">
+					<a href="<?php echo esc_url( $cta_primary_link ); ?>" class="db-hero__cta-primary magnetic-btn">
 						<span><?php echo esc_html( $cta_primary ); ?></span>
 						<span class="db-hero__cta-arrow">&#8594;</span>
 					</a>
-					<a href="<?php echo esc_url( $cta_secondary_link ); ?>" class="db-hero__cta-secondary"><?php echo esc_html( $cta_secondary ); ?></a>
+					<a href="<?php echo esc_url( $cta_secondary_link ); ?>" class="db-hero__cta-secondary magnetic-btn"><?php echo esc_html( $cta_secondary ); ?></a>
 				</div>
 			</div>
 
