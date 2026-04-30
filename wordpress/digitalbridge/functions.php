@@ -270,6 +270,9 @@ function digitalbridge_generate_custom_css() {
 	$css .= "--color-light:{$light};";
 	$css .= "--color-gray:{$gray};";
 	$css .= "--color-white:{$white};";
+	$css .= "--color-accent:{$primary};";
+	$css .= "--color-text:{$dark};";
+	$css .= "--color-text-light:{$gray};";
 	$css .= "--color-brand-terracotta:{$primary};";
 	$css .= "--color-brand-charcoal:{$dark};";
 	$css .= "--color-brand-off-white:{$light};";
@@ -283,6 +286,14 @@ function digitalbridge_generate_custom_css() {
 	$css .= "--font-sans:\"{$body_font}\",ui-sans-serif,system-ui,sans-serif;";
 	$css .= "--font-display:\"{$heading_font}\",sans-serif;";
 	$css .= "--font-mono:\"{$mono_font}\",ui-monospace,SFMono-Regular,monospace;";
+	$css .= "--header-height:80px;";
+	$css .= "--radius-sm:8px;";
+	$css .= "--radius-md:16px;";
+	$css .= "--radius-lg:24px;";
+	$css .= "--radius-xl:32px;";
+	$css .= "--radius-full:9999px;";
+	$css .= "--container-max:1280px;";
+	$css .= "--transition-smooth:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);";
 
 	/* Typography - validate as numeric */
 	$h1_size   = absint( get_theme_mod( 'digitalbridge_typo_h1_size', '80' ) );
