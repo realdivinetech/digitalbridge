@@ -159,7 +159,7 @@
             $('#dbcore-import-btn').on('click', function(e) {
                 e.preventDefault();
                 var $button = $(this);
-                var confirmMsg = 'This will import content from the React manifest. Continue?';
+                var confirmMsg = dbcore_import && dbcore_import.strings && dbcore_import.strings.confirm ? dbcore_import.strings.confirm : 'This will import content from the React manifest. Continue?';
                 
                 if (!confirm(confirmMsg)) {
                     console.log('Import cancelled by user.');
