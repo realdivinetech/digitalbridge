@@ -1,29 +1,72 @@
 /**
  * Import Admin Page Styles
+ * Modern, polished UI for the DigitalBridge Content Importer
  *
  * @package DigitalBridge Core
  */
 
-.dbcore-import-page {
-	max-width: 960px;
+/* Panel & Layout */
+.dbcore-panel--import {
+	padding: 24px;
 }
 
+.dbcore-import-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 24px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.dbcore-import-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 24px;
+}
+
+@media (max-width: 1100px) {
+	.dbcore-import-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.dbcore-import-left,
+.dbcore-import-right {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+/* Cards */
 .dbcore-import-card {
-	background: #fff;
-	border: 1px solid #c3c4c7;
-	border-radius: 4px;
+	background: var(--bg-surface, #fff);
+	border: 1px solid var(--border-color, #e2e8f0);
+	border-radius: 12px;
 	padding: 20px;
-	margin-bottom: 20px;
-	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+	transition: box-shadow 0.2s ease;
 }
 
-.dbcore-import-card h2 {
-	margin-top: 0;
-	margin-bottom: 16px;
+.dbcore-import-card h3 {
+	margin: 0 0 16px;
 	padding-bottom: 10px;
-	border-bottom: 1px solid #eee;
-	font-size: 18px;
-	color: #1d2327;
+	border-bottom: 1px solid var(--border-color, #eee);
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--text-primary, #1d2327);
+}
+
+.dbcore-import-card table.widefat {
+	border: none;
+	border-collapse: collapse;
+}
+
+.dbcore-import-card table.widefat th,
+.dbcore-import-card table.widefat td {
+	padding: 10px 12px;
+	font-size: 13px;
+	border-bottom: 1px solid var(--border-color, #f1f5f9);
 }
 
 /* Step list */
@@ -37,305 +80,175 @@
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	padding: 12px 16px;
-	background: #f6f7f7;
-	border-radius: 4px;
-	border: 1px solid #ddd;
+	padding: 12px 14px;
+	background: var(--bg-surface-light, #f8fafc);
+	border-radius: 8px;
+	border: 1px solid var(--border-color, #e2e8f0);
+	transition: all 0.2s ease;
 }
 
 .dbcore-step .dashicons {
 	font-size: 20px;
 	width: 20px;
 	height: 20px;
-	color: #646970;
+	color: var(--text-muted, #64748b);
 }
 
 .dbcore-step-label {
 	flex: 1;
 	font-weight: 500;
+	font-size: 13px;
 }
 
 .dbcore-step-status {
-	font-size: 12px;
-	padding: 2px 8px;
-	border-radius: 10px;
+	font-size: 11px;
+	padding: 3px 8px;
+	border-radius: 99px;
 	font-weight: 600;
 	text-transform: uppercase;
+	letter-spacing: 0.025em;
 }
 
-.dbcore-step-status.pending {
-	background: #f0f0f1;
-	color: #646970;
-}
+.dbcore-step-status.pending { background: #f1f5f9; color: #64748b; }
+.dbcore-step-status.running { background: #fefce8; color: #ca8a04; }
+.dbcore-step-status.success { background: #ecfdf5; color: #059669; }
+.dbcore-step-status.error   { background: #fef2f2; color: #dc2626; }
 
-.dbcore-step-status.running {
-	background: #fff8e5;
-	color: #dba617;
-}
+.dbcore-step.running { border-color: #ca8a04; background: #fffbeb; }
+.dbcore-step.success { border-color: #059669; background: #f0fdf4; }
+.dbcore-step.error   { border-color: #dc2626; background: #fef2f2; }
 
-.dbcore-step-status.success {
-	background: #edfaef;
-	color: #00a32a;
-}
-
-.dbcore-step-status.error {
-	background: #fcf0f1;
-	color: #d63638;
-}
-
-.dbcore-step.running {
-	border-color: #dba617;
-	background: #fffbf0;
-}
-
-.dbcore-step.success {
-	border-color: #00a32a;
-	background: #f0f9f1;
-}
-
-.dbcore-step.error {
-	border-color: #d63638;
-	background: #fef0f0;
-}
-
-/* Actions */
-.dbcore-import-actions {
-	display: flex;
+/* Actions & Progress */
+#dbcore-import-btn {
+	display: inline-flex;
 	align-items: center;
-	gap: 16px;
-	margin-bottom: 20px;
+	gap: 8px;
+	min-width: 200px;
+	justify-content: center;
+	font-weight: 600;
+	padding: 12px 24px;
+	border-radius: 8px;
+	transition: all 0.2s ease;
 }
 
-.dbcore-progress-container {
-	flex: 1;
-	height: 12px;
-	background: #f0f0f1;
-	border-radius: 6px;
+#dbcore-import-btn:disabled {
+	opacity: 0.7;
+	cursor: not-allowed;
+}
+
+#dbcore-import-progress {
+	width: 100%;
+	height: 8px;
+	background: var(--bg-surface-light, #f1f5f9);
+	border-radius: 99px;
 	overflow: hidden;
-	box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
-}
-
-.dbcore-progress-bar {
-	height: 100%;
-	background: linear-gradient(90deg, #2271b1 0%, #135e96 100%);
-	border-radius: 6px;
-	transition: width 0.5s ease;
+	margin-bottom: 16px;
 }
 
 .dbcore-progress-bar__inner {
 	height: 100%;
-	background: #2271b1;
-	border-radius: 6px;
-	transition: width 0.5s ease;
-}
-
-.dbcore-import-btn-wrapper {
-	display: flex;
-	align-items: center;
-	gap: 16px;
-}
-
-#dbcore-import-btn {
-	min-width: 180px;
-}
-
-#dbcore-import-btn:disabled {
-	opacity: 0.6;
-	cursor: not-allowed;
-}
-
-.dbcore-import-status {
-	font-weight: 600;
-	color: #646970;
-}
-
-/* Log panel */
-.dbcore-log-panel {
-	background: #1e1e1e;
-	color: #f0f0f0;
-	font-family: Consolas, Monaco, monospace;
-	font-size: 12px;
-	padding: 16px;
-	border-radius: 4px;
-	max-height: 400px;
-	overflow-y: auto;
-	line-height: 1.6;
-	box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-}
-
-.dbcore-log-panel p {
-	margin: 4px 0;
-}
-
-.dbcore-log-placeholder {
-	color: #646970 !important;
-	font-style: italic;
-}
-
-.dbcore-log-entry {
-	padding: 4px 0;
-	border-bottom: 1px solid #2c2c2c;
-}
-
-.dbcore-log-entry:last-child {
-	border-bottom: none;
-}
-
-.dbcore-log-entry.type-info {
-	color: #72aee6;
-}
-
-.dbcore-log-entry.type-success {
-	color: #46b450;
-}
-
-.dbcore-log-entry.type-warning {
-	color: #dba617;
-}
-
-.dbcore-log-entry.type-error {
-	color: #f07e81;
-}
-
-.dbcore-log-time {
-	color: #8c8f94;
-	margin-right: 8px;
+	background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+	border-radius: 99px;
+	transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Summary */
 .dbcore-import-summary {
-	background: #edfaef;
-	border: 1px solid #00a32a;
-	border-radius: 4px;
-	padding: 16px;
-	margin-top: 16px;
+	background: #ecfdf5;
+	border: 1px solid #059669;
+	border-radius: 8px;
+	padding: 12px 16px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #065f46;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 16px;
 }
 
 .dbcore-import-summary.has-errors {
-	background: #fcf0f1;
-	border-color: #d63638;
+	background: #fef2f2;
+	border-color: #dc2626;
+	color: #991b1b;
 }
 
-.dbcore-import-summary strong {
-	color: #1d2327;
-}
-
-/* ============================================================
-   Dark Mode Support
-   ============================================================ */
-
-:root.dark {
-	--dbcore-dark-bg: #0D0D0D;
-	--dbcore-dark-surface: rgba(255,255,255,0.05);
-	--dbcore-dark-text: #F8F9FA;
-	--dbcore-dark-text-muted: rgba(255,255,255,0.5);
-	--dbcore-dark-border: rgba(255,255,255,0.1);
-	--dbcore-dark-card-bg: #1a1a1a;
-}
-
-/* Dark mode overrides for import page */
-@media (prefers-color-scheme: dark) {
-	.dbcore-import-page {
-		background: var(--dbcore-dark-bg);
-	}
-}
-
-.dbcore-import-page.dark,
-:root.dark .dbcore-import-page {
-	--bg-body: var(--dbcore-dark-bg);
-	--bg-surface: var(--dbcore-dark-surface);
-	--text-primary: var(--dbcore-dark-text);
-	--text-secondary: var(--dbcore-dark-text-muted);
-	--border-color: var(--dbcore-dark-border);
-}
-
-/* Dark mode: Import cards */
-.dbcore-import-card {
-	background: #fff;
-}
-
-:root.dark .dbcore-import-card,
-.dbcore-import-page.dark .dbcore-import-card {
-	background: var(--dbcore-dark-card-bg);
-	border-color: var(--dbcore-dark-border);
-}
-
-.dbcore-import-card h2 {
-	color: #1d2327;
-}
-
-:root.dark .dbcore-import-card h2,
-.dbcore-import-page.dark .dbcore-import-card h2 {
-	color: var(--dbcore-dark-text);
-}
-
-/* Dark mode: Table */
-.dbcore-import-page table.widefat {
-	background: #fff;
-}
-
-:root.dark .dbcore-import-page table.widefat,
-.dbcore-import-page.dark table.widefat {
-	background: var(--dbcore-dark-card-bg);
-}
-
-.dbcore-import-page table.widefat th,
-.dbcore-import-page table.widefat td {
-	color: #1d2327;
-}
-
-:root.dark .dbcore-import-page table.widefat th,
-:root.dark .dbcore-import-page table.widefat td,
-.dbcore-import-page.dark table.widefat th,
-.dbcore-import-page.dark table.widefat td {
-	color: var(--dbcore-dark-text);
-}
-
-/* Dark mode: Step list */
-.dbcore-step {
-	background: #f6f7f7;
-}
-
-:root.dark .dbcore-step,
-.dbcore-import-page.dark .dbcore-step {
-	background: var(--dbcore-dark-surface);
-}
-
-/* Dark mode: Progress bar */
-.dbcore-progress-container {
-	background: #f0f0f1;
-}
-
-:root.dark .dbcore-progress-container,
-.dbcore-import-page.dark .dbcore-progress-container {
-	background: rgba(255,255,255,0.1);
-}
-
-/* Dark mode: Log panel */
+/* Log panel */
 .dbcore-log-panel {
-	background: #1e1e1e;
+	background: #0f172a;
+	color: #e2e8f0;
+	font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+	font-size: 12px;
+	padding: 16px;
+	border-radius: 8px;
+	max-height: 320px;
+	overflow-y: auto;
+	line-height: 1.6;
+	box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
 }
 
-:root.dark .dbcore-log-panel,
-.dbcore-import-page.dark .dbcore-log-panel {
-	background: #0a0a0a;
+.dbcore-log-panel::-webkit-scrollbar { width: 6px; }
+.dbcore-log-panel::-webkit-scrollbar-track { background: transparent; }
+.dbcore-log-panel::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+.dbcore-log-placeholder {
+	color: #475569 !important;
+	font-style: italic;
+	text-align: center;
+	padding: 20px 0;
 }
 
-/* Dark mode: Summary */
-.dbcore-import-summary {
-	background: #edfaef;
+.dbcore-log-entry {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	padding: 6px 0;
+	border-bottom: 1px solid #1e293b;
 }
 
-:root.dark .dbcore-import-summary,
-.dbcore-import-page.dark .dbcore-import-summary {
-	background: #1a2e1a;
+.dbcore-log-entry:last-child { border-bottom: none; }
+.dbcore-log-entry .dashicons { font-size: 14px; width: 14px; height: 14px; margin-top: 2px; }
+
+.dbcore-log-entry.type-info { color: #93c5fd; }
+.dbcore-log-entry.type-success { color: #6ee7b7; }
+.dbcore-log-entry.type-warning { color: #fcd34d; }
+.dbcore-log-entry.type-error { color: #fca5a5; }
+
+.dbcore-log-time {
+	color: #64748b;
+	font-size: 11px;
+	white-space: nowrap;
 }
 
-.dbcore-import-summary.has-errors {
-	background: #fcf0f1;
+/* Spinning animation for import button */
+@keyframes dbcore-spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
 }
 
-:root.dark .dbcore-import-summary.has-errors,
-.dbcore-import-page.dark .dbcore-import-summary.has-errors {
-	background: #2e1a1a;
+.dbcore-import-btn .dashicons.spin,
+#dbcore-import-btn .dashicons.spin {
+	animation: dbcore-spin 1s linear infinite;
+}
+
+/* Dark Mode Overrides */
+@media (prefers-color-scheme: dark) {
+	.dbcore-import-card {
+		background: #1e293b;
+		border-color: #334155;
+	}
+	.dbcore-import-card h3 { color: #f8fafc; border-color: #334155; }
+	.dbcore-import-card table.widefat th,
+	.dbcore-import-card table.widefat td { color: #cbd5e1; border-color: #334155; }
+	
+	.dbcore-step { background: #0f172a; border-color: #334155; }
+	.dbcore-step .dashicons { color: #94a3b8; }
+	
+	.dbcore-import-progress { background: #334155; }
+	
+	.dbcore-import-summary { background: #064e3b; border-color: #059669; color: #6ee7b7; }
+	.dbcore-import-summary.has-errors { background: #7f1d1d; border-color: #dc2626; color: #fca5a5; }
+	
+	.dbcore-log-panel { background: #020617; }
+	.dbcore-log-entry { border-color: #1e293b; }
 }
