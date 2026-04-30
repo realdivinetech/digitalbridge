@@ -25,8 +25,8 @@ $stat_2_label = get_theme_mod( 'digitalbridge_partnership_stat_2_label', __( 'Ec
 					<div class="db-partnership__icon">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
 					</div>
-					<h2 class="db-partnership__title"><?php echo wp_kses_post( $heading ); ?></h2>
-					<p class="db-partnership__desc"><?php echo esc_html( $desc ); ?></p>
+					<h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6"><?php echo wp_kses_post( $heading ); ?></h2>
+					<p class="text-white/80 text-lg mb-8 leading-relaxed max-w-md"><?php echo esc_html( $desc ); ?></p>
 					<div class="db-partnership__partners">
 						<?php foreach ( $partners as $partner ) : ?>
 							<div class="db-partnership__partner"><?php echo esc_html( $partner ); ?></div>

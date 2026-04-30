@@ -29,8 +29,8 @@ $social_icons = array(
 	<div class="db-container">
 		<div class="db-contact__grid">
 			<div class="animate-on-scroll animate-fade-in-left">
-				<h2 class="db-contact__title"><?php echo wp_kses_post( $heading ); ?></h2>
-				<p class="db-contact__desc"><?php echo wp_kses_post( $desc ); ?></p>
+				<h2 class="font-display text-4xl md:text-5xl font-bold text-dark dark:text-white mb-8 tracking-tight transition-colors"><?php echo wp_kses_post( $heading ); ?></h2>
+				<p class="text-lg text-dark/60 dark:text-white/60 mb-12 font-medium transition-colors"><?php echo wp_kses_post( $desc ); ?></p>
 
 				<div class="db-contact__info">
 					<div class="db-contact__info-item">

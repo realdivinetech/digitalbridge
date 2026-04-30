@@ -28,7 +28,7 @@ $default_images = array(
 		<div class="db-books__header">
 			<div>
 				<span class="caption-mono animate-on-scroll animate-fade-in-right"><?php echo esc_html( $section_label ); ?></span>
-				<h2 class="db-books__title animate-on-scroll animate-fade-in-up animate-delay-100"><?php echo wp_kses_post( $section_heading ); ?></h2>
+				<h2 class="heading-lg animate-on-scroll animate-fade-in-up animate-delay-100"><?php echo wp_kses_post( $section_heading ); ?></h2>
 			</div>
 			<a href="<?php echo esc_url( home_url( '/services' ) ); ?>" class="db-books__link animate-on-scroll animate-fade-in animate-delay-200">
 				<?php echo esc_html( $browse_text ); ?>
@@ -52,12 +52,12 @@ $default_images = array(
 							<div class="db-books__card-gradient"></div>
 							<div class="db-books__card-badge"><div class="db-books__card-badge-dot"></div></div>
 							<div class="db-books__card-content">
-								<div class="db-books__card-category"><?php echo esc_html( $cat ); ?></div>
-								<h3 class="db-books__card-title"><?php echo esc_html( $post_data['title'] ); ?></h3>
+								<div class="caption-mono !mb-4 opacity-80"><?php echo esc_html( $cat ); ?></div>
+								<h3 class="text-3xl font-display font-bold text-white tracking-tighter leading-[0.95] mb-5 group-hover:text-primary transition-colors text-balance"><?php echo esc_html( $post_data['title'] ); ?></h3>
 								<div class="db-books__card-meta">
-									<?php if ( $vol ) : ?><span class="db-books__card-vol"><?php echo esc_html( $vol ); ?></span><?php endif; ?>
+									<?php if ( $vol ) : ?><span class="text-white/40 text-[10px] font-mono tracking-widest uppercase"><?php echo esc_html( $vol ); ?></span><?php endif; ?>
 									<div class="db-books__card-meta-line"></div>
-									<span class="db-books__card-id"><?php echo esc_html( $id ); ?></span>
+									<span class="text-primary font-bold text-[10px] uppercase tracking-[0.2em]"><?php echo esc_html( $id ); ?></span>
 								</div>
 							</div>
 						</div>
