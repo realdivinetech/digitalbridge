@@ -966,49 +966,50 @@ class DBCORE_Admin_Dashboard {
 	   AJAX Import Handler (unified — replaces class-import-admin-page)
 	   ============================================================ */
 	public static function ajax_run_import() {
-		check_ajax_referer( 'dbcore_import_nonce', 'nonce' );
+		try {
+			check_ajax_referer( 'dbcore_import_nonce', 'nonce' );
 
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'digitalbridge-core' ) ) );
-		}
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( array( 'message' => 'Permission denied.' ) );
+			}
 
-		$steps = isset( $_POST['steps'] ) ? array_map( 'sanitize_text_field', (array) $_POST['steps'] ) : array();
+			$steps = isset( $_POST['steps'] ) ? array_map( 'sanitize_text_field', (array) $_POST['steps'] ) : array();
 
-		if ( empty( $steps ) ) {
-			wp_send_json_error( array( 'message' => __( 'No import steps specified.', 'digitalbridge-core' ) ) );
-		}
+			if ( empty( $steps ) ) {
+				wp_send_json_error( array( 'message' => 'No import steps specified.' ) );
+			}
 
-		$manifest = DBCORE_Content_Importer::get_manifest();
-		if ( empty( $manifest ) ) {
-			wp_send_json_error( array( 'message' => __( 'No valid manifest found.', 'digitalbridge-core' ) ) );
-		}
+			$manifest = DBCORE_Content_Importer::get_manifest();
+			if ( empty( $manifest ) ) {
+				wp_send_json_error( array( 'message' => 'No manifest found.' ) );
+			}
 
-		$requested_steps = $steps;
-		$step_results = array();
-		$import_args = array(
-			'offset' => isset( $_POST['offset'] ) ? (int) $_POST['offset'] : 0,
-			'limit'  => isset( $_POST['limit'] ) ? (int) $_POST['limit'] : 0,
-		);
-
-		foreach ( $steps as $step ) {
-			$single_importer = new DBCORE_Content_Importer();
-			$result = $single_importer->run( array( $step ), $import_args );
-
-			$step_results[ $step ] = array(
-				'success' => $result['success'],
-				'logs'    => $result['logs'] ?? array(),
-				'summary' => $result['summary'] ?? array(),
+			$requested_steps = $steps;
+			$step_results = array();
+			$import_args = array(
+				'offset' => isset( $_POST['offset'] ) ? (int) $_POST['offset'] : 0,
+				'limit'  => isset( $_POST['limit'] ) ? (int) $_POST['limit'] : 0,
 			);
 
-			if ( isset( $result['extra'] ) && isset( $result['extra']['has_more'] ) && $result['extra']['has_more'] ) {
-				$step_results[ $step ]['has_more'] = true;
-				$step_results[ $step ]['total']    = $result['extra']['total'] ?? 0;
-			}
+			foreach ( $steps as $step ) {
+				$single_importer = new DBCORE_Content_Importer();
+				$result = $single_importer->run( array( $step ), $import_args );
 
-			if ( ! $result['success'] ) {
-				DBCORE_Import_Logger::warning( sprintf( 'Step "%s" completed with errors.', $step ) );
+				$step_results[ $step ] = array(
+					'success' => $result['success'],
+					'logs'    => isset( $result['logs'] ) ? $result['logs'] : array(),
+					'summary' => isset( $result['summary'] ) ? $result['summary'] : array(),
+				);
+
+				if ( isset( $result['extra'] ) && isset( $result['extra']['has_more'] ) && $result['extra']['has_more'] ) {
+					$step_results[ $step ]['has_more'] = true;
+					$step_results[ $step ]['total']    = isset( $result['extra']['total'] ) ? $result['extra']['total'] : 0;
+				}
+
+				if ( ! $result['success'] ) {
+					DBCORE_Import_Logger::warning( sprintf( 'Step "%s" completed with errors.', $step ) );
+				}
 			}
-		}
 
 		$aggregated_logs = array();
 		$total_success = 0;
@@ -1053,5 +1054,9 @@ class DBCORE_Admin_Dashboard {
 			),
 			'steps'     => $step_results,
 		) );
+		} catch ( Exception $e ) {
+			error_log( 'DBCORE Import Exception: ' . $e->getMessage() );
+			wp_send_json_error( array( 'message' => 'Import error: ' . $e->getMessage() ) );
+		}
 	}
 }

@@ -165,7 +165,7 @@ class DBCORE_Content_Importer {
 	/**
 	 * Step: Import media assets.
 	 */
-    private function import_media( $args = array() ): array {
+    private function import_media( $args = array() ) {
 		// Collect media URLs from pages, posts, and CPTs
 		$media_urls = array();
 
