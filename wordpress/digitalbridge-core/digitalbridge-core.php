@@ -34,6 +34,7 @@ require_once DBCORE_DIR . 'includes/class-rest-api.php';
 require_once DBCORE_DIR . 'includes/class-settings-page.php';
 require_once DBCORE_DIR . 'includes/class-meta-boxes.php';
 require_once DBCORE_DIR . 'includes/class-elementor-widgets.php';
+require_once DBCORE_DIR . 'includes/class-elementor-image-fields.php';
 
 /* ============================================================
    Admin Dashboard (New Unified Menu)
