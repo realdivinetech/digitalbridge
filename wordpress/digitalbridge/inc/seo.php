@@ -468,20 +468,20 @@ add_filter( 'get_the_excerpt', 'digitalbridge_enhance_excerpt', 10, 1 );
 /* ============================================================
    SEO: Add rel="nofollow" to external links (optional)
    ============================================================ */
-
 function digitalbridge_nofollow_external_links( $content ) {
 	if ( is_admin() ) {
 		return $content;
 	}
 
 	$site_url = home_url();
+	$pattern  = '/<a\s+([^>]*?)href=["\']((?!' . preg_quote( $site_url, '/' ) ).*?)["\']([^>]*?)>/i';
 
 	$content = preg_replace_callback(
-		'/<a\s+([^>]*?)href=["\']((?!' . preg_quote( $site_url, '/' ) ).*?)["\']([^>]*?)>/i',
+		$pattern,
 		function( $matches ) {
 			$attrs = $matches[1];
-			$url = $matches[2];
-			$rest = $matches[3];
+			$url   = $matches[2];
+			$rest  = $matches[3];
 
 			if ( strpos( $url, '#' ) === 0 || strpos( $url, 'mailto:' ) === 0 || strpos( $url, 'tel:' ) === 0 ) {
 				return $matches[0];
