@@ -78,9 +78,16 @@ function digitalbridge_send_headers() {
 	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
 	header( 'Permissions-Policy: geolocation=(), microphone=(), camera=()' );
 
-	/* Cache control for public content */
 	if ( ! is_user_logged_in() ) {
-		header( 'Cache-Control: public, max-age=3600, must-revalidate' );
+		if ( is_search() ) {
+			header( 'Cache-Control: no-cache, must-revalidate' );
+		} elseif ( is_singular() || is_front_page() ) {
+			header( 'Cache-Control: public, max-age=3600, must-revalidate' );
+		} elseif ( is_archive() || is_home() ) {
+			header( 'Cache-Control: public, max-age=1800, must-revalidate' );
+		} else {
+			header( 'Cache-Control: no-cache, must-revalidate' );
+		}
 	}
 }
 add_action( 'send_headers', 'digitalbridge_send_headers' );
@@ -458,9 +465,6 @@ function digitalbridge_widgets_init() {
 		array( 'id' => 'footer-3', 'name' => 'Footer Column 3', 'desc' => 'Third footer column.', 'class' => 'footer-widget' ),
 		array( 'id' => 'footer-4', 'name' => 'Footer Column 4', 'desc' => 'Fourth footer column.', 'class' => 'footer-widget' ),
 		array( 'id' => 'footer-bottom', 'name' => 'Footer Bottom', 'desc' => 'Widgets displayed in the footer bottom bar.', 'class' => 'footer-bottom-widget' ),
-		array( 'id' => 'contact-page-1', 'name' => 'Contact Page Sidebar', 'desc' => 'Widgets for the contact page.', 'class' => 'contact-widget' ),
-		array( 'id' => 'about-page-1', 'name' => 'About Page Sidebar', 'desc' => 'Widgets for the about page.', 'class' => 'about-widget' ),
-		array( 'id' => 'services-page-1', 'name' => 'Services Page Sidebar', 'desc' => 'Widgets for the services page.', 'class' => 'services-widget' ),
 		array( 'id' => 'blog-sidebar', 'name' => 'Blog Sidebar', 'desc' => 'Sidebar for blog posts and archives.', 'class' => 'blog-widget' ),
 	);
 
@@ -581,7 +585,8 @@ function digitalbridge_invalidate_query_cache( $post_id ) {
 		return;
 	}
 	global $wpdb;
-	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '_transient_db_query_%'" );
+	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '_transient_db_query_%' OR option_name LIKE '_transient_timeout_db_query_%'" );
+	delete_transient( 'dbcore_manifest_preview' );
 }
 add_action( 'save_post', 'digitalbridge_invalidate_query_cache' );
 add_action( 'delete_post', 'digitalbridge_invalidate_query_cache' );

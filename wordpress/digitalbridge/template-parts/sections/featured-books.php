@@ -40,7 +40,7 @@ $default_images = array(
 			<div class="db-books__grid">
 				<?php
 				$i = 0;
-				foreach ( $books as $post_data ) :
+                foreach ( $books as $post_data ) :
 					$cat = ( $post_data['meta']['_db_book_category'][0] ?? '' ) ?: $post_data['excerpt'];
 					$id  = ( $post_data['meta']['_db_book_id'][0] ?? '' ) ?: 'DB-' . str_pad( $i + 1, 3, '0', STR_PAD_LEFT );
 					$vol = $post_data['meta']['_db_book_vol'][0] ?? '';
@@ -64,7 +64,7 @@ $default_images = array(
 					</div>
 					<?php
 					$i++;
-				endwhile;
+                endforeach;
 				wp_reset_postdata();
 				?>
 			</div>

@@ -54,9 +54,17 @@ class DBCORE_Media_Importer {
 			return false;
 		}
 
+		/* Validate MIME type BEFORE sideload */
+		$file_type = wp_check_filetype( $tmp_file );
+		if ( empty( $file_type['type'] ) || strpos( $file_type['type'], 'image/' ) !== 0 ) {
+			@unlink( $tmp_file );
+			DBCORE_Import_Logger::error( sprintf( 'Rejected non-image media: %s (type: %s)', basename( $url ), $file_type['type'] ?: 'unknown' ) );
+			return false;
+		}
+
 		/* Prepare file for sideload */
 		$file_array = array(
-			'name'     => basename( parse_url( $url, PHP_URL_PATH ) ),
+			'name'     => sanitize_file_name( basename( parse_url( $url, PHP_URL_PATH ) ) ),
 			'tmp_name' => $tmp_file,
 		);
 
@@ -65,16 +73,24 @@ class DBCORE_Media_Importer {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 
-		/* Sideload the file */
-		$attachment_id = media_handle_sideload( $file_array, $args['parent_id'], $args['post_excerpt'] );
+        /* Sideload the file */
+        $attachment_id = media_handle_sideload( $file_array, $args['parent_id'], $args['post_excerpt'] );
 
 		/* Clean up temp file */
 		@unlink( $tmp_file );
 
-		if ( is_wp_error( $attachment_id ) ) {
-			DBCORE_Import_Logger::error( sprintf( 'Failed to import %s: %s', basename( $url ), $attachment_id->get_error_message() ) );
-			return false;
-		}
+        if ( is_wp_error( $attachment_id ) ) {
+            DBCORE_Import_Logger::error( sprintf( 'Failed to import %s: %s', basename( $url ), $attachment_id->get_error_message() ) );
+            return false;
+        }
+
+        /* Safety net: verify MIME after sideload */
+        $mime = get_post_mime_type( $attachment_id );
+        if ( ! $mime || strpos( $mime, 'image/' ) !== 0 ) {
+            DBCORE_Import_Logger::warning( sprintf( 'Attachment MIME mismatch for %s: %s', basename( $url ), $mime ?: 'none' ) );
+            wp_delete_post( $attachment_id, true );
+            return false;
+        }
 
 		/* Update attachment metadata */
 		$update_data = array( 'ID' => $attachment_id );

@@ -54,7 +54,7 @@ $default_descs = array(
 					</div>
 					<?php
 					$i++;
-				endwhile;
+				endforeach;
 				wp_reset_postdata();
 			endif;
 			?>

@@ -47,12 +47,48 @@ class DBCORE_Content_Importer {
 			return false;
 		}
 
+		$valid = self::validate_manifest( $this->manifest );
+		if ( ! $valid ) {
+			return false;
+		}
+
 		$this->media_importer = new DBCORE_Media_Importer();
 		$this->style_mapper = new DBCORE_Style_Mapper();
 		$this->page_generator = new DBCORE_Page_Generator();
 		$this->cpt_importer = new DBCORE_CPT_Importer( $this->media_importer );
 		$this->sample_content_importer = new DBCORE_Sample_Content_Importer( $this->media_importer );
 		$this->nav_menu_importer = new DBCORE_Nav_Menu_Importer();
+
+		return true;
+	}
+
+	/**
+	 * Validate manifest structure and required keys.
+	 */
+	private static function validate_manifest( $manifest ) {
+		if ( ! is_array( $manifest ) ) {
+			DBCORE_Import_Logger::error( 'Manifest is not a valid array.' );
+			return false;
+		}
+
+		if ( empty( $manifest['version'] ) ) {
+			DBCORE_Import_Logger::warning( 'Manifest missing version key.' );
+		}
+
+		$known_sections = array( 'media', 'pages', 'custom_post_types', 'navigation', 'styles', 'sample_posts', 'settings' );
+		$found = array_intersect( array_keys( $manifest ), $known_sections );
+
+		if ( empty( $found ) ) {
+			DBCORE_Import_Logger::error( 'Manifest contains no recognized import sections.' );
+			return false;
+		}
+
+		foreach ( $known_sections as $section ) {
+			if ( isset( $manifest[ $section ] ) && ! is_array( $manifest[ $section ] ) ) {
+				DBCORE_Import_Logger::error( sprintf( 'Manifest section "%s" must be an array.', $section ) );
+				return false;
+			}
+		}
 
 		return true;
 	}
@@ -112,15 +148,18 @@ class DBCORE_Content_Importer {
 	/**
 	 * Step: Import media assets.
 	 */
-	private function import_media() {
+    private function import_media() {
 		if ( empty( $this->manifest['media'] ) ) {
 			DBCORE_Import_Logger::info( 'No media assets in manifest.' );
 			return;
 		}
 
-		$ids = $this->media_importer->import_batch( $this->manifest['media'] );
-		DBCORE_Import_Logger::success( sprintf( 'Media import complete: %d imported.', $this->media_importer->get_imported_count() ) );
-	}
+        $ids = $this->media_importer->import_batch( $this->manifest['media'] );
+        // Log a detailed summary, including imported and skipped media
+        $imported = $this->media_importer->get_imported_count();
+        $skipped  = $this->media_importer->get_skipped_count();
+        DBCORE_Import_Logger::success( sprintf( 'Media import complete: %d imported, %d skipped.', $imported, $skipped ) );
+    }
 
 	/**
 	 * Step: Import styles/theme_mods.
@@ -144,7 +183,6 @@ class DBCORE_Content_Importer {
 		}
 
 		$page_ids = $this->page_generator->generate_pages( $this->manifest['pages'] );
-		DBCORE_Import_Logger::info( sprintf( 'Page IDs: %s', wp_json_encode( $page_ids ) ) );
 	}
 
 	/**

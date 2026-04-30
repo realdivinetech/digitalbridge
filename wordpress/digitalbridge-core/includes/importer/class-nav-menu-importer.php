@@ -78,7 +78,7 @@ class DBCORE_Nav_Menu_Importer {
 
 			/* Resolve internal links to page IDs */
 			if ( ! empty( $item['page_slug'] ) ) {
-				$page = $this->get_page_by_slug( $item['page_slug'] );
+				$page = DBCORE_Importer_Utils::get_page_by_slug( $item['page_slug'] );
 				if ( $page ) {
 					$menu_item_args['menu-item-object-id'] = $page->ID;
 					$menu_item_args['menu-item-object']    = 'page';
@@ -107,20 +107,6 @@ class DBCORE_Nav_Menu_Importer {
 				$this->add_menu_items( $menu_id, $item['children'], $menu_item_id, $order );
 			}
 		}
-	}
-
-	/**
-	 * Get page by slug (replacement for deprecated get_page_by_path).
-	 */
-	private function get_page_by_slug( $slug ) {
-		$query = new WP_Query( array(
-			'post_type'      => 'page',
-			'name'           => $slug,
-			'posts_per_page' => 1,
-			'post_status'    => 'any',
-			'no_found_rows'  => true,
-		) );
-		return $query->have_posts() ? $query->posts[0] : null;
 	}
 
 	public function get_menu_ids() {

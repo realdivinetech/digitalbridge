@@ -57,7 +57,7 @@ $default_images = array(
 					</article>
 					<?php
 					$i++;
-				endwhile;
+				endforeach;
 				wp_reset_postdata();
 				?>
 			</div>

@@ -43,6 +43,7 @@ require_once DBCORE_DIR . 'includes/class-admin-dashboard.php';
    Importer Engine
    ============================================================ */
 require_once DBCORE_DIR . 'includes/importer/class-import-logger.php';
+require_once DBCORE_DIR . 'includes/importer/class-importer-utils.php';
 require_once DBCORE_DIR . 'includes/importer/class-content-importer.php';
 require_once DBCORE_DIR . 'includes/importer/class-media-importer.php';
 require_once DBCORE_DIR . 'includes/importer/class-style-mapper.php';
@@ -50,7 +51,6 @@ require_once DBCORE_DIR . 'includes/importer/class-page-generator.php';
 require_once DBCORE_DIR . 'includes/importer/class-cpt-importer.php';
 require_once DBCORE_DIR . 'includes/importer/class-sample-content-importer.php';
 require_once DBCORE_DIR . 'includes/importer/class-nav-menu-importer.php';
-require_once DBCORE_DIR . 'includes/importer/class-import-admin-page.php';
 
 /* ============================================================
    Activation / Deactivation
@@ -81,9 +81,6 @@ function dbcore_init() {
 	/* Admin Dashboard - Unified menu */
 	DBCORE_Admin_Dashboard::init();
 
-	/* Importer Admin Page */
-	DBCORE_Import_Admin_Page::init();
-
 	load_plugin_textdomain( 'digitalbridge-core', false, dirname( DBCORE_BASENAME ) . '/languages' );
 }
 add_action( 'init', 'dbcore_init' );
@@ -100,7 +97,7 @@ add_action( 'admin_enqueue_scripts', 'dbcore_admin_enqueue' );
    Plugin action links
    ============================================================ */
 function dbcore_action_links( $links ) {
-	$settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=digitalbridge-settings' ) ) . '">' . esc_html__( 'Settings', 'digitalbridge-core' ) . '</a>';
+	$settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=digitalbridge' ) ) . '">' . esc_html__( 'Settings', 'digitalbridge-core' ) . '</a>';
 	array_unshift( $links, $settings_link );
 	return $links;
 }

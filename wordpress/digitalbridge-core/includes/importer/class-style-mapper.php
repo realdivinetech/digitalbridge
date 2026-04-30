@@ -28,17 +28,50 @@ class DBCORE_Style_Mapper {
 	 */
 	private function apply_section( $settings ) {
 		foreach ( $settings as $key => $value ) {
-			/* Skip if already set to same value */
+			$key = sanitize_key( $key );
+			if ( empty( $key ) ) {
+				continue;
+			}
+
+			$sanitized_value = $this->sanitize_theme_mod_value( $key, $value );
+
 			$current = get_theme_mod( $key );
-			if ( $current === $value ) {
+			if ( $current === $sanitized_value ) {
 				DBCORE_Import_Logger::info( sprintf( 'Style already set: %s', $key ) );
 				continue;
 			}
 
-			set_theme_mod( $key, $value );
+			set_theme_mod( $key, $sanitized_value );
 			$this->mapped_count++;
-			DBCORE_Import_Logger::info( sprintf( 'Set %s = %s', $key, is_bool( $value ) ? ( $value ? 'true' : 'false' ) : $value ) );
+			DBCORE_Import_Logger::info( sprintf( 'Set %s = %s', $key, is_bool( $sanitized_value ) ? ( $sanitized_value ? 'true' : 'false' ) : $sanitized_value ) );
 		}
+	}
+
+	private function sanitize_theme_mod_value( $key, $value ) {
+		if ( is_bool( $value ) || is_int( $value ) || is_float( $value ) ) {
+			return $value;
+		}
+
+		if ( ! is_string( $value ) ) {
+			return $value;
+		}
+
+		if ( strpos( $key, 'color' ) !== false || strpos( $key, 'bg' ) !== false || strpos( $key, '_color_' ) !== false ) {
+			$hex = sanitize_hex_color( $value );
+			if ( $hex ) {
+				return $hex;
+			}
+			if ( preg_match( '/^rgba?\([^)]+\)$/i', $value ) ) {
+				return $value;
+			}
+			return sanitize_text_field( $value );
+		}
+
+		if ( in_array( $key, array( 'custom_css', 'custom_js' ), true ) ) {
+			return wp_strip_all_tags( $value, true );
+		}
+
+		return sanitize_text_field( $value );
 	}
 
 	/**

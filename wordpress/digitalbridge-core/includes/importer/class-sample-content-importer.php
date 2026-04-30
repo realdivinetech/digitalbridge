@@ -22,7 +22,7 @@ class DBCORE_Sample_Content_Importer {
 			$title = $post_data['title'] ?? 'Untitled Post';
 
 			/* Check if post already exists */
-			$existing = $this->get_post_by_title( $title, 'post' );
+			$existing = DBCORE_Importer_Utils::get_post_by_title( $title, 'post' );
 			if ( $existing ) {
 				DBCORE_Import_Logger::info( sprintf( 'Skipping existing post: %s', $title ) );
 				$this->skipped_count++;
@@ -69,34 +69,6 @@ class DBCORE_Sample_Content_Importer {
 	}
 
 	/**
-	 * Get post by title (replacement for deprecated get_page_by_title).
-	 */
-	private function get_post_by_title( $title, $post_type = 'post' ) {
-		$query = new WP_Query( array(
-			'post_type'      => $post_type,
-			'title'          => $title,
-			'posts_per_page' => 1,
-			'post_status'    => 'any',
-			'no_found_rows'  => true,
-		) );
-		return $query->have_posts() ? $query->posts[0] : null;
-	}
-
-	/**
-	 * Get page by slug (replacement for deprecated get_page_by_path).
-	 */
-	private function get_page_by_slug( $slug ) {
-		$query = new WP_Query( array(
-			'post_type'      => 'page',
-			'name'           => $slug,
-			'posts_per_page' => 1,
-			'post_status'    => 'any',
-			'no_found_rows'  => true,
-		) );
-		return $query->have_posts() ? $query->posts[0] : null;
-	}
-
-	/**
 	 * Ensure a category exists and return its ID.
 	 */
 	private function ensure_category( $name ) {
@@ -126,14 +98,14 @@ class DBCORE_Sample_Content_Importer {
 			update_option( 'show_on_front', $settings['show_on_front'] );
 		}
 		if ( ! empty( $settings['front_page_id'] ) ) {
-			$page = $this->get_page_by_slug( $settings['front_page_id'] );
+			$page = DBCORE_Importer_Utils::get_page_by_slug( $settings['front_page_id'] );
 			if ( $page ) {
 				update_option( 'page_on_front', $page->ID );
 				DBCORE_Import_Logger::info( sprintf( 'Set front page to: %s', $settings['front_page_id'] ) );
 			}
 		}
 		if ( ! empty( $settings['posts_page_id'] ) ) {
-			$page = $this->get_page_by_slug( $settings['posts_page_id'] );
+			$page = DBCORE_Importer_Utils::get_page_by_slug( $settings['posts_page_id'] );
 			if ( $page ) {
 				update_option( 'page_for_posts', $page->ID );
 				DBCORE_Import_Logger::info( sprintf( 'Set posts page to: %s', $settings['posts_page_id'] ) );

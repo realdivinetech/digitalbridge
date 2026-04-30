@@ -33,7 +33,7 @@ class DBCORE_Page_Generator {
 		$meta    = $page_data['meta'] ?? array();
 
 		/* Check if page already exists (idempotent) */
-		$existing = $this->get_page_by_slug( $slug );
+		$existing = DBCORE_Importer_Utils::get_page_by_slug( $slug );
 		$page_args = array(
 			'post_title'     => sanitize_text_field( $title ),
 			'post_name'      => sanitize_title( $slug ),
@@ -84,20 +84,6 @@ class DBCORE_Page_Generator {
 		}
 
 		return $page_id;
-	}
-
-	/**
-	 * Get page by slug (replacement for deprecated get_page_by_path).
-	 */
-	private function get_page_by_slug( $slug ) {
-		$query = new WP_Query( array(
-			'post_type'      => 'page',
-			'name'           => $slug,
-			'posts_per_page' => 1,
-			'post_status'    => 'any',
-			'no_found_rows'  => true,
-		) );
-		return $query->have_posts() ? $query->posts[0] : null;
 	}
 
 	/**

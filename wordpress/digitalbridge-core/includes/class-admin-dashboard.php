@@ -17,6 +17,7 @@ class DBCORE_Admin_Dashboard {
 		add_action( 'admin_post_dbcore_import_settings', array( __CLASS__, 'import_settings' ) );
 		add_action( 'admin_post_dbcore_reset_settings', array( __CLASS__, 'reset_settings' ) );
 		add_action( 'wp_ajax_dbcore_load_dashboard_panel', array( __CLASS__, 'load_panel' ) );
+		add_action( 'wp_ajax_dbcore_run_import', array( __CLASS__, 'ajax_run_import' ) );
 	}
 
 	public static function register_settings() {
@@ -293,7 +294,7 @@ class DBCORE_Admin_Dashboard {
 			),
 			array(
 				'icon'  => 'dashicons-admin-users',
-				'value' => count( get_users() ),
+				'value' => count_users()['total_users'] ?? 0,
 				'label' => __( 'Users', 'digitalbridge-core' ),
 			),
 		);
@@ -487,8 +488,14 @@ class DBCORE_Admin_Dashboard {
 	}
 
 	private static function render_import_panel() {
-		$importer = new DBCORE_Content_Importer();
-		$preview  = $importer->get_manifest_preview();
+		$cached_preview = get_transient( 'dbcore_manifest_preview' );
+		if ( false !== $cached_preview ) {
+			$preview = $cached_preview;
+		} else {
+			$importer = new DBCORE_Content_Importer();
+			$preview  = $importer->get_manifest_preview();
+			set_transient( 'dbcore_manifest_preview', $preview, 5 * MINUTE_IN_SECONDS );
+		}
 		?>
 		<div class="dbcore-panel dbcore-panel--import">
 			<div class="dbcore-import-header">
@@ -802,5 +809,89 @@ class DBCORE_Admin_Dashboard {
 
 		wp_safe_redirect( admin_url( 'admin.php?page=digitalbridge&tab=import-export&reset-success=1' ) );
 		exit;
+	}
+
+	/* ============================================================
+	   AJAX Import Handler (unified — replaces class-import-admin-page)
+	   ============================================================ */
+	public static function ajax_run_import() {
+		check_ajax_referer( 'dbcore_import_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'digitalbridge-core' ) ) );
+		}
+
+		$steps = isset( $_POST['steps'] ) ? array_map( 'sanitize_text_field', (array) $_POST['steps'] ) : array();
+
+		if ( empty( $steps ) ) {
+			wp_send_json_error( array( 'message' => __( 'No import steps specified.', 'digitalbridge-core' ) ) );
+		}
+
+		$manifest = DBCORE_Content_Importer::get_manifest();
+		if ( empty( $manifest ) ) {
+			wp_send_json_error( array( 'message' => __( 'No valid manifest found.', 'digitalbridge-core' ) ) );
+		}
+
+		$requested_steps = $steps;
+		$step_results = array();
+
+		foreach ( $steps as $step ) {
+			$single_importer = new DBCORE_Content_Importer();
+			$result = $single_importer->run( array( $step ) );
+
+			$step_results[ $step ] = array(
+				'success' => $result['success'],
+				'logs'    => $result['logs'] ?? array(),
+				'summary' => $result['summary'] ?? array(),
+			);
+
+			if ( ! $result['success'] ) {
+				DBCORE_Import_Logger::warning( sprintf( 'Step "%s" completed with errors.', $step ) );
+			}
+		}
+
+		$aggregated_logs = array();
+		$total_success = 0;
+		$total_info = 0;
+		$total_warning = 0;
+		$total_error = 0;
+		$any_error = false;
+
+		foreach ( $step_results as $step_name => $step_data ) {
+			foreach ( $step_data['logs'] as $log ) {
+				$aggregated_logs[] = $log;
+				switch ( $log['type'] ) {
+					case 'success': $total_success++; break;
+					case 'info':    $total_info++; break;
+					case 'warning': $total_warning++; break;
+					case 'error':   $total_error++; $any_error = true; break;
+				}
+			}
+		}
+
+		$completed_count = count( array_filter( $step_results, function( $r ) { return $r['success']; } ) );
+		$all_success = $completed_count === count( $requested_steps );
+
+		$total_time = 0;
+		foreach ( $step_results as $step_data ) {
+			if ( ! empty( $step_data['summary']['total_time'] ) ) {
+				$total_time += $step_data['summary']['total_time'];
+			}
+		}
+
+		wp_send_json_success( array(
+			'success'   => $all_success,
+			'logs'      => $aggregated_logs,
+			'summary'   => array(
+				'success'    => $total_success,
+				'info'       => $total_info,
+				'warning'    => $total_warning,
+				'error'      => $total_error,
+				'total_time' => round( $total_time, 2 ),
+				'steps_ok'   => $completed_count,
+				'steps_total' => count( $requested_steps ),
+			),
+			'steps'     => $step_results,
+		) );
 	}
 }

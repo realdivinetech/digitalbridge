@@ -36,9 +36,13 @@ class DBCORE_CPT_Importer {
 
 		foreach ( $entries as $entry ) {
 			$title = $entry['title'] ?? 'Untitled';
+			$manifest_id = $entry['manifest_id'] ?? null;
 
-			/* Check if already exists (idempotent by title + post_type) */
-			$existing = $this->find_existing( $post_type, $title );
+			/* Check if already exists (idempotent by manifest_id or title + post_type) */
+			$existing = $manifest_id
+				? $this->find_by_manifest_id( $post_type, $manifest_id )
+				: $this->find_existing( $post_type, $title );
+
 			$post_args = array(
 				'post_type'    => $post_type,
 				'post_title'   => sanitize_text_field( $title ),
@@ -62,6 +66,11 @@ class DBCORE_CPT_Importer {
 				}
 				$count++;
 				DBCORE_Import_Logger::success( sprintf( 'Created %s: %s (ID: %d)', $post_type, $title, $post_id ) );
+			}
+
+			/* Store manifest ID for reliable idempotent lookups */
+			if ( $manifest_id ) {
+				update_post_meta( $post_id, '_db_manifest_id', sanitize_key( $manifest_id ) );
 			}
 
 			/* Import featured image */
@@ -110,6 +119,22 @@ class DBCORE_CPT_Importer {
 		}
 
 		$this->import_counts[ $post_type ] = $count;
+	}
+
+	/**
+	 * Find existing post by manifest ID meta key.
+	 */
+	private function find_by_manifest_id( $post_type, $manifest_id ) {
+		$query = new WP_Query( array(
+			'post_type'      => $post_type,
+			'meta_key'       => '_db_manifest_id',
+			'meta_value'     => $manifest_id,
+			'posts_per_page' => 1,
+			'post_status'    => 'any',
+			'no_found_rows'  => true,
+		) );
+
+		return $query->have_posts() ? $query->posts[0] : null;
 	}
 
 	/**

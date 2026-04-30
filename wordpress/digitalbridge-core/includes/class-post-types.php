@@ -145,7 +145,7 @@ class DBCORE_Post_Types {
 			'capability_type'     => 'post',
 			'hierarchical'        => false,
 			'menu_position'       => null,
-			'show_in_menu'        => true,
+			'show_in_menu'        => 'digitalbridge',
 			'show_in_nav_menus'   => true,
 			'can_export'          => true,
 			'exclude_from_search' => false,
