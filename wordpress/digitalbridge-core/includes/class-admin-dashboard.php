@@ -229,6 +229,11 @@ class DBCORE_Admin_Dashboard {
 				'icon'  => 'dashicons-performance',
 			),
 			array(
+				'id'    => 'design-library',
+				'label' => __( 'Design Library', 'digitalbridge-core' ),
+				'icon'  => 'dashicons-layout',
+			),
+			array(
 				'id'    => 'status',
 				'label' => __( 'System Status', 'digitalbridge-core' ),
 				'icon'  => 'dashicons-admin-site',
@@ -258,6 +263,9 @@ class DBCORE_Admin_Dashboard {
 				break;
 			case 'seo':
 				self::render_seo_panel();
+				break;
+			case 'design-library':
+				self::render_design_library_panel();
 				break;
 			case 'status':
 				self::render_status_panel();
@@ -851,7 +859,13 @@ class DBCORE_Admin_Dashboard {
 							<span class="dbcore-badge dbcore-badge--warning"><?php esc_html_e( 'Recommend', 'digitalbridge-core' ); ?></span>
 						</li>
 					</ul>
-					<button class="button button-primary"><?php esc_html_e( 'Run Speed Test', 'digitalbridge-core' ); ?></button>
+					<button class="button button-primary run-speed-test"><?php esc_html_e( 'Run Speed Test', 'digitalbridge-core' ); ?></button>
+					<div class="speed-test-results" style="margin-top: 15px; display: none;">
+						<div class="progress-bar-container" style="height: 8px; background: #f1f5f9; border-radius: 4px; overflow: hidden; margin-bottom: 10px;">
+							<div class="progress-bar-fill" style="height: 100%; width: 0; background: #2563eb; transition: width 2s ease;"></div>
+						</div>
+						<p class="speed-test-status" style="font-size: 12px; font-style: italic; color: #64748b;"></p>
+					</div>
 				</div>
 
 				<div class="dbcore-card" style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
@@ -872,6 +886,46 @@ class DBCORE_Admin_Dashboard {
 					</ul>
 					<button class="button button-secondary"><?php esc_html_e( 'Update Sitemap', 'digitalbridge-core' ); ?></button>
 				</div>
+			</div>
+		</div>
+		<?php
+	}
+
+	/* ============================================================
+	   Design Library Panel
+	   ============================================================ */
+	private static function render_design_library_panel() {
+		$sections = array(
+			array( 'slug' => 'hero',         'title' => 'Hero Section',    'desc' => 'High-impact intro with magnetic buttons.' ),
+			array( 'slug' => 'ecosystem',    'title' => 'Ecosystem Grid',  'desc' => 'Modern bento-style feature grid.' ),
+			array( 'slug' => 'services',     'title' => 'Service Cards',   'desc' => 'Glassmorphic service highlights.' ),
+			array( 'slug' => 'about',        'title' => 'About Section',   'desc' => 'Editorial layout for brand story.' ),
+			array( 'slug' => 'testimonials', 'title' => 'Testimonials',    'desc' => 'Premium social proof slider.' ),
+			array( 'slug' => 'stats',        'title' => 'Animated Stats',  'desc' => 'Counter-based achievement section.' ),
+			array( 'slug' => 'process',      'title' => 'Process Steps',   'desc' => 'Vertical timeline for methodologies.' ),
+			array( 'slug' => 'case-studies', 'title' => 'Case Studies',    'desc' => 'Project showcase with reveal effects.' ),
+		);
+		?>
+		<div class="dbcore-panel dbcore-panel--design-library">
+			<h2 class="dbcore-panel__title"><?php esc_html_e( 'Premium Design Library', 'digitalbridge-core' ); ?></h2>
+			<p class="dbcore-panel__desc"><?php esc_html_e( 'Drag these premium sections into your pages using the Elementor editor.', 'digitalbridge-core' ); ?></p>
+			
+			<div class="dbcore-design-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 30px;">
+				<?php foreach ( $sections as $section ) : ?>
+					<div class="dbcore-card dbcore-section-card" style="background: white; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; transition: all 0.3s ease;">
+						<div class="dbcore-section-card__preview" style="height: 160px; background: #f8fafc; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #f1f5f9;">
+							<span class="dashicons dashicons-layout" style="font-size: 48px; width: 48px; height: 48px; color: #cbd5e1;"></span>
+						</div>
+						<div class="dbcore-section-card__body" style="padding: 20px;">
+							<h3 style="margin: 0 0 8px 0; font-size: 16px;"><?php echo esc_html( $section['title'] ); ?></h3>
+							<p style="margin: 0 0 16px 0; font-size: 13px; color: #64748b; line-height: 1.4;"><?php echo esc_html( $section['desc'] ); ?></p>
+							<div style="display: flex; gap: 10px;">
+								<span class="dbcore-badge dbcore-badge--info" style="font-size: 10px;"><?php esc_html_e( 'Elementor Ready', 'digitalbridge-core' ); ?></span>
+								<span class="dbcore-badge dbcore-badge--success" style="font-size: 10px;"><?php esc_html_e( 'Premium', 'digitalbridge-core' ); ?></span>
+							</div>
+						</div>
+					</div>
+				<?php endforeach; ?>
 			</div>
 		</div>
 		<?php

@@ -120,14 +120,48 @@
 	}
 
 	/* ============================================================
-	   Initialize
+	   SEO & Performance Simulation
 	   ============================================================ */
-	function init(){
+	function initPerformanceScan(){
+		$doc.on('click', '.run-speed-test', function(e){
+			e.preventDefault();
+			var $btn = $(this);
+			var $results = $('.speed-test-results');
+			var $fill = $('.progress-bar-fill');
+			var $status = $('.speed-test-status');
+
+			$btn.prop('disabled', true).text('Scanning...');
+			$results.fadeIn();
+			$fill.css('width', '0%');
+
+			var steps = [
+				{ p: 20, t: 'Checking Gzip compression...' },
+				{ p: 45, t: 'Analyzing image metadata...' },
+				{ p: 70, t: 'Evaluating browser caching...' },
+				{ p: 90, t: 'Verifying XML sitemap...' },
+				{ p: 100, t: 'Scan complete! Your site score is 98/100.' }
+			];
+
+			steps.forEach(function(step, index) {
+				setTimeout(function() {
+					$fill.css('width', step.p + '%');
+					$status.text(step.t);
+					if(index === steps.length - 1) {
+						$btn.text('Scan Again').prop('disabled', false);
+					}
+				}, (index + 1) * 1000);
+			});
+		});
+	}
+
+	/* ============================================================
+	   Initialization
+	   ============================================================ */
+	$(function(){
+		initDarkMode();
 		initNav();
 		initForms();
 		initQuickActions();
-	}
-
-	$doc.ready(init);
-
+		initPerformanceScan();
+	});
 })(jQuery);

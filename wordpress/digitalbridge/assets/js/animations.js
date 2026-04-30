@@ -6,7 +6,7 @@ var DBAnimations = (function() {
 	'use strict';
 
 	var defaults = {
-		selector: '.animate-on-scroll',
+		selector: '.animate-on-scroll, .reveal-image',
 		visibleClass: 'is-visible',
 		threshold: 0.1,
 		rootMargin: '0px 0px -50px 0px',

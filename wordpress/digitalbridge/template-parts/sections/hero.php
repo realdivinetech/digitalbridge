@@ -54,8 +54,8 @@ $side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
 				</div>
 			</div>
 
-			<div class="db-hero__visual animate-on-scroll animate-fade-in-scale animate-delay-300">
-				<div class="db-hero__image-wrapper">
+			<div class="db-hero__visual animate-on-scroll">
+				<div class="db-hero__image-wrapper reveal-image">
 					<div class="db-hero__image-card">
 						<img src="<?php echo esc_url( $hero_image ); ?>" alt="<?php esc_attr_e( 'Digital Literacy and Innovation', 'digitalbridge' ); ?>" class="db-hero__image">
 						<div class="db-hero__image-overlay"></div>
