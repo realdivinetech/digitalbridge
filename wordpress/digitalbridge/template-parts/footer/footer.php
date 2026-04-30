@@ -25,7 +25,7 @@ $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; 2026 DIGIT
 			<div>
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-footer__brand">
 					<div class="db-footer__logo">DB</div>
-					<span class="db-footer__name"><?php bloginfo( 'name' ); ?> <span><?php echo esc_html( get_theme_mod( 'digitalbridge_brand_suffix', 'Bridge' ) ); ?></span></span>
+					<span class="db-footer__name"><?php echo esc_html( get_bloginfo( 'name' ) ); ?> <span><?php echo esc_html( get_theme_mod( 'digitalbridge_brand_suffix', 'Bridge' ) ); ?></span></span>
 				</a>
 				<p class="db-footer__desc"><?php echo wp_kses_post( $footer_desc ); ?></p>
 			</div>

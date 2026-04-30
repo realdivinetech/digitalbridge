@@ -89,7 +89,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	   1. GLOBAL COLORS
 	   ============================================================ */
 	$wp_customize->add_section( 'digitalbridge_colors', array(
-		'title'    => __( '🎨 Global Colors', 'digitalbridge' ),
+		'title'    => __( 'Global Colors', 'digitalbridge' ),
 		'priority' => 20,
 	) );
 
@@ -129,7 +129,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	$wp_customize->add_section( 'digitalbridge_fonts', array(
-		'title'    => __( '📝 Font Families', 'digitalbridge' ),
+		'title'    => __( 'Font Families', 'digitalbridge' ),
 		'priority' => 22,
 	) );
 
@@ -433,7 +433,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	   7. ABOUT SECTION
 	   ============================================================ */
 	$wp_customize->add_section( 'digitalbridge_about', array(
-		'title'    => __( '📖 About Section', 'digitalbridge' ),
+		'title'    => __( 'About Section', 'digitalbridge' ),
 		'priority' => 31,
 	) );
 
@@ -501,7 +501,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	   9. PHILOSOPHY SECTION (About Page)
 	   ============================================================ */
 	$wp_customize->add_section( 'digitalbridge_philosophy', array(
-		'title'    => __( '💡 Philosophy Section', 'digitalbridge' ),
+		'title'    => __( 'Philosophy Section', 'digitalbridge' ),
 		'priority' => 33,
 	) );
 
@@ -898,7 +898,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	   23. ECOSYSTEM SECTION
 	   ============================================================ */
 	$wp_customize->add_section( 'digitalbridge_ecosystem', array(
-		'title'    => __( '🌐 Ecosystem Section', 'digitalbridge' ),
+		'title'    => __( 'Ecosystem Section', 'digitalbridge' ),
 		'priority' => 47,
 	) );
 
@@ -923,7 +923,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	   24. FEATURED BOOKS SECTION
 	   ============================================================ */
 	$wp_customize->add_section( 'digitalbridge_books', array(
-		'title'    => __( '📖 Featured Books Section', 'digitalbridge' ),
+		'title'    => __( 'Featured Books Section', 'digitalbridge' ),
 		'priority' => 48,
 	) );
 
@@ -947,7 +947,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	   25. BLOG PREVIEW SECTION
 	   ============================================================ */
 	$wp_customize->add_section( 'digitalbridge_blog', array(
-		'title'    => __( '📝 Blog Preview Section', 'digitalbridge' ),
+		'title'    => __( 'Blog Preview Section', 'digitalbridge' ),
 		'priority' => 49,
 	) );
 
@@ -1054,7 +1054,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	   30. SEO SETTINGS
 	   ============================================================ */
 	$wp_customize->add_section( 'digitalbridge_seo', array(
-		'title'    => __( '🔍 SEO Settings', 'digitalbridge' ),
+		'title'    => __( 'SEO Settings', 'digitalbridge' ),
 		'priority' => 60,
 	) );
 

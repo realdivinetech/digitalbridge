@@ -70,7 +70,7 @@ function digitalbridge_render_faq_item( $question, $answer, $is_open = false ) {
 			</div>
 		</button>
 		<div class="db-faq__item-answer" style="<?php echo $is_open ? '' : 'max-height:0;overflow:hidden;'; ?>">
-			<div class="db-faq__item-answer-inner"><?php echo esc_html( $answer ); ?></div>
+			<div class="db-faq__item-answer-inner"><?php echo wp_kses_post( $answer ); ?></div>
 		</div>
 	</div>
 	<?php

@@ -5,9 +5,11 @@
  * @package DigitalBridge
  */
 
+$posts_per_page = isset( $args['count'] ) ? absint( $args['count'] ) : 3;
+
 $posts = digitalbridge_cached_query( 'blog_preview', array(
 	'post_type'      => 'post',
-	'posts_per_page' => 3,
+	'posts_per_page' => $posts_per_page,
 	'post_status'    => 'publish',
 	'no_found_rows'  => true,
 ) );
