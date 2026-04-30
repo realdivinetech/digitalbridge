@@ -474,10 +474,10 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	db_customizer_field( $wp_customize, 'digitalbridge_services_heading', array(
-		'label'             => __( 'Section Heading', 'digitalbridge' ),
+		'label'             => __( 'Section Heading (HTML allowed)', 'digitalbridge' ),
 		'section'           => 'digitalbridge_services_section',
 		'default'           => 'What We <span style="color:var(--color-primary);font-style:italic;">Deliver.</span>',
-		'sanitize_callback' => 'sanitize_textarea_field',
+		'sanitize_callback' => 'wp_kses_post',
 		'control_type'      => 'textarea',
 	) );
 
@@ -538,10 +538,10 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	db_customizer_field( $wp_customize, 'digitalbridge_roadmap_title', array(
-		'label'             => __( 'Section Title', 'digitalbridge' ),
+		'label'             => __( 'Section Title (HTML allowed)', 'digitalbridge' ),
 		'section'           => 'digitalbridge_roadmap',
 		'default'           => 'Vision 2030 <span style="color:var(--color-primary);font-style:italic;">Roadmap.</span>',
-		'sanitize_callback' => 'sanitize_textarea_field',
+		'sanitize_callback' => 'wp_kses_post',
 		'control_type'      => 'textarea',
 	) );
 
@@ -594,10 +594,10 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	db_customizer_field( $wp_customize, 'digitalbridge_faq_title', array(
-		'label'             => __( 'Section Title', 'digitalbridge' ),
+		'label'             => __( 'Section Title (HTML allowed)', 'digitalbridge' ),
 		'section'           => 'digitalbridge_faq_section',
 		'default'           => 'Frequently Asked <span style="color:var(--color-primary);font-style:italic;">Questions.</span>',
-		'sanitize_callback' => 'sanitize_textarea_field',
+		'sanitize_callback' => 'wp_kses_post',
 		'control_type'      => 'textarea',
 	) );
 
@@ -626,10 +626,10 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	db_customizer_field( $wp_customize, 'digitalbridge_offices_title', array(
-		'label'             => __( 'Section Title', 'digitalbridge' ),
+		'label'             => __( 'Section Title (HTML allowed)', 'digitalbridge' ),
 		'section'           => 'digitalbridge_offices',
 		'default'           => 'Regional <span style="color:var(--color-primary);font-style:italic;">Hubs.</span>',
-		'sanitize_callback' => 'sanitize_textarea_field',
+		'sanitize_callback' => 'wp_kses_post',
 		'control_type'      => 'textarea',
 	) );
 

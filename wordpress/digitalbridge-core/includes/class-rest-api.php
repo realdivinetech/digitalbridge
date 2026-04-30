@@ -71,9 +71,14 @@ class DBCORE_REST_API {
 		}
 
 		$to      = get_option( 'admin_email' );
+		$safe_name = str_replace( array( "\r", "\n", '<', '>', '"' ), '', $name );
+		$safe_email = sanitize_email( $params['email'] ?? '' );
+		if ( ! is_email( $safe_email ) ) {
+			return new WP_Error( 'invalid_email', __( 'Invalid email.', 'digitalbridge-core' ), array( 'status' => 400 ) );
+		}
 		$headers = array(
 			'Content-Type: text/html; charset=UTF-8',
-			'Reply-To: ' . sanitize_text_field( $name ) . ' <' . sanitize_email( $email ) . '>',
+			sprintf( 'Reply-To: %s <%s>', $safe_name, $safe_email ),
 		);
 		$body    = sprintf( "<p><strong>%s:</strong> %s</p><p><strong>%s:</strong> %s</p><p><strong>%s:</strong> %s</p><p><strong>%s:</strong><br>%s</p>",
 			__( 'Name', 'digitalbridge-core' ), esc_html( $name ),

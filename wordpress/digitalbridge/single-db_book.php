@@ -6,7 +6,7 @@
  */
 get_header(); ?>
 
-<main id="primary" class="site-main">
+<main id="primary" class="site-main" tabindex="-1">
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'db-book-single' ); ?>>
 		<div class="db-book-single__inner">
 			<?php if ( has_post_thumbnail() ) : ?>

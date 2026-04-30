@@ -7,7 +7,7 @@
 
 get_header();
 ?>
-<main id="primary" class="site-main">
+<main id="primary" class="site-main" tabindex="-1">
 	<?php
 	/* Elementor support */
 	if ( digitalbridge_is_elementor_page() ) {
@@ -15,17 +15,10 @@ get_header();
 	} else {
 		get_template_part( 'template-parts/global/page-header', null, array(
 			'caption'  => __( 'Blog & Research', 'digitalbridge' ),
-			'title'    => __( 'Global Insights', 'digitalbridge' ),
-			'subtitle' => __( 'Discover the stories, research, and technical shifts shaping the future of educational publishing.', 'digitalbridge' ),
+			'title'    => 'Global <span style="color:var(--color-primary);font-style:italic;">Insights.</span>',
+			'subtitle' => __( 'Discover the stories, research, and technical shifts defining the future of educational publishing and digital literacy.', 'digitalbridge' ),
 		) );
 	}
-<main id="primary" class="site-main">
-	<?php
-	get_template_part( 'template-parts/global/page-header', null, array(
-		'caption'  => __( 'Digital Library', 'digitalbridge' ),
-		'title'    => 'Global <span style="color:var(--color-primary);font-style:italic;">Insights.</span>',
-		'subtitle' => __( 'Discover the stories, research, and technical shifts defining the future of educational publishing and digital literacy.', 'digitalbridge' ),
-	) );
 	?>
 
 	<section class="db-featured-article">
@@ -89,24 +82,7 @@ get_header();
 		</div>
 	</section>
 
-	<section class="db-newsletter">
-		<div class="db-container">
-			<div class="db-newsletter__inner animate-on-scroll animate-fade-in-scale">
-				<div class="db-newsletter__icon">
-					<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-				</div>
-				<h2 class="db-newsletter__title"><?php esc_html_e( 'Stay at the Forefront of Education', 'digitalbridge' ); ?></h2>
-				<p class="db-newsletter__desc"><?php esc_html_e( 'Weekly insights delivered directly to your inbox. No fluff, just results of our ongoing research.', 'digitalbridge' ); ?></p>
-				<form class="db-newsletter__form" id="newsletter-form" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" method="post">
-					<input type="hidden" name="action" value="digitalbridge_newsletter_signup">
-					<?php wp_nonce_field( 'digitalbridge_newsletter_nonce', 'newsletter_nonce' ); ?>
-					<input type="email" name="email" placeholder="<?php esc_attr_e( 'Enter your business email', 'digitalbridge' ); ?>" class="db-newsletter__input" required>
-					<button type="submit" class="db-newsletter__btn"><?php esc_html_e( 'Subscribe Now', 'digitalbridge' ); ?></button>
-				</form>
-				<p class="db-newsletter__subtext"><?php esc_html_e( 'Join 12,000+ educational leaders worldwide.', 'digitalbridge' ); ?></p>
-			</div>
-		</div>
-	</section>
+	<?php get_template_part( 'template-parts/sections/newsletter' ); ?>
 </main>
 <?php
 get_footer();

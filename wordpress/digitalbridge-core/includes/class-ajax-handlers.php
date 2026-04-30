@@ -34,9 +34,13 @@ class DBCORE_Ajax_Handlers {
 
 		$to      = get_option( 'admin_email' );
 		$safe_name = str_replace( array( "\r", "\n", '<', '>', '"' ), '', $name );
+		$safe_email = sanitize_email( $email );
+		if ( ! is_email( $safe_email ) ) {
+			wp_send_json_error( __( 'Please enter a valid email address.', 'digitalbridge-core' ) );
+		}
 		$headers = array(
 			'Content-Type: text/html; charset=UTF-8',
-			'Reply-To: ' . $safe_name . ' <' . $email . '>',
+			sprintf( 'Reply-To: %s <%s>', $safe_name, $safe_email ),
 		);
 		$body = sprintf(
 			"<h2>%s</h2><p><strong>%s:</strong> %s</p><p><strong>%s:</strong> %s</p><p><strong>%s:</strong> %s</p><p><strong>%s:</strong><br>%s</p>",

@@ -649,6 +649,11 @@ class DBCORE_Admin_Dashboard {
 			wp_die( esc_html__( 'No file uploaded.', 'digitalbridge-core' ) );
 		}
 
+		$file_info = wp_check_filetype_and_ext( sanitize_text_field( wp_unslash( $_FILES['import_file']['tmp_name'] ) ), sanitize_file_name( wp_unslash( $_FILES['import_file']['name'] ) ) );
+		if ( 'json' !== $file_info['ext'] ) {
+			wp_die( esc_html__( 'Invalid file type. Only JSON files are allowed.', 'digitalbridge-core' ) );
+		}
+
 		$file_content = file_get_contents( sanitize_text_field( wp_unslash( $_FILES['import_file']['tmp_name'] ) ) );
 		$data         = json_decode( $file_content, true );
 

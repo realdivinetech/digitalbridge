@@ -1,5 +1,5 @@
 <?php get_header(); ?>
-<main id="primary" class="site-main">
+<main id="primary" class="site-main" tabindex="-1">
 	<div class="db-404">
 		<div class="db-container">
 			<div class="db-404__inner animate-on-scroll animate-fade-in-scale">

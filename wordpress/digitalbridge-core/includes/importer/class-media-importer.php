@@ -42,6 +42,11 @@ class DBCORE_Media_Importer {
 
 		DBCORE_Import_Logger::info( sprintf( 'Importing media: %s', basename( $url ) ) );
 
+		if ( ! wp_http_validate_url( $url ) ) {
+			DBCORE_Import_Logger::error( sprintf( 'Invalid URL rejected: %s', basename( $url ) ) );
+			return false;
+		}
+
 		/* Download the image */
 		$tmp_file = download_url( $url, 30 );
 		if ( is_wp_error( $tmp_file ) ) {
@@ -87,7 +92,7 @@ class DBCORE_Media_Importer {
 
 		/* Cache the mapping */
 		$this->media_map[ $cache_key ] = $attachment_id;
-		update_option( 'dbcore_imported_media', $this->media_map );
+		update_option( 'dbcore_imported_media', $this->media_map, false );
 
 		$this->imported_count++;
 		DBCORE_Import_Logger::success( sprintf( 'Imported media: %s (ID: %d)', basename( $url ), $attachment_id ) );

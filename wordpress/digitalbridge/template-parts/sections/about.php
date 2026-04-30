@@ -51,7 +51,7 @@ $highlights = array_filter( array_map( 'trim', explode( "\n", $highlights_raw ) 
 					</div>
 				<?php endif; ?>
 
-				<button class="db-about__btn"><?php echo esc_html( $btn_text ); ?></button>
+				<a href="<?php echo esc_url( home_url( '/about' ) ); ?>" class="db-about__btn"><?php echo esc_html( $btn_text ); ?></a>
 			</div>
 		</div>
 	</div>

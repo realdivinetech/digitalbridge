@@ -7,7 +7,7 @@
 
 get_header();
 ?>
-<main id="primary" class="site-main">
+<main id="primary" class="site-main" tabindex="-1">
 	<?php
 	/* Elementor support */
 	if ( digitalbridge_is_elementor_page() ) {

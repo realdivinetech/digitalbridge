@@ -7,7 +7,7 @@
 
 get_header();
 ?>
-<main id="primary" class="site-main">
+<main id="primary" class="site-main" tabindex="-1">
 	<?php
 	/* Elementor support */
 	if ( digitalbridge_is_elementor_page() ) {
@@ -15,19 +15,11 @@ get_header();
 	} else {
 		get_template_part( 'template-parts/global/page-header', null, array(
 			'caption'  => __( 'Our Solutions', 'digitalbridge' ),
-			'title'    => __( 'Specialized Solutions', 'digitalbridge' ),
-			'subtitle' => __( 'Bridging the gap between traditional publishing and the digital future of education.', 'digitalbridge' ),
+			'title'    => 'Specialized <span style="color:var(--color-primary);font-style:italic;">Solutions.</span>',
+			'subtitle' => __( 'Bridging the gap between traditional publishing and the digital future of education with world-class engineering and pedagogical alignment.', 'digitalbridge' ),
 		) );
 		get_template_part( 'template-parts/sections/services' );
 	}
-<main id="primary" class="site-main">
-	<?php
-	get_template_part( 'template-parts/global/page-header', null, array(
-		'caption'  => __( 'Our Capabilities', 'digitalbridge' ),
-		'title'    => 'Specialized <span style="color:var(--color-primary);font-style:italic;">Solutions.</span>',
-		'subtitle' => __( 'Bridging the gap between traditional publishing and the digital future of education with world-class engineering and pedagogical alignment.', 'digitalbridge' ),
-	) );
-	get_template_part( 'template-parts/sections/services' );
 	?>
 
 	<section class="db-detailed-services">

@@ -17,7 +17,7 @@
 <?php wp_body_open(); ?>
 
 <div id="page" class="site db-page-transition">
-	<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'digitalbridge' ); ?></a>
+	<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to main content', 'digitalbridge' ); ?></a>
 
 	<?php get_template_part( 'template-parts/header/navbar' ); ?>
 

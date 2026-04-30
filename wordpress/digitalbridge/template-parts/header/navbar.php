@@ -14,14 +14,14 @@ $nav_items = array(
 	array( 'name' => __( 'Contact', 'digitalbridge' ), 'path' => home_url( '/contact' ) ),
 );
 
-$current_url = esc_url_raw( home_url( add_query_arg( array(), $wp->request ) ) );
+$current_url = esc_url( home_url( add_query_arg( array(), $wp->request ) ) );
 ?>
-<nav class="db-navbar" aria-label="<?php esc_attr_e( 'Main navigation', 'digitalbridge' ); ?>">
+<nav class="db-navbar" aria-label="<?php echo esc_attr__( 'Main navigation', 'digitalbridge' ); ?>">
 	<div class="db-navbar__container">
 		<div class="db-navbar__inner">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-navbar__brand" aria-label="<?php esc_attr_e( 'DigitalBridge Home', 'digitalbridge' ); ?>">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-navbar__brand" aria-label="<?php echo esc_attr__( 'DigitalBridge Home', 'digitalbridge' ); ?>">
 				<div class="db-navbar__logo">DB</div>
-				<span class="db-navbar__title"><?php bloginfo( 'name' ); ?> <span><?php echo esc_html( get_theme_mod( 'digitalbridge_brand_suffix', 'Bridge' ) ); ?></span></span>
+				<span class="db-navbar__title"><?php echo esc_html( get_bloginfo( 'name' ) ); ?> <span><?php echo esc_html( get_theme_mod( 'digitalbridge_brand_suffix', 'Bridge' ) ); ?></span></span>
 			</a>
 
 			<div class="db-navbar__desktop">

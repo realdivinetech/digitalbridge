@@ -51,9 +51,10 @@ $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; 2026 DIGIT
 			<div>
 				<h4 class="db-footer__title"><?php esc_html_e( 'Newsletter', 'digitalbridge' ); ?></h4>
 				<p class="db-footer__newsletter-text"><?php esc_html_e( 'Stay updated with our latest insights and publishing news.', 'digitalbridge' ); ?></p>
-				<form class="db-footer__newsletter-form" action="#" method="post">
-					<input type="email" placeholder="<?php esc_attr_e( 'Email', 'digitalbridge' ); ?>" class="db-footer__newsletter-input" required>
-					<button type="submit" class="db-footer__newsletter-btn"><?php esc_html_e( 'Join', 'digitalbridge' ); ?></button>
+				<form class="db-footer__newsletter-form" action="<?php echo esc_url( admin_url('admin-post.php?action=digitalbridge_newsletter_signup') ); ?>" method="post">
+					<?php wp_nonce_field( 'digitalbridge_newsletter_nonce', 'newsletter_nonce' ); ?>
+					<input type="email" name="email" placeholder="<?php esc_attr_e( 'Enter your email', 'digitalbridge' ); ?>" class="db-footer__newsletter-input" required>
+					<button type="submit" class="db-footer__newsletter-btn"><?php esc_html_e( 'Subscribe', 'digitalbridge' ); ?></button>
 				</form>
 			</div>
 		</div>

@@ -1,6 +1,6 @@
 <?php get_header(); ?>
-<main id="primary" class="site-main">
-	<?php get_template_part( 'template-parts/global/page-header', null, array( 'caption' => __( 'Archive', 'digitalbridge' ), 'title' => get_the_archive_title(), 'subtitle' => get_the_archive_description() ) ); ?>
+<main id="primary" class="site-main" tabindex="-1">
+	<?php get_template_part( 'template-parts/global/page-header', null, array( 'caption' => __( 'Archive', 'digitalbridge' ), 'title' => wp_kses_post( get_the_archive_title() ), 'subtitle' => wp_kses_post( get_the_archive_description() ) ) ); ?>
 	<section class="db-blog-preview"><div class="db-container"><div class="db-blog-preview__grid">
 		<?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
 			<article class="db-blog-preview__card">

@@ -15,6 +15,11 @@ a{color:inherit;text-decoration:none}
 ul,ol{list-style:none}
 ::selection{background:var(--color-primary);color:var(--color-white)}
 
+/* Focus Styles for Accessibility */
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+:focus:not(:focus-visible){outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+
 /* ==========================================================================
    2. CSS Custom Properties (Design Tokens)
    ========================================================================== */
@@ -96,6 +101,11 @@ background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0
 .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
 .scrollbar-hide::-webkit-scrollbar{display:none}
+
+/* Skip Link for Accessibility */
+.screen-reader-text{clip:rect(1px,1px,1px,1px);height:1px;overflow:hidden;position:absolute !important;width:1px;word-wrap:normal !important}
+.skip-link{position:absolute;top:-100px;left:16px;z-index:999999;padding:0.75rem 1.25rem;background:var(--color-primary);color:var(--color-white);font-weight:600;border-radius:0 0 8px 8px;transition:top 0.2s ease}
+.skip-link:focus{top:0;clip:auto;height:auto;width:auto;overflow:visible;outline:3px solid var(--color-dark);outline-offset:2px}
 
 /* ==========================================================================
    5. Typography Utilities
@@ -1650,7 +1660,16 @@ padding:1rem 2.25rem!important;font-weight:700!important;
 }
 
 /* ==========================================================================
-    44. Print Styles
+   44. Reduced Motion Accessibility
+   ========================================================================== */
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}
+.animate-on-scroll{opacity:1!important;transform:none!important}
+}
+
+/* ==========================================================================
+    45. Print Styles
     ========================================================================== */
 
 @media print{

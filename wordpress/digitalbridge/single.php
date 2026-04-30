@@ -1,5 +1,5 @@
 <?php get_header(); ?>
-<main id="primary" class="site-main">
+<main id="primary" class="site-main" tabindex="-1">
 	<div class="db-container">
 		<?php while ( have_posts() ) : the_post(); ?>
 			<article class="db-single-post">

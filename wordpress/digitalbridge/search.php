@@ -1,6 +1,6 @@
 <?php get_header(); ?>
-<main id="primary" class="site-main">
-	<?php get_template_part( 'template-parts/global/page-header', null, array( 'caption' => __( 'Search Results', 'digitalbridge' ), 'title' => sprintf( __( 'Results for "%s"', 'digitalbridge' ), get_search_query() ) ) ); ?>
+<main id="primary" class="site-main" tabindex="-1">
+	<?php get_template_part( 'template-parts/global/page-header', null, array( 'caption' => __( 'Search Results', 'digitalbridge' ), 'title' => sprintf( __( 'Results for "%s"', 'digitalbridge' ), esc_html( get_search_query() ) ) ) ); ?>
 	<section class="db-blog-preview"><div class="db-container"><div class="db-blog-preview__grid">
 		<?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
 			<article class="db-blog-preview__card">

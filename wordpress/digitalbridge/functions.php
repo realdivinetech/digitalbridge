@@ -436,8 +436,11 @@ function digitalbridge_output_custom_css() {
 	$custom_css    = $theme_options['custom_css'] ?? '';
 
 	if ( ! empty( $custom_css ) ) {
-		$clean_css = preg_replace( '/<\/?(?:script|style|iframe|object|embed|link|meta|form|input|button|select|textarea|a|img|div|span|p|h[1-6]|ul|ol|li|table|tr|td|th|br|strong|em|b|i|u)[^>]*>/i', '', $custom_css );
-		echo '<style id="db-custom-css">' . sanitize_textarea_field( $clean_css ) . '</style>';
+		$clean_css = wp_strip_all_tags( $custom_css );
+		$clean_css = preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $clean_css );
+		$clean_css = preg_replace( '/url\s*\(\s*["\']?\s*javascript:/i', 'url(disabled:', $clean_css );
+		$clean_css = preg_replace( '/expression\s*\(/i', '', $clean_css );
+		echo '<style id="db-custom-css">' . wp_strip_all_tags( $clean_css ) . '</style>';
 	}
 }
 add_action( 'wp_head', 'digitalbridge_output_custom_css', 100 );

@@ -14,7 +14,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 $post_types = array( 'db_book', 'db_service', 'db_testimonial', 'db_team_member', 'db_case_study', 'db_process_step', 'db_feature', 'db_stat', 'db_faq', 'db_office', 'db_roadmap_item', 'db_resource' );
 
 foreach ( $post_types as $cpt ) {
-	$posts = get_posts( array( 'post_type' => $cpt, 'numberposts' => -1, 'post_status' => 'any', 'fields' => 'ids' ) );
+	$posts = get_posts( array( 'post_type' => $cpt, 'posts_per_page' => -1, 'post_status' => 'any', 'fields' => 'ids' ) );
 	foreach ( $posts as $post_id ) {
 		wp_delete_post( $post_id, true );
 	}
