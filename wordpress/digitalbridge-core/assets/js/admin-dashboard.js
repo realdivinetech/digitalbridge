@@ -6,6 +6,35 @@
 	var $doc = $(document);
 
 	/* ============================================================
+	   Dark Mode Toggle
+	   ============================================================ */
+	function initDarkMode(){
+		/* Check for saved dark mode preference */
+		var darkMode = localStorage.getItem('dbcore_dark_mode');
+		if(darkMode === 'true' || (darkMode === null && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+			$body.addClass('dark');
+			$doc.find(':root').addClass('dark');
+		}
+
+		/* Toggle dark mode on click */
+		$doc.on('click', '.dbcore-dark-mode-toggle', function(e){
+			e.preventDefault();
+			var $this = $(this);
+			var isDark = $body.hasClass('dark');
+			
+			if(isDark){
+				$body.removeClass('dark');
+				$doc.find(':root').removeClass('dark');
+				localStorage.setItem('dbcore_dark_mode', 'false');
+			} else {
+				$body.addClass('dark');
+				$doc.find(':root').addClass('dark');
+				localStorage.setItem('dbcore_dark_mode', 'true');
+			}
+		});
+	}
+
+	/* ============================================================
 	   Dashboard Navigation
 	   ============================================================ */
 	function initNav(){

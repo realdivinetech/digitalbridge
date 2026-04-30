@@ -219,3 +219,123 @@
 .dbcore-import-summary strong {
 	color: #1d2327;
 }
+
+/* ============================================================
+   Dark Mode Support
+   ============================================================ */
+
+:root.dark {
+	--dbcore-dark-bg: #0D0D0D;
+	--dbcore-dark-surface: rgba(255,255,255,0.05);
+	--dbcore-dark-text: #F8F9FA;
+	--dbcore-dark-text-muted: rgba(255,255,255,0.5);
+	--dbcore-dark-border: rgba(255,255,255,0.1);
+	--dbcore-dark-card-bg: #1a1a1a;
+}
+
+/* Dark mode overrides for import page */
+@media (prefers-color-scheme: dark) {
+	.dbcore-import-page {
+		background: var(--dbcore-dark-bg);
+	}
+}
+
+.dbcore-import-page.dark,
+:root.dark .dbcore-import-page {
+	--bg-body: var(--dbcore-dark-bg);
+	--bg-surface: var(--dbcore-dark-surface);
+	--text-primary: var(--dbcore-dark-text);
+	--text-secondary: var(--dbcore-dark-text-muted);
+	--border-color: var(--dbcore-dark-border);
+}
+
+/* Dark mode: Import cards */
+.dbcore-import-card {
+	background: #fff;
+}
+
+:root.dark .dbcore-import-card,
+.dbcore-import-page.dark .dbcore-import-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+.dbcore-import-card h2 {
+	color: #1d2327;
+}
+
+:root.dark .dbcore-import-card h2,
+.dbcore-import-page.dark .dbcore-import-card h2 {
+	color: var(--dbcore-dark-text);
+}
+
+/* Dark mode: Table */
+.dbcore-import-page table.widefat {
+	background: #fff;
+}
+
+:root.dark .dbcore-import-page table.widefat,
+.dbcore-import-page.dark table.widefat {
+	background: var(--dbcore-dark-card-bg);
+}
+
+.dbcore-import-page table.widefat th,
+.dbcore-import-page table.widefat td {
+	color: #1d2327;
+}
+
+:root.dark .dbcore-import-page table.widefat th,
+:root.dark .dbcore-import-page table.widefat td,
+.dbcore-import-page.dark table.widefat th,
+.dbcore-import-page.dark table.widefat td {
+	color: var(--dbcore-dark-text);
+}
+
+/* Dark mode: Step list */
+.dbcore-step {
+	background: #f6f7f7;
+}
+
+:root.dark .dbcore-step,
+.dbcore-import-page.dark .dbcore-step {
+	background: var(--dbcore-dark-surface);
+}
+
+/* Dark mode: Progress bar */
+.dbcore-progress-container {
+	background: #f0f0f1;
+}
+
+:root.dark .dbcore-progress-container,
+.dbcore-import-page.dark .dbcore-progress-container {
+	background: rgba(255,255,255,0.1);
+}
+
+/* Dark mode: Log panel */
+.dbcore-log-panel {
+	background: #1e1e1e;
+}
+
+:root.dark .dbcore-log-panel,
+.dbcore-import-page.dark .dbcore-log-panel {
+	background: #0a0a0a;
+}
+
+/* Dark mode: Summary */
+.dbcore-import-summary {
+	background: #edfaef;
+}
+
+:root.dark .dbcore-import-summary,
+.dbcore-import-page.dark .dbcore-import-summary {
+	background: #1a2e1a;
+}
+
+.dbcore-import-summary.has-errors {
+	background: #fcf0f1;
+}
+
+:root.dark .dbcore-import-summary.has-errors,
+.dbcore-import-page.dark .dbcore-import-summary.has-errors {
+	background: #2e1a1a;
+}

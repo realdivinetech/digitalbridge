@@ -68,3 +68,46 @@
 	font-weight: 700;
 	margin: 0;
 }
+
+/* ============================================================
+   Dark Mode Support
+   ============================================================ */
+
+:root.dark {
+	--dbcore-dark-bg: #0D0D0D;
+	--dbcore-dark-surface: rgba(255,255,255,0.05);
+	--dbcore-dark-text: #F8F9FA;
+	--dbcore-dark-text-muted: rgba(255,255,255,0.5);
+	--dbcore-dark-border: rgba(255,255,255,0.1);
+	--dbcore-dark-card-bg: #1a1a1a;
+}
+
+/* Dark mode: Status badges */
+:root.dark .dbcore-status-badge--active {
+	background: #1a2e1a;
+	color: #46b450;
+}
+
+:root.dark .dbcore-status-badge--inactive {
+	background: #2e1a1a;
+	color: #f07e81;
+}
+
+/* Dark mode: Settings header */
+:root.dark .dbcore-settings-header__logo {
+	background: var(--dbcore-brand);
+}
+
+/* Dark mode: Status cards */
+:root.dark .dbcore-status-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-status-card__title {
+	color: var(--dbcore-dark-text-muted);
+}
+
+:root.dark .dbcore-status-card__value {
+	color: var(--dbcore-dark-text);
+}

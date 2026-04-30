@@ -429,3 +429,118 @@
 		font-size:0.875rem;
 	}
 }
+
+/* ============================================================
+   Dark Mode Support
+   ============================================================ */
+
+:root.dark {
+	--dbcore-dark-bg: #0D0D0D;
+	--dbcore-dark-surface: rgba(255,255,255,0.05);
+	--dbcore-dark-text: #F8F9FA;
+	--dbcore-dark-text-muted: rgba(255,255,255,0.5);
+	--dbcore-dark-border: rgba(255,255,255,0.1);
+	--dbcore-dark-card-bg: #1a1a1a;
+}
+
+/* Dark mode: Admin layout */
+:root.dark .dbcore-admin {
+	--dbcore-light: var(--dbcore-dark-bg);
+	--dbcore-white: var(--dbcore-dark-card-bg);
+	--dbcore-border: var(--dbcore-dark-border);
+	--dbcore-text: var(--dbcore-dark-text);
+	--dbcore-text-muted: var(--dbcore-dark-text-muted);
+	--dbcore-dark: var(--dbcore-dark-text);
+}
+
+/* Dark mode: Panels */
+:root.dark .dbcore-panel {
+	background: var(--dbcore-dark-card-bg);
+}
+
+:root.dark .dbcore-panel__title {
+	color: var(--dbcore-dark-text);
+}
+
+:root.dark .dbcore-panel__desc {
+	color: var(--dbcore-dark-text-muted);
+}
+
+/* Dark mode: Status cards */
+:root.dark .dbcore-status-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-status-card__title {
+	color: var(--dbcore-dark-text-muted);
+}
+
+:root.dark .dbcore-status-card__value {
+	color: var(--dbcore-dark-text);
+}
+
+/* Dark mode: Module cards */
+:root.dark .dbcore-module-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-module-card__content h3 {
+	color: var(--dbcore-dark-text);
+}
+
+:root.dark .dbcore-module-card__content p {
+	color: var(--dbcore-dark-text-muted);
+}
+
+/* Dark mode: Forms */
+:root.dark .dbcore-form__group label {
+	color: var(--dbcore-dark-text);
+}
+
+:root.dark .dbcore-form__group input,
+:root.dark .dbcore-form__group textarea,
+:root.dark .dbcore-form__group select {
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-form__group .description {
+	color: var(--dbcore-dark-text-muted);
+}
+
+/* Dark mode: Presets */
+:root.dark .dbcore-preset-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-preset-card p {
+	color: var(--dbcore-dark-text-muted);
+}
+
+/* Dark mode: Import/Export */
+:root.dark .dbcore-ie-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-ie-card p {
+	color: var(--dbcore-dark-text-muted);
+}
+
+/* Dark mode: Import log */
+:root.dark #dbcore-import-log {
+	background: #0a0a0a;
+	color: #46b450;
+}
+
+/* Dark mode: Import progress */
+:root.dark .dbcore-import-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-progress-bar {
+	background: var(--dbcore-dark-border);
+}
