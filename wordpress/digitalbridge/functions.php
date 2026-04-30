@@ -166,7 +166,7 @@ function digitalbridge_enqueue_scripts() {
 	) );
 
 	/* Conditional scripts - load only where needed */
-	$post_id = get_the_ID();
+	$post_id = is_singular() ? get_queried_object_id() : 0;
 	$post_content = $post_id ? get_post_field( 'post_content', $post_id ) : '';
 
 	$has_testimonials = has_shortcode( $post_content, 'digitalbridge_testimonials' )
@@ -535,10 +535,10 @@ function digitalbridge_output_custom_css() {
 		$clean_css = preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $clean_css );
 		$clean_css = preg_replace( '/url\s*\(\s*["\']?\s*javascript:/i', 'url(disabled:', $clean_css );
 		$clean_css = preg_replace( '/expression\s*\(/i', '', $clean_css );
-		echo '<style id="db-custom-css">' . wp_strip_all_tags( $clean_css ) . '</style>';
+		wp_add_inline_style( 'digitalbridge-style', $clean_css );
 	}
 }
-add_action( 'wp_head', 'digitalbridge_output_custom_css', 100 );
+add_action( 'wp_enqueue_scripts', 'digitalbridge_output_custom_css', 20 );
 
 /* ============================================================
    Admin Custom Styles
@@ -596,8 +596,26 @@ function digitalbridge_invalidate_query_cache( $post_id ) {
 	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
 		return;
 	}
-	global $wpdb;
-	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '_transient_db_query_%' OR option_name LIKE '_transient_timeout_db_query_%'" );
+
+	$known_keys = array(
+		'blog_preview',
+		'featured_books',
+		'services',
+		'testimonials',
+		'stats',
+		'case_studies',
+		'faq',
+		'offices',
+		'process',
+		'features',
+		'team',
+		'roadmap',
+		'resources',
+	);
+
+	foreach ( $known_keys as $key ) {
+		delete_transient( 'db_query_' . $key );
+	}
 	delete_transient( 'dbcore_manifest_preview' );
 }
 add_action( 'save_post', 'digitalbridge_invalidate_query_cache' );

@@ -42,6 +42,14 @@ delete_option( 'dbcore_version' );
 delete_option( 'dbcore_imported_media' );
 
 /* ============================================================
+   Delete plugin transients
+   ============================================================ */
+global $wpdb;
+$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '_transient_db_query_%'" );
+$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '_transient_timeout_db_query_%'" );
+delete_transient( 'dbcore_manifest_preview' );
+
+/* ============================================================
    Remove theme mods
    ============================================================ */
 $theme_mods = get_theme_mods();

@@ -6,16 +6,8 @@
  */
 
 global $wp;
-$current_url = home_url( add_query_arg( array(), $wp->request ) );
-
-$nav_items = array(
-	array( 'name' => __( 'Home', 'digitalbridge' ), 'path' => home_url( '/' ) ),
-	array( 'name' => __( 'Services', 'digitalbridge' ), 'path' => home_url( '/services' ) ),
-	array( 'name' => __( 'About', 'digitalbridge' ), 'path' => home_url( '/about' ) ),
-	array( 'name' => __( 'Resources', 'digitalbridge' ), 'path' => home_url( '/resources' ) ),
-	array( 'name' => __( 'Insights', 'digitalbridge' ), 'path' => home_url( '/insights' ) ),
-	array( 'name' => __( 'Contact', 'digitalbridge' ), 'path' => home_url( '/contact' ) ),
-);
+$has_primary_menu = has_nav_menu( 'primary' );
+$current_path = isset( $wp->request ) ? trailingslashit( home_url( $wp->request ) ) : trailingslashit( home_url() );
 ?>
 <nav class="db-navbar" aria-label="<?php echo esc_attr__( 'Main navigation', 'digitalbridge' ); ?>">
 	<div class="db-navbar__container">
@@ -26,14 +18,42 @@ $nav_items = array(
 			</a>
 
 			<div class="db-navbar__desktop">
-				<div class="db-navbar__links">
-					<?php foreach ( $nav_items as $item ) : ?>
-						<?php $is_active = ( $current_url === $item['path'] || ( '/' === $item['path'] && is_front_page() ) ) ? ' active' : ''; ?>
-						<a href="<?php echo esc_url( $item['path'] ); ?>" class="db-navbar__link<?php echo esc_attr( $is_active ); ?>">
+				<?php if ( $has_primary_menu ) : ?>
+					<div class="db-navbar__links">
+						<?php
+						wp_nav_menu( array(
+							'theme_location' => 'primary',
+							'container'      => false,
+							'menu_class'     => '',
+							'menu_id'        => '',
+							'fallback_cb'    => false,
+							'link_before'    => '',
+							'link_after'     => '',
+							'items_wrap'     => '%3$s',
+							'depth'          => 1,
+						) );
+						?>
+					</div>
+				<?php else : ?>
+					<div class="db-navbar__links">
+						<?php
+						$nav_items = array(
+							array( 'name' => __( 'Home', 'digitalbridge' ), 'url' => home_url( '/' ) ),
+							array( 'name' => __( 'Services', 'digitalbridge' ), 'url' => home_url( '/services' ) ),
+							array( 'name' => __( 'About', 'digitalbridge' ), 'url' => home_url( '/about' ) ),
+							array( 'name' => __( 'Resources', 'digitalbridge' ), 'url' => home_url( '/resources' ) ),
+							array( 'name' => __( 'Insights', 'digitalbridge' ), 'url' => home_url( '/insights' ) ),
+							array( 'name' => __( 'Contact', 'digitalbridge' ), 'url' => home_url( '/contact' ) ),
+						);
+					foreach ( $nav_items as $item ) :
+						$is_active = ( $current_path === trailingslashit( $item['url'] ) ) || ( trailingslashit( home_url( '/' ) ) === trailingslashit( $item['url'] ) && is_front_page() );
+						?>
+						<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__link<?php echo $is_active ? ' active' : ''; ?>">
 							<?php echo esc_html( $item['name'] ); ?>
 						</a>
 					<?php endforeach; ?>
-				</div>
+					</div>
+				<?php endif; ?>
 				<div class="db-navbar__divider"></div>
 				<div class="db-navbar__actions">
 					<button type="button" class="db-navbar__theme-btn" aria-label="<?php esc_attr_e( 'Toggle dark mode', 'digitalbridge' ); ?>">
@@ -59,12 +79,27 @@ $nav_items = array(
 
 	<div class="db-navbar__mobile-menu" id="mobile-menu">
 		<div class="glass-card">
-			<?php foreach ( $nav_items as $item ) : ?>
-				<?php $is_active = ( $current_url === $item['path'] || ( '/' === $item['path'] && is_front_page() ) ) ? ' active' : ''; ?>
-				<a href="<?php echo esc_url( $item['path'] ); ?>" class="db-navbar__mobile-link<?php echo esc_attr( $is_active ); ?>">
-					<?php echo esc_html( $item['name'] ); ?>
-				</a>
-			<?php endforeach; ?>
+			<?php if ( $has_primary_menu ) : ?>
+				<?php
+				wp_nav_menu( array(
+					'theme_location' => 'primary',
+					'container'      => false,
+					'menu_class'     => '',
+					'menu_id'        => '',
+					'fallback_cb'    => false,
+					'depth'          => 1,
+				) );
+				?>
+			<?php else : ?>
+				<?php
+				foreach ( $nav_items as $item ) :
+					$is_active = ( $current_path === trailingslashit( $item['url'] ) ) || ( trailingslashit( home_url( '/' ) ) === trailingslashit( $item['url'] ) && is_front_page() );
+					?>
+					<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__mobile-link<?php echo $is_active ? ' active' : ''; ?>">
+						<?php echo esc_html( $item['name'] ); ?>
+					</a>
+				<?php endforeach; ?>
+			<?php endif; ?>
 			<div class="db-navbar__mobile-cta">
 				<a href="<?php echo esc_url( home_url( '/contact' ) ); ?>" class="pill-button"><?php esc_html_e( 'Partner', 'digitalbridge' ); ?></a>
 			</div>
