@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
    ============================================================ */
 
 function digitalbridge_output_schema() {
-	if ( is_admin() || is_404() ) {
+	if ( is_admin() || is_404() || ! digitalbridge_should_output_schema() ) {
 		return;
 	}
 
