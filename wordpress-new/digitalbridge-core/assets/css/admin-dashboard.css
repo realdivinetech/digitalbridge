@@ -1,0 +1,546 @@
+/* DigitalBridge Admin Dashboard Styles */
+
+:root{
+	--dbcore-brand:#EE6C4D;
+	--dbcore-brand-hover:#d55a3c;
+	--dbcore-dark:#0D0D0D;
+	--dbcore-light:#F8F9FA;
+	--dbcore-gray:#B8B8B8;
+	--dbcore-white:#FFFFFF;
+	--dbcore-border:#E2E8F0;
+	--dbcore-text:#1E293B;
+	--dbcore-text-muted:#64748B;
+	--dbcore-success:#10B981;
+	--dbcore-warning:#F59E0B;
+	--dbcore-danger:#EF4444;
+	--dbcore-radius:12px;
+	--dbcore-shadow:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -2px rgba(0,0,0,0.1);
+	--dbcore-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+/* ============================================================
+   Admin Layout
+   ============================================================ */
+.dbcore-admin{
+	display:grid;
+	grid-template-columns:260px 1fr;
+	grid-template-rows:auto 1fr;
+	min-height:100vh;
+	background:var(--dbcore-light);
+	font-family:var(--dbcore-font);
+}
+
+.dbcore-admin__header{
+	grid-column:1 / -1;
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	padding:1rem 2rem;
+	background:var(--dbcore-white);
+	border-bottom:1px solid var(--dbcore-border);
+}
+
+.dbcore-admin__branding{
+	display:flex;
+	align-items:center;
+	gap:0.75rem;
+}
+
+.dbcore-admin__logo{
+	width:40px;
+	height:40px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	background:var(--dbcore-brand);
+	color:var(--dbcore-white);
+	font-weight:800;
+	font-size:1.25rem;
+	border-radius:10px;
+}
+
+.dbcore-admin__header h1{
+	margin:0;
+	font-size:1.25rem;
+	font-weight:700;
+	color:var(--dbcore-dark);
+}
+
+.dbcore-admin__version{
+	color:var(--dbcore-text-muted);
+	font-size:0.875rem;
+}
+
+.dbcore-admin__nav{
+	padding:1rem;
+	background:var(--dbcore-white);
+	border-right:1px solid var(--dbcore-border);
+	display:flex;
+	flex-direction:column;
+	gap:0.25rem;
+}
+
+.dbcore-nav-item{
+	display:flex;
+	align-items:center;
+	gap:0.75rem;
+	padding:0.75rem 1rem;
+	color:var(--dbcore-text);
+	text-decoration:none;
+	border-radius:8px;
+	transition:all 0.2s ease;
+	font-size:0.9375rem;
+}
+
+.dbcore-nav-item:hover{
+	background:#F1F5F9;
+	color:var(--dbcore-dark);
+}
+
+.dbcore-nav-item.active{
+	background:var(--dbcore-brand);
+	color:var(--dbcore-white);
+}
+
+.dbcore-nav-item .dashicons{
+	font-size:20px;
+	width:20px;
+	height:20px;
+}
+
+.dbcore-admin__main{
+	padding:2rem;
+	overflow-y:auto;
+}
+
+/* ============================================================
+   Panels
+   ============================================================ */
+.dbcore-panel{
+	background:var(--dbcore-white);
+	border-radius:var(--dbcore-radius);
+	box-shadow:var(--dbcore-shadow);
+	padding:2rem;
+}
+
+.dbcore-panel__title{
+	margin:0 0 0.5rem;
+	font-size:1.5rem;
+	font-weight:700;
+	color:var(--dbcore-dark);
+}
+
+.dbcore-panel__desc{
+	margin:0 0 2rem;
+	color:var(--dbcore-text-muted);
+}
+
+/* ============================================================
+   Stats Grid
+   ============================================================ */
+.dbcore-stats-grid{
+	display:grid;
+	grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+	gap:1.5rem;
+	margin-bottom:2.5rem;
+}
+
+.dbcore-stat-card{
+	display:flex;
+	align-items:center;
+	gap:1rem;
+	padding:1.5rem;
+	background:var(--dbcore-white);
+	border-radius:var(--dbcore-radius);
+	border:1px solid var(--dbcore-border);
+}
+
+.dbcore-stat-card__icon{
+	width:48px;
+	height:48px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	background:rgba(238,108,77,0.1);
+	color:var(--dbcore-brand);
+	border-radius:12px;
+	font-size:24px;
+}
+
+.dbcore-stat-card__content{
+	display:flex;
+	flex-direction:column;
+}
+
+.dbcore-stat-card__value{
+	font-size:1.75rem;
+	font-weight:800;
+	color:var(--dbcore-dark);
+	line-height:1;
+}
+
+.dbcore-stat-card__label{
+	font-size:0.875rem;
+	color:var(--dbcore-text-muted);
+	margin-top:0.25rem;
+}
+
+/* ============================================================
+   Modules Grid
+   ============================================================ */
+.dbcore-modules-grid{
+	display:grid;
+	grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+	gap:1rem;
+}
+
+.dbcore-module-card{
+	display:flex;
+	align-items:center;
+	gap:1rem;
+	padding:1.25rem;
+	background:var(--dbcore-white);
+	border:1px solid var(--dbcore-border);
+	border-radius:var(--dbcore-radius);
+	text-decoration:none;
+	color:inherit;
+	transition:all 0.2s ease;
+}
+
+.dbcore-module-card:hover{
+	border-color:var(--dbcore-brand);
+	box-shadow:0 0 0 2px rgba(238,108,77,0.1);
+	transform:translateY(-2px);
+}
+
+.dbcore-module-card .dashicons{
+	font-size:24px;
+	width:24px;
+	height:24px;
+	color:var(--dbcore-brand);
+}
+
+.dbcore-module-card__content{
+	flex:1;
+}
+
+.dbcore-module-card__content h3{
+	margin:0;
+	font-size:1rem;
+	font-weight:600;
+	color:var(--dbcore-dark);
+}
+
+.dbcore-module-card__content p{
+	margin:0.25rem 0 0;
+	font-size:0.875rem;
+	color:var(--dbcore-text-muted);
+}
+
+.dbcore-module-card .dashicons-arrow-right-alt{
+	color:var(--dbcore-gray);
+}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+.dbcore-form{
+	max-width:600px;
+}
+
+.dbcore-form__group{
+	margin-bottom:1.5rem;
+}
+
+.dbcore-form__group label{
+	display:block;
+	margin-bottom:0.5rem;
+	font-weight:600;
+	color:var(--dbcore-dark);
+}
+
+.dbcore-form__group input[type="text"],
+.dbcore-form__group input[type="email"],
+.dbcore-form__group input[type="password"],
+.dbcore-form__group textarea,
+.dbcore-form__group select{
+	width:100%;
+	padding:0.75rem;
+	border:1px solid var(--dbcore-border);
+	border-radius:8px;
+	font-size:1rem;
+	transition:border-color 0.2s;
+}
+
+.dbcore-form__group input:focus,
+.dbcore-form__group textarea:focus,
+.dbcore-form__group select:focus{
+	outline:none;
+	border-color:var(--dbcore-brand);
+}
+
+.dbcore-form__group .description{
+	margin-top:0.5rem;
+	font-size:0.875rem;
+	color:var(--dbcore-text-muted);
+}
+
+/* ============================================================
+   Presets Grid
+   ============================================================ */
+.dbcore-presets-grid{
+	display:grid;
+	grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+	gap:1.5rem;
+}
+
+.dbcore-preset-card{
+	padding:1.5rem;
+	border:1px solid var(--dbcore-border);
+	border-radius:var(--dbcore-radius);
+	background:var(--dbcore-white);
+}
+
+.dbcore-preset-card.active{
+	border-color:var(--dbcore-brand);
+	box-shadow:0 0 0 2px rgba(238,108,77,0.2);
+}
+
+.dbcore-preset-card__colors{
+	display:flex;
+	gap:0.5rem;
+	margin-bottom:1rem;
+}
+
+.dbcore-preset-card__colors span{
+	width:32px;
+	height:32px;
+	border-radius:50%;
+	border:1px solid rgba(0,0,0,0.1);
+}
+
+.dbcore-preset-card h3{
+	margin:0;
+	font-size:1rem;
+	font-weight:600;
+}
+
+.dbcore-preset-card p{
+	margin:0.5rem 0 1rem;
+	font-size:0.875rem;
+	color:var(--dbcore-text-muted);
+}
+
+/* ============================================================
+   Import / Export
+   ============================================================ */
+.dbcore-ie-grid{
+	display:grid;
+	grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+	gap:2rem;
+}
+
+.dbcore-ie-card{
+	padding:2rem;
+	border:1px solid var(--dbcore-border);
+	border-radius:var(--dbcore-radius);
+	background:var(--dbcore-white);
+}
+
+.dbcore-ie-card h3{
+	margin:0 0 0.5rem;
+	font-size:1.125rem;
+	font-weight:600;
+}
+
+.dbcore-ie-card p{
+	margin:0 0 1.5rem;
+	color:var(--dbcore-text-muted);
+}
+
+/* ============================================================
+   Status Table
+   ============================================================ */
+.dbcore-status-table{
+	margin-top:1rem;
+}
+
+.dbcore-status-table td{
+	padding:1rem;
+}
+
+.dbcore-status-table td:first-child{
+	font-weight:600;
+	width:40%;
+}
+
+/* ============================================================
+   Import Progress
+   ============================================================ */
+.dbcore-import-card{
+	padding:1.5rem;
+	border:1px solid var(--dbcore-border);
+	border-radius:var(--dbcore-radius);
+	margin-bottom:1.5rem;
+	background:#FAFAFA;
+}
+
+.dbcore-progress-bar{
+	height:8px;
+	background:var(--dbcore-border);
+	border-radius:4px;
+	overflow:hidden;
+	margin:1rem 0;
+}
+
+.dbcore-progress-bar__inner{
+	height:100%;
+	background:var(--dbcore-brand);
+	transition:width 0.3s ease;
+}
+
+#dbcore-import-log{
+	max-height:300px;
+	overflow-y:auto;
+	font-family:monospace;
+	font-size:0.8125rem;
+	background:#1E293B;
+	color:#10B981;
+	padding:1rem;
+	border-radius:8px;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media(max-width:1024px){
+	.dbcore-admin{
+		grid-template-columns:1fr;
+	}
+	.dbcore-admin__nav{
+		flex-direction:row;
+		flex-wrap:wrap;
+		border-right:none;
+		border-bottom:1px solid var(--dbcore-border);
+		padding:0.5rem 1rem;
+	}
+	.dbcore-nav-item{
+		padding:0.5rem 0.75rem;
+		font-size:0.875rem;
+	}
+}
+
+/* ============================================================
+   Dark Mode Support
+   ============================================================ */
+
+:root.dark {
+	--dbcore-dark-bg: #0D0D0D;
+	--dbcore-dark-surface: rgba(255,255,255,0.05);
+	--dbcore-dark-text: #F8F9FA;
+	--dbcore-dark-text-muted: rgba(255,255,255,0.5);
+	--dbcore-dark-border: rgba(255,255,255,0.1);
+	--dbcore-dark-card-bg: #1a1a1a;
+}
+
+/* Dark mode: Admin layout */
+:root.dark .dbcore-admin {
+	--dbcore-light: var(--dbcore-dark-bg);
+	--dbcore-white: var(--dbcore-dark-card-bg);
+	--dbcore-border: var(--dbcore-dark-border);
+	--dbcore-text: var(--dbcore-dark-text);
+	--dbcore-text-muted: var(--dbcore-dark-text-muted);
+	--dbcore-dark: var(--dbcore-dark-text);
+}
+
+/* Dark mode: Panels */
+:root.dark .dbcore-panel {
+	background: var(--dbcore-dark-card-bg);
+}
+
+:root.dark .dbcore-panel__title {
+	color: var(--dbcore-dark-text);
+}
+
+:root.dark .dbcore-panel__desc {
+	color: var(--dbcore-dark-text-muted);
+}
+
+/* Dark mode: Status cards */
+:root.dark .dbcore-status-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-status-card__title {
+	color: var(--dbcore-dark-text-muted);
+}
+
+:root.dark .dbcore-status-card__value {
+	color: var(--dbcore-dark-text);
+}
+
+/* Dark mode: Module cards */
+:root.dark .dbcore-module-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-module-card__content h3 {
+	color: var(--dbcore-dark-text);
+}
+
+:root.dark .dbcore-module-card__content p {
+	color: var(--dbcore-dark-text-muted);
+}
+
+/* Dark mode: Forms */
+:root.dark .dbcore-form__group label {
+	color: var(--dbcore-dark-text);
+}
+
+:root.dark .dbcore-form__group input,
+:root.dark .dbcore-form__group textarea,
+:root.dark .dbcore-form__group select {
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-form__group .description {
+	color: var(--dbcore-dark-text-muted);
+}
+
+/* Dark mode: Presets */
+:root.dark .dbcore-preset-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-preset-card p {
+	color: var(--dbcore-dark-text-muted);
+}
+
+/* Dark mode: Import/Export */
+:root.dark .dbcore-ie-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-ie-card p {
+	color: var(--dbcore-dark-text-muted);
+}
+
+/* Dark mode: Import log */
+:root.dark #dbcore-import-log {
+	background: #0a0a0a;
+	color: #46b450;
+}
+
+/* Dark mode: Import progress */
+:root.dark .dbcore-import-card {
+	background: var(--dbcore-dark-card-bg);
+	border-color: var(--dbcore-dark-border);
+}
+
+:root.dark .dbcore-progress-bar {
+	background: var(--dbcore-dark-border);
+}

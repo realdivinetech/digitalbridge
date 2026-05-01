@@ -1,0 +1,219 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"duotone": [],
+			"gradients": [
+				{
+					"name": "Primary to Transparent",
+					"gradient": "linear-gradient(135deg, var(--color-primary) 0%, transparent 100%)",
+					"slug": "primary-transparent"
+				},
+				{
+					"name": "Dark to Transparent",
+					"gradient": "linear-gradient(135deg, var(--color-dark) 0%, transparent 100%)",
+					"slug": "dark-transparent"
+				}
+			],
+			"palette": [
+				{
+					"name": "Primary",
+					"slug": "primary",
+					"color": "#EE6C4D"
+				},
+				{
+					"name": "Dark",
+					"slug": "dark",
+					"color": "#0D0D0D"
+				},
+				{
+					"name": "Light",
+					"slug": "light",
+					"color": "#F8F9FA"
+				},
+				{
+					"name": "Gray",
+					"slug": "gray",
+					"color": "#B8B8B8"
+				},
+				{
+					"name": "White",
+					"slug": "white",
+					"color": "#FFFFFF"
+				},
+				{
+					"name": "Secondary",
+					"slug": "secondary",
+					"color": "#293241"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"name": "Body",
+					"slug": "sans",
+					"fontFamily": "\"Inter\", ui-sans-serif, system-ui, sans-serif"
+				},
+				{
+					"name": "Heading",
+					"slug": "display",
+					"fontFamily": "\"Space Grotesk\", sans-serif"
+				},
+				{
+					"name": "Mono",
+					"slug": "mono",
+					"fontFamily": "\"JetBrains Mono\", ui-monospace, monospace"
+				}
+			],
+			"fontSizes": [
+				{
+					"name": "Heading XL",
+					"slug": "heading-xl",
+					"size": "3.75rem",
+					"fluid": {
+						"min": "3.75rem",
+						"max": "112px"
+					}
+				},
+				{
+					"name": "Heading LG",
+					"slug": "heading-lg",
+					"size": "3rem",
+					"fluid": {
+						"min": "3rem",
+						"max": "4.5rem"
+					}
+				}
+			]
+		},
+		"spacing": {
+			"units": ["px", "rem", "em", "%", "vh", "vw", "svh"],
+			"spacingSizes": [
+				{
+					"name": "4",
+					"slug": "4",
+					"size": "1rem"
+				},
+				{
+					"name": "6",
+					"slug": "6",
+					"size": "1.5rem"
+				},
+				{
+					"name": "8",
+					"slug": "8",
+					"size": "2rem"
+				},
+				{
+					"name": "12",
+					"slug": "12",
+					"size": "3rem"
+				},
+				{
+					"name": "16",
+					"slug": "16",
+					"size": "4rem"
+				},
+				{
+					"name": "20",
+					"slug": "20",
+					"size": "5rem"
+				},
+				{
+					"name": "24",
+					"slug": "24",
+					"size": "6rem"
+				},
+				{
+					"name": "32",
+					"slug": "32",
+					"size": "8rem"
+				}
+			]
+		},
+		"border": {
+			"radius": {
+				"default": "0.5rem",
+				"none": "0",
+				"sm": "0.5rem",
+				"md": "1rem",
+				"lg": "1.5rem",
+				"xl": "2rem",
+				"2xl": "2.5rem",
+				"3xl": "3rem",
+				"full": "9999px"
+			}
+		},
+		"blocks": {
+			"theme_styles": {
+				"blocks": {
+					"core/heading": {
+						"typography": {
+							"fontFamily": "var(--font-display)"
+						}
+					},
+					"core/paragraph": {
+						"typography": {
+							"fontFamily": "var(--font-sans)"
+						}
+					}
+				}
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--bg-body)",
+			"text": "var(--text-primary)"
+		},
+		"typography": {
+			"fontFamily": "var(--font-sans)"
+		},
+		"elements": {
+			"button": {
+				"color": {
+					"background": "var(--color-primary)",
+					"text": "var(--color-white)"
+				},
+				"border": {
+					"radius": "var(--radius-full)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--color-primary)"
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "area": "header" },
+		{ "name": "footer", "area": "footer" },
+		{ "name": "navbar", "area": "header" },
+		{ "name": "hero", "area": "content" },
+		{ "name": "ecosystem", "area": "content" },
+		{ "name": "about", "area": "content" },
+		{ "name": "featured-books", "area": "content" },
+		{ "name": "services", "area": "content" },
+		{ "name": "case-studies", "area": "content" },
+		{ "name": "why-choose-us", "area": "content" },
+		{ "name": "stats", "area": "content" },
+		{ "name": "process", "area": "content" },
+		{ "name": "testimonials", "area": "content" },
+		{ "name": "blog-preview", "area": "content" },
+		{ "name": "resources-cta", "area": "content" },
+		{ "name": "partnership", "area": "content" },
+		{ "name": "contact", "area": "content" }
+	],
+	"customTemplates": [
+		{ "name": "Front Page", "postTypes": ["page"] },
+		{ "name": "About Page", "postTypes": ["page"] },
+		{ "name": "Services Page", "postTypes": ["page"] },
+		{ "name": "Resources Page", "postTypes": ["page"] },
+		{ "name": "Insights Page", "postTypes": ["page"] },
+		{ "name": "Contact Page", "postTypes": ["page"] }
+	]
+}

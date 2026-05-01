@@ -9343,3 +9343,13 @@ body.admin-bar .db-categories {
 
 .db-navbar__theme-toggle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--bg-surface-light); border: 1px solid var(--border-color); color: var(--text-primary); cursor: pointer; transition: all 0.3s ease; }
 .db-navbar__theme-toggle:hover { background: var(--color-primary); color: white; transform: rotate(15deg); }
+
+/* Additional Navigation & UI Polish */
+.db-navbar__link { transition: all 0.3s ease; position: relative; }
+.db-navbar__link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--color-primary); transition: width 0.3s ease; }
+.db-navbar__link:hover { color: var(--color-primary); }
+.db-navbar__link:hover::after { width: 100%; }
+
+/* Hide Admin Bar for non-admins */
+#wpadminbar { display: none !important; }
+html { margin-top: 0 !important; }
