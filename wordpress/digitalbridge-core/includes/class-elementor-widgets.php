@@ -10,9 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( '\Elementor\Widget_Base' ) ) {
-	return;
-}
+// Loaded via elementor/loaded hook — Elementor is guaranteed active.
 
 class DBCORE_Elementor_Widgets {
 

@@ -49,3 +49,19 @@ if ( ! function_exists( 'digitalbridge_post_thumbnail' ) ) :
 		endif;
 	}
 endif;
+
+if ( ! function_exists( 'digitalbridge_reading_time' ) ) :
+	/**
+	 * Display estimated reading time for current post.
+	 */
+	function digitalbridge_reading_time( $post_id = null ) {
+		if ( ! $post_id ) {
+			$post_id = get_the_ID();
+		}
+		$content    = get_post_field( 'post_content', $post_id );
+		$word_count = str_word_count( wp_strip_all_tags( $content ) );
+		$minutes    = max( 1, (int) ceil( $word_count / 200 ) );
+		/* translators: %d: number of minutes */
+		printf( esc_html( _n( '%d min read', '%d min read', $minutes, 'digitalbridge' ) ), $minutes );
+	}
+endif;
