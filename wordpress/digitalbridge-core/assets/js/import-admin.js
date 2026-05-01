@@ -2,22 +2,41 @@
 (function($) {
     'use strict';
 
+    console.log('=== DigitalBridge Import Script Loaded ===');
+    
     // Log when ready
     $(document).ready(function() {
+        console.log('=== Document Ready ===');
+        
         if (typeof dbcore_import === 'undefined') {
             console.error('DigitalBridge Import: dbcore_import NOT defined!');
+            alert('Error: dbcore_import is not defined. Please check if the plugin is active.');
             return;
         }
         
         console.log('DigitalBridge Import ready. Nonce:', dbcore_import.nonce);
+        console.log('dbcore_import object:', dbcore_import);
+        console.log('dbcore_import.strings:', dbcore_import.strings);
+        console.log('dbcore_import.strings.confirm:', dbcore_import.strings && dbcore_import.strings.confirm);
+        
+        // Check if button exists
+        var $btn = $('#dbcore-import-btn');
+        console.log('Button found:', $btn.length > 0);
+        
+        if ($btn.length === 0) {
+            console.error('DigitalBridge Import: Button #dbcore-import-btn NOT found!');
+            return;
+        }
         
         // Attach click handler to the import button
-        $('#dbcore-import-btn').on('click', function(e) {
+        $btn.on('click', function(e) {
             e.preventDefault();
+            console.log('=== Import Button Clicked ===');
             var $button = $(this);
             
             // Get confirm message from localized strings
             var confirmMsg = dbcore_import.strings && dbcore_import.strings.confirm ? dbcore_import.strings.confirm : 'This will import content from the React manifest. Continue?';
+            console.log('Confirm message:', confirmMsg);
             
             if (!confirm(confirmMsg)) {
                 console.log('Import cancelled by user.');
