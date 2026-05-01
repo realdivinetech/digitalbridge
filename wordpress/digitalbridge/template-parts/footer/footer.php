@@ -16,8 +16,8 @@ $nav_items = array(
 
 $solutions = array( 'Digital Literacy', 'Content Innovation', 'Knowledge Hubs', 'Skill Mastery' );
 
-$footer_desc = get_theme_mod( 'digitalbridge_footer_description', __( 'A specialized innovation hub within the Afrinoverse Ecosystem. Bridging the gap through digital literacy, master skills, and collaborative knowledge sharing.', 'digitalbridge' ) );
-$copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; 2026 DIGITALBRIDGE PUBLISHING STUDIO. A SUBSECTION OF AFRINOVERSE.' );
+$footer_desc = get_theme_mod( 'digitalbridge_footer_description', __( 'A specialized publishing studio within the Afrinoverse Ecosystem. Bridging the gap through digital literacy, master skills, and collaborative knowledge sharing.', 'digitalbridge' ) );
+$copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('Y') . ' DIGITAL BRIDGE PUBLISHING STUDIO. A SUBSECTION OF AFRINOVERSE.' );
 ?>
 <footer class="db-footer" role="contentinfo">
 	<div class="db-container">
@@ -25,18 +25,23 @@ $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; 2026 DIGIT
 			<div>
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-footer__brand">
 					<div class="db-footer__logo">DB</div>
-					<span class="db-footer__name">Digital <span>Bridge</span></span>
+					<span class="db-footer__name">Digital Bridge <span>Publishing Studio</span></span>
 				</a>
 				<p class="db-footer__desc"><?php echo wp_kses_post( $footer_desc ); ?></p>
 			</div>
 
 			<div>
 				<h4 class="db-footer__title"><?php esc_html_e( 'Navigation', 'digitalbridge' ); ?></h4>
-				<ul class="db-footer__links">
-					<?php foreach ( $nav_items as $item ) : ?>
-						<li><a href="<?php echo esc_url( $item['path'] ); ?>" class="db-footer__link"><?php echo esc_html( $item['name'] ); ?></a></li>
-					<?php endforeach; ?>
-				</ul>
+				<?php
+				wp_nav_menu( array(
+					'theme_location' => 'footer',
+					'menu_class'     => 'db-footer__links',
+					'container'      => false,
+					'depth'          => 1,
+					'fallback_cb'    => false,
+					'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
+				) );
+				?>
 			</div>
 
 			<div>

@@ -38,7 +38,7 @@ function digitalbridge_setup() {
 	add_theme_support( 'customize-selective-refresh-widgets' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'wp-block-styles' );
-	add_theme_support( 'elementor' ); // Added explicit Elementor support
+	// add_theme_support( 'elementor' ); // Added explicit Elementor support
 
 	/* Custom Logo */
 	add_theme_support( 'custom-logo', array(
@@ -91,7 +91,7 @@ function digitalbridge_send_headers() {
 		}
 	}
 }
-add_action( 'send_headers', 'digitalbridge_send_headers' );
+// add_action( 'send_headers', 'digitalbridge_send_headers' );
 
 /* ============================================================
    Google Fonts Loading (Dynamic based on Customizer)
@@ -493,12 +493,12 @@ add_action( 'widgets_init', 'digitalbridge_widgets_init' );
 /* ============================================================
    Include Required Files
    ============================================================ */
-require DIGITALBRIDGE_DIR . '/inc/customizer.php';
-require DIGITALBRIDGE_DIR . '/inc/template-functions.php';
-require DIGITALBRIDGE_DIR . '/inc/template-tags.php';
-require DIGITALBRIDGE_DIR . '/inc/elementor-compatibility.php';
-require DIGITALBRIDGE_DIR . '/inc/block-patterns.php';
-require DIGITALBRIDGE_DIR . '/inc/seo.php';
+// require DIGITALBRIDGE_DIR . '/inc/customizer.php';
+// require DIGITALBRIDGE_DIR . '/inc/template-functions.php';
+// require DIGITALBRIDGE_DIR . '/inc/template-tags.php';
+// require DIGITALBRIDGE_DIR . '/inc/elementor-compatibility.php';
+// require DIGITALBRIDGE_DIR . '/inc/block-patterns.php';
+// require DIGITALBRIDGE_DIR . '/inc/seo.php';
 
 /* ============================================================
    Excerpt Length & More

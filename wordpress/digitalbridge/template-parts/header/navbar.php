@@ -13,6 +13,16 @@ $current_path = isset( $wp->request ) ? trailingslashit( home_url( $wp->request 
 <nav class="db-navbar" aria-label="<?php echo esc_attr__( 'Main navigation', 'digitalbridge' ); ?>">
 	<div class="db-navbar__inner">
 		<div class="db-navbar__container">
+			<?php
+			$fallback_nav_items = array(
+				array( 'name' => __( 'Home', 'digitalbridge' ), 'url' => home_url( '/' ) ),
+				array( 'name' => __( 'Services', 'digitalbridge' ), 'url' => home_url( '/services' ) ),
+				array( 'name' => __( 'About', 'digitalbridge' ), 'url' => home_url( '/about' ) ),
+				array( 'name' => __( 'Resources', 'digitalbridge' ), 'url' => home_url( '/resources' ) ),
+				array( 'name' => __( 'Insights', 'digitalbridge' ), 'url' => home_url( '/insights' ) ),
+				array( 'name' => __( 'Contact', 'digitalbridge' ), 'url' => home_url( '/contact' ) ),
+			);
+			?>
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-navbar__brand" aria-label="<?php echo esc_attr__( 'DigitalBridge Home', 'digitalbridge' ); ?>">
 				<div class="db-navbar__logo">DB</div>
 				<span class="db-navbar__title">Digital <span>Bridge</span></span>
@@ -38,21 +48,13 @@ $current_path = isset( $wp->request ) ? trailingslashit( home_url( $wp->request 
 				<?php else : ?>
 					<div class="db-navbar__links">
 						<?php
-						$nav_items = array(
-							array( 'name' => __( 'Home', 'digitalbridge' ), 'url' => home_url( '/' ) ),
-							array( 'name' => __( 'Services', 'digitalbridge' ), 'url' => home_url( '/services' ) ),
-							array( 'name' => __( 'About', 'digitalbridge' ), 'url' => home_url( '/about' ) ),
-							array( 'name' => __( 'Resources', 'digitalbridge' ), 'url' => home_url( '/resources' ) ),
-							array( 'name' => __( 'Insights', 'digitalbridge' ), 'url' => home_url( '/insights' ) ),
-							array( 'name' => __( 'Contact', 'digitalbridge' ), 'url' => home_url( '/contact' ) ),
-						);
-					foreach ( $nav_items as $item ) :
-						$is_active = ( $current_path === trailingslashit( $item['url'] ) ) || ( trailingslashit( home_url( '/' ) ) === trailingslashit( $item['url'] ) && is_front_page() );
-						?>
-						<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__link<?php echo $is_active ? ' active' : ''; ?>">
-							<?php echo esc_html( $item['name'] ); ?>
-						</a>
-					<?php endforeach; ?>
+						foreach ( $fallback_nav_items as $item ) :
+							$is_active = ( $current_path === trailingslashit( $item['url'] ) ) || ( trailingslashit( home_url( '/' ) ) === trailingslashit( $item['url'] ) && is_front_page() );
+							?>
+							<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__link<?php echo $is_active ? ' active' : ''; ?>">
+								<?php echo esc_html( $item['name'] ); ?>
+							</a>
+						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
 				<div class="db-navbar__divider"></div>
@@ -93,7 +95,7 @@ $current_path = isset( $wp->request ) ? trailingslashit( home_url( $wp->request 
 				?>
 			<?php else : ?>
 				<?php
-				foreach ( $nav_items as $item ) :
+				foreach ( $fallback_nav_items as $item ) :
 					$is_active = ( $current_path === trailingslashit( $item['url'] ) ) || ( trailingslashit( home_url( '/' ) ) === trailingslashit( $item['url'] ) && is_front_page() );
 					?>
 					<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__mobile-link<?php echo $is_active ? ' active' : ''; ?>">

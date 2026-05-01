@@ -10781,3 +10781,369 @@ button.db-partnership__cta:hover,
     background-color: #ffffff !important;
     color: var(--color-primary) !important;
 }
+
+/* ==========================================================================
+   Publishing Process (Timeline) Section
+   ========================================================================== */
+.db-process {
+    padding: 10rem 0 !important;
+    background: #ffffff !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.dark .db-process {
+    background: #020617 !important;
+}
+
+.db-process__header {
+    text-align: center !important;
+    max-width: 800px !important;
+    margin: 0 auto 6rem auto !important;
+}
+
+.db-process__title {
+    font-size: clamp(2.5rem, 6vw, 4rem) !important;
+    margin: 1.5rem 0 !important;
+}
+
+.db-process__subtitle {
+    color: var(--text-secondary) !important;
+    font-size: 1.2rem !important;
+    line-height: 1.6 !important;
+}
+
+.db-process__grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 2rem !important;
+    position: relative !important;
+}
+
+@media (max-width: 1024px) {
+    .db-process__grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 4rem 2rem !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .db-process__grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.db-process__step {
+    position: relative !important;
+    padding: 2rem !important;
+}
+
+/* Timeline Line */
+.db-process__step-line {
+    position: absolute !important;
+    top: 3.5rem !important;
+    left: 4rem !important;
+    right: -1rem !important;
+    height: 2px !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    z-index: 0 !important;
+}
+
+.dark .db-process__step-line {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.db-process__step:last-child .db-process__step-line {
+    display: none !important;
+}
+
+@media (max-width: 1024px) {
+    .db-process__step-line { display: none !important; }
+}
+
+.db-process__step-content {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.db-process__step-num {
+    font-family: var(--font-mono) !important;
+    font-size: 0.875rem !important;
+    color: var(--color-primary) !important;
+    font-weight: 700 !important;
+    margin-bottom: 1rem !important;
+}
+
+.db-process__step-icon {
+    width: 60px !important;
+    height: 60px !important;
+    background: #f8fafc !important;
+    border-radius: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--color-primary) !important;
+    margin-bottom: 2rem !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.dark .db-process__step-icon {
+    background: #1e293b !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.db-process__step:hover .db-process__step-icon {
+    background: var(--color-primary) !important;
+    color: #ffffff !important;
+    transform: translateY(-5px) scale(1.1) !important;
+    box-shadow: 0 10px 25px rgba(238, 108, 77, 0.3) !important;
+}
+
+.db-process__step-title {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 1rem !important;
+}
+
+.db-process__step-desc {
+    color: var(--text-secondary) !important;
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+}
+
+/* ==========================================================================
+   Impact Stats & Partner Marquee
+   ========================================================================== */
+.db-impact {
+    padding: 8rem 0 !important;
+    background: var(--color-primary) !important;
+    color: #ffffff !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.db-impact__grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4rem !important;
+    text-align: center !important;
+    margin-bottom: 8rem !important;
+}
+
+@media (max-width: 768px) {
+    .db-impact__grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.db-impact__value {
+    font-family: var(--font-display) !important;
+    font-size: clamp(3rem, 8vw, 6rem) !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    margin-bottom: 1rem !important;
+    letter-spacing: -0.02em !important;
+}
+
+.db-impact__label {
+    font-family: var(--font-mono) !important;
+    font-size: 0.875rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    opacity: 0.8 !important;
+}
+
+/* Partner Logo Marquee */
+.db-partners {
+    margin-top: 4rem !important;
+}
+
+.db-partners__label {
+    text-align: center !important;
+    font-family: var(--font-mono) !important;
+    font-size: 0.75rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.2em !important;
+    opacity: 0.5 !important;
+    margin-bottom: 3rem !important;
+}
+
+.db-partners__slider {
+    width: 100% !important;
+    overflow: hidden !important;
+    position: relative !important;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent) !important;
+}
+
+.db-partners__track {
+    display: flex !important;
+    width: fit-content !important;
+    animation: marquee 30s linear infinite !important;
+}
+
+.db-partners__logo {
+    padding: 0 4rem !important;
+    font-family: var(--font-display) !important;
+    font-size: 1.5rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.1em !important;
+    color: #ffffff !important;
+    opacity: 0.4 !important;
+    white-space: nowrap !important;
+    transition: opacity 0.3s ease !important;
+}
+
+.db-partners__logo:hover {
+    opacity: 1 !important;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+
+/* ==========================================================================
+   Innovation Spotlight Section
+   ========================================================================== */
+.db-spotlight {
+    padding: 10rem 0 !important;
+    background: #f8fafc !important;
+    position: relative !important;
+}
+
+.dark .db-spotlight {
+    background: #0d0d0d !important;
+}
+
+.db-spotlight__grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6rem !important;
+    align-items: center !important;
+}
+
+@media (max-width: 1024px) {
+    .db-spotlight__grid {
+        grid-template-columns: 1fr !important;
+        gap: 4rem !important;
+        text-align: center !important;
+    }
+}
+
+.db-spotlight__title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem) !important;
+    line-height: 1.1 !important;
+    margin: 1.5rem 0 !important;
+}
+
+.db-spotlight__desc {
+    color: var(--text-secondary) !important;
+    font-size: 1.2rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 2.5rem !important;
+}
+
+.db-spotlight__features {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 0 3rem 0 !important;
+    text-align: left !important;
+}
+
+@media (max-width: 1024px) {
+    .db-spotlight__features {
+        display: inline-block !important;
+    }
+}
+
+.db-spotlight__features li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 1rem !important;
+    color: var(--text-primary) !important;
+}
+
+.db-spotlight__features svg {
+    color: var(--color-primary) !important;
+}
+
+/* Device Mockup */
+.db-spotlight__visual {
+    position: relative !important;
+}
+
+.db-spotlight__device-frame {
+    width: 100% !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+    aspect-ratio: 3/4 !important;
+    background: #1e293b !important;
+    border-radius: 40px !important;
+    padding: 12px !important;
+    position: relative !important;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.2) !important;
+    border: 2px solid rgba(255,255,255,0.1) !important;
+}
+
+.db-spotlight__device-screen {
+    width: 100% !important;
+    height: 100% !important;
+    background: #000 !important;
+    border-radius: 30px !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+.db-spotlight__device-screen img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    opacity: 0.8 !important;
+}
+
+.db-spotlight__play-btn {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 80px !important;
+    height: 80px !important;
+    background: #ffffff !important;
+    color: var(--color-primary) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+    transition: all 0.3s ease !important;
+}
+
+.db-spotlight__play-btn:hover {
+    transform: translate(-50%, -50%) scale(1.1) !important;
+    background: var(--color-primary) !important;
+    color: #ffffff !important;
+}
+
+
+/* ==========================================================================
+   Custom Logo & Dynamic Site Name
+   ========================================================================== */
+.custom-logo-link img {
+    max-height: 50px !important;
+    width: auto !important;
+}
+
+.db-navbar__logo img, 
+.db-footer__logo-img img {
+    display: block !important;
+}
+
+.db-navbar__brand,
+.db-footer__brand {
+    text-decoration: none !important;
+}

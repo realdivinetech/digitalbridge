@@ -1,71 +1,65 @@
 <?php
 /**
- * Process Section Template Part (from CPT)
+ * Process/Timeline Section Template Part
  *
  * @package DigitalBridge
  */
 
-$steps = digitalbridge_cached_query( 'process', array(
-	'post_type'              => 'db_process_step',
-	'posts_per_page'         => -1,
-	'orderby'                => 'menu_order',
-	'order'                  => 'ASC',
-	'post_status'            => 'publish',
-	'no_found_rows'          => true,
-	'update_post_term_cache' => false,
-), 3 * HOUR_IN_SECONDS );
+$section_title = get_theme_mod( 'digitalbridge_process_title', __( 'Our Publishing', 'digitalbridge' ) );
+$section_accent = get_theme_mod( 'digitalbridge_process_accent', __( 'Process.', 'digitalbridge' ) );
+$section_desc = get_theme_mod( 'digitalbridge_process_desc', __( 'A transparent, collaborative journey from initial concept to global educational impact.', 'digitalbridge' ) );
 
-$section_label = (isset($args['section_label']) && $args['section_label'] !== '') ? $args['section_label'] : get_theme_mod( 'digitalbridge_process_caption', __( 'Our Methodology', 'digitalbridge' ) );
-$section_heading = (isset($args['section_heading']) && $args['section_heading'] !== '') ? $args['section_heading'] : get_theme_mod( 'digitalbridge_process_heading', __( 'Precision from <br /><span class="db-accent">Research to Results.</span>', 'digitalbridge' ) );
-$section_desc = (isset($args['section_desc']) && $args['section_desc'] !== '') ? $args['section_desc'] : get_theme_mod( 'digitalbridge_process_desc', __( 'A systematic multi-stage workflow designed for institutional scaling and pedagogical integrity.', 'digitalbridge' ) );
-
-$default_images = array(
-	'https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&q=80&w=800',
-	'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800',
-	'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=800',
-	'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&q=80&w=800',
-	'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800',
+$steps = array(
+	array(
+		'num' => '01',
+		'title' => __( 'Discovery & Audit', 'digitalbridge' ),
+		'desc' => __( 'We analyze existing curriculum frameworks and institutional goals to identify content gaps.', 'digitalbridge' ),
+		'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>'
+	),
+	array(
+		'num' => '02',
+		'title' => __( 'Content Architecture', 'digitalbridge' ),
+		'desc' => __( 'Our experts design digital-first learning pathways that are engaging, accessible, and pedagogically sound.', 'digitalbridge' ),
+		'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="m12 12 8-4.5"/><path d="M12 12v9"/><path d="m12 12-8-4.5"/><path d="m16 5.25-8 4.5"/></svg>'
+	),
+	array(
+		'num' => '03',
+		'title' => __( 'Ecosystem Integration', 'digitalbridge' ),
+		'desc' => __( 'Seamless deployment across the Afrinoverse infrastructure, ensuring cross-platform compatibility.', 'digitalbridge' ),
+		'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+	),
+	array(
+		'num' => '04',
+		'title' => __( 'Distribution & Impact', 'digitalbridge' ),
+		'desc' => __( 'Global release with real-time analytics to track learner engagement and institutional outcomes.', 'digitalbridge' ),
+		'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'
+	),
 );
 ?>
 <section class="db-process">
 	<div class="db-container">
 		<div class="db-process__header">
-			<div>
-				<span class="caption-mono animate-on-scroll animate-fade-in-right"><?php echo esc_html( $section_label ); ?></span>
-				<h2 class="heading-lg animate-on-scroll animate-fade-in-up animate-delay-100"><?php echo wp_kses_post( $section_heading ); ?></h2>
-			</div>
-			<p class="text-lg text-gray dark:text-white/60 font-medium leading-relaxed transition-colors animate-on-scroll animate-fade-in animate-delay-300"><?php echo esc_html( $section_desc ); ?></p>
+			<span class="caption-mono animate-on-scroll animate-fade-in"><?php esc_html_e( 'How We Work', 'digitalbridge' ); ?></span>
+			<h2 class="db-process__title animate-on-scroll animate-fade-in-up animate-delay-100">
+				<?php echo esc_html( $section_title ); ?> <span class="db-accent"><?php echo esc_html( $section_accent ); ?></span>
+			</h2>
+			<p class="db-process__subtitle animate-on-scroll animate-fade-in-up animate-delay-200">
+				<?php echo esc_html( $section_desc ); ?>
+			</p>
 		</div>
 
-		<div class="db-process__timeline">
-			<div class="db-process__line"></div>
-
-			<?php
-			$i = 0;
-			if ( ! empty( $steps ) ) :
-				foreach ( $steps as $post_data ) :
-					$number = ( $post_data['meta']['_db_process_number'][0] ?? '' ) ?: sprintf( '%02d', $i + 1 );
-					$image  = $post_data['thumbnail_url'] ?: $default_images[ $i % count( $default_images ) ];
-					?>
-					<div class="db-process__step">
-						<div class="db-process__step-number animate-on-scroll animate-fade-in-scale"><?php echo esc_html( $number ); ?></div>
-						<div class="db-process__step-content animate-on-scroll animate-fade-in-left">
-							<h3 class="db-process__step-title"><?php echo esc_html( $post_data['title'] ); ?></h3>
-							<p class="db-process__step-desc"><?php echo esc_html( $post_data['excerpt'] ); ?></p>
-						</div>
-						<div class="db-process__step-image-wrapper animate-on-scroll animate-fade-in-right">
-							<div class="db-process__step-image-card">
-								<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $post_data['title'] ); ?>" class="db-process__step-image" loading="lazy">
-								<div class="db-process__step-image-tint"></div>
-							</div>
-						</div>
+		<div class="db-process__grid">
+			<?php foreach ( $steps as $i => $step ) : ?>
+				<div class="db-process__step animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ($i + 1) * 100 ); ?>">
+					<div class="db-process__step-line"></div>
+					<div class="db-process__step-content">
+						<div class="db-process__step-num"><?php echo esc_html( $step['num'] ); ?></div>
+						<div class="db-process__step-icon"><?php echo $step['icon']; ?></div>
+						<h3 class="db-process__step-title"><?php echo esc_html( $step['title'] ); ?></h3>
+						<p class="db-process__step-desc"><?php echo esc_html( $step['desc'] ); ?></p>
 					</div>
-					<?php
-					$i++;
-				endforeach;
-				wp_reset_postdata();
-			endif;
-			?>
+				</div>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>

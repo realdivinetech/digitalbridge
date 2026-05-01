@@ -82,6 +82,17 @@ var DBAnimations = (function() {
 	function init() {
 		if (initialized) return;
 
+		// Skip animations inside the Elementor Editor to prevent conflicts
+		if (document.body.classList.contains('elementor-editor-active')) {
+			var els = document.querySelectorAll(defaults.selector);
+			els.forEach(function(el) {
+				el.classList.add(defaults.visibleClass);
+				el.style.opacity = '1';
+			});
+			initialized = true;
+			return;
+		}
+
 		var settings = getSettings();
 		initMagnetic();
 		if (!settings.enabled) {
