@@ -9941,3 +9941,76 @@ body {
     transform: translateX(4px) !important;
 }
 
+
+/* ==========================================================================
+   About Section (Empowering...) Background & Card Fix
+   ========================================================================== */
+
+/* 1. Force Transparent Backgrounds on the Section */
+.db-about,
+.db-roadmap, 
+.elementor-section:has(.db-roadmap),
+.elementor-section:has(h2:contains("Empowering the Next Generation")),
+.dark .db-about,
+.dark .db-roadmap, 
+.dark .elementor-section.db-roadmap,
+.dark .elementor-section.db-about {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Ensure no pseudo-element background is rendering the grey */
+.db-roadmap::before, 
+.db-roadmap::after,
+.db-roadmap__bg,
+.db-roadmap__bg::before,
+.db-roadmap__bg::after,
+.db-about::before,
+.db-about::after {
+    background: transparent !important;
+    opacity: 0 !important;
+    display: none !important;
+}
+
+/* 2. Refine the Floating Glass Card (Quote Card) */
+.db-roadmap__item-content,
+.db-about__quote-card {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05) !important;
+    border-radius: 24px !important;
+    padding: 2.5rem !important;
+}
+
+.dark .db-roadmap__item-content,
+.dark .db-about__quote-card {
+    background: #111827 !important; /* Premium Navy Solid */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4) !important;
+}
+
+/* 3. Typography inside the floating card */
+.db-roadmap__item-content p,
+.db-about__quote-card p {
+    color: var(--text-primary) !important;
+    font-weight: 500 !important;
+    line-height: 1.6 !important;
+}
+
+.dark .db-roadmap__item-content p,
+.dark .db-about__quote-card p {
+    color: #f8fafc !important;
+}
+
+/* Ensure the parent column doesn't have the weird grey background either */
+.elementor-column-wrap, .elementor-widget-wrap {
+    background-color: transparent !important;
+}
+
+/* Fix any default grey background that Elementor might inject inline */
+body.dark .elementor-section {
+    background-color: transparent !important;
+}
+
