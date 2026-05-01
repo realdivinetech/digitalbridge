@@ -10580,3 +10580,204 @@ button.db-partnership__cta:hover,
     height: 100% !important;
     object-fit: cover !important;
 }
+
+/* ==========================================================================
+   Regional Hubs (Offices) Section Polish
+   ========================================================================== */
+
+/* 1. Office Card Structure & Fallback */
+.db-office-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.dark .db-office-card {
+    background: #111827 !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.db-office-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark .db-office-card:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 2. Image Area Fallback (Fixes broken images) */
+.db-office-card__image {
+    width: 100% !important;
+    min-height: 200px !important;
+    background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.dark .db-office-card__image {
+    background: linear-gradient(135deg, #0f172a, #020617) !important;
+}
+
+/* Subtext if image completely fails */
+.db-office-card__image::before {
+    content: 'REGIONAL HUB';
+    color: rgba(255, 255, 255, 0.1);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    font-weight: bold;
+    z-index: 0;
+}
+
+.db-office-card__image img {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    z-index: 1 !important;
+}
+
+.db-office-card__image-tint {
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(to top, rgba(0,0,0,0.4), transparent) !important;
+    z-index: 2 !important;
+}
+
+/* 3. Text & Layout inside Card */
+.db-office-card__content {
+    padding: 2rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+}
+
+.db-office-card__region {
+    color: var(--color-primary) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.db-office-card__city {
+    color: var(--text-primary) !important;
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+}
+
+.db-office-card__address {
+    color: var(--text-secondary) !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+}
+
+.db-office-card__email {
+    color: var(--text-primary) !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    margin-top: 1rem !important;
+    display: inline-block !important;
+    transition: color 0.3s ease !important;
+}
+
+.db-office-card__email:hover {
+    color: var(--color-primary) !important;
+}
+
+/* 4. Fix Grid Alignment */
+.db-offices__grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 2rem !important;
+}
+
+/* ==========================================================================
+   Global Dark Mode Polish (Forms, Inputs, and Footer)
+   ========================================================================== */
+
+/* 1. Global Form & Input Styles for Dark Mode */
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark input[type="url"],
+.dark input[type="search"],
+.dark input[type="number"],
+.dark input[type="tel"],
+.dark textarea,
+.dark select {
+    background-color: #111827 !important; /* Deep Slate background */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    transition: all 0.3s ease !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 2px rgba(238, 108, 77, 0.2) !important;
+    outline: none !important;
+}
+
+/* 2. Footer Dark Mode Visibility Polish */
+.db-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+.dark .db-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background-color: #020617 !important; /* Deep Navy */
+}
+
+.dark .db-footer__title {
+    color: #ffffff !important;
+}
+
+.dark .db-footer__link,
+.dark .db-footer__desc,
+.dark .db-footer__newsletter-text,
+.dark .db-footer__copyright {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.dark .db-footer__link:hover,
+.dark .db-footer__social-link:hover {
+    color: var(--color-primary) !important;
+}
+
+.dark .db-footer__social-link {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Newsletter Button Polish */
+.dark .db-footer__newsletter-btn {
+    background-color: var(--color-primary) !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.dark .db-footer__newsletter-btn:hover {
+    background-color: #ffffff !important;
+    color: var(--color-primary) !important;
+}
