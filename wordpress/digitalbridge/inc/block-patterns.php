@@ -71,7 +71,7 @@ function digitalbridge_register_patterns() {
 <p class="caption-mono">Master Digital Literacies</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":1,"className":"heading-xl"} -->
-<h1 class="heading-xl">Empowering <br><span style="color:var(--color-primary);font-style:italic;">Creativity.</span><br>Bridging Dreams.</h1>
+<h1 class="heading-xl">Empowering <br><span class="db-accent">Creativity.</span><br>Bridging Dreams.</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"db-hero__description"} -->
 <p class="db-hero__description">Transforming individual potential through modern digital skills, innovative publishing, and the power of collaborative knowledge sharing.</p>
@@ -114,7 +114,7 @@ function digitalbridge_register_patterns() {
 <!-- wp:group {"align":"wide"} -->
 <div class="wp-block-group alignwide">
 <!-- wp:heading {"className":"heading-lg"} -->
-<h2 class="heading-lg">What We <span style="color:var(--color-primary);font-style:italic;">Deliver.</span></h2>
+<h2 class="heading-lg">What We <span class="db-accent">Deliver.</span></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
 <p>Bridging the gap between traditional publishing and the digital future of education.</p>
@@ -356,7 +356,7 @@ function digitalbridge_register_patterns() {
 <!-- wp:group {"align":"wide"} -->
 <div class="wp-block-group alignwide">
 <!-- wp:heading {"textAlign":"center","level":2} -->
-<h2 class="has-text-align-center">Frequently Asked <span style="color:var(--color-primary);font-style:italic;">Questions.</span></h2>
+<h2 class="has-text-align-center">Frequently Asked <span class="db-accent">Questions.</span></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"align":"center","className":"db-faq__subtitle"} -->
 <p class="has-text-align-center db-faq__subtitle">Quick answers to common inquiries.</p>
@@ -450,7 +450,7 @@ function digitalbridge_register_patterns() {
 <!-- wp:group {"align":"wide"} -->
 <div class="wp-block-group alignwide">
 <!-- wp:heading {"textAlign":"center","level":2} -->
-<h2 class="has-text-align-center">Connected for <span style="color:var(--color-primary);font-style:italic;">Empowerment</span></h2>
+<h2 class="has-text-align-center">Connected for <span class="db-accent">Empowerment</span></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"align":"center"} -->
 <p class="has-text-align-center">Digital Bridge doesn\'t work in isolation. We are a specialized hub within the Afrinoverse ecosystem.</p>

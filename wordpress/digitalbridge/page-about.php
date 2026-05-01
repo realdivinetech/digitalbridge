@@ -15,7 +15,7 @@ get_header();
 	} else {
 		get_template_part( 'template-parts/global/page-header', null, array(
 			'caption'  => __( 'Our Identity', 'digitalbridge' ),
-			'title'    => 'Pioneering the <br />Future of <span style="color:var(--color-primary);font-style:italic;">Literacy.</span>',
+			'title'    => 'Pioneering the <br />Future of <span class="db-accent">Literacy.</span>',
 			'subtitle' => __( 'DigitalBridge Publishing Studio is the architectural engine for the next generation of global education, operating at the intersection of media and infrastructure.', 'digitalbridge' ),
 		) );
 		get_template_part( 'template-parts/sections/about' );
@@ -66,7 +66,7 @@ get_header();
 		<div class="db-container">
 			<div class="db-roadmap__header">
 				<span class="caption-mono animate-on-scroll animate-fade-in"><?php esc_html_e( 'Strategic Outlook', 'digitalbridge' ); ?></span>
-				<h2 class="db-roadmap__title animate-on-scroll animate-fade-in-up animate-delay-100"><?php esc_html_e( 'Vision 2030', 'digitalbridge' ); ?> <span style="color:var(--color-primary);font-style:italic;"><?php esc_html_e( 'Roadmap.', 'digitalbridge' ); ?></span></h2>
+				<h2 class="db-roadmap__title animate-on-scroll animate-fade-in-up animate-delay-100"><?php esc_html_e( 'Vision 2030', 'digitalbridge' ); ?> <span class="db-accent"><?php esc_html_e( 'Roadmap.', 'digitalbridge' ); ?></span></h2>
 				<p class="db-roadmap__subtitle animate-on-scroll animate-fade-in animate-delay-300"><?php esc_html_e( 'Our strategic plan to redefine educational access across the continent through high-fidelity digital transformation.', 'digitalbridge' ); ?></p>
 			</div>
 

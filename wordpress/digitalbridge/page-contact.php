@@ -15,7 +15,7 @@ get_header();
 	} else {
 		get_template_part( 'template-parts/global/page-header', null, array(
 			'caption'  => __( 'Get in Touch', 'digitalbridge' ),
-			'title'    => 'Get in <span style="color:var(--color-primary);font-style:italic;">Touch.</span>',
+			'title'    => 'Get in <span class="db-accent">Touch.</span>',
 			'subtitle' => __( 'Whether you have a specific proposal or just want to explore a potential collaboration, our global team is ready to connect and architect solutions together.', 'digitalbridge' ),
 		) );
 		get_template_part( 'template-parts/sections/contact' );
@@ -28,7 +28,7 @@ get_header();
 				<div class="db-faq__text">
 					<div class="db-faq__header animate-on-scroll animate-fade-in-left">
 						<span class="caption-mono"><?php esc_html_e( 'Inquiries', 'digitalbridge' ); ?></span>
-						<h2 class="db-faq__title"><?php esc_html_e( 'Frequently Asked', 'digitalbridge' ); ?> <span style="color:var(--color-primary);font-style:italic;"><?php esc_html_e( 'Questions.', 'digitalbridge' ); ?></span></h2>
+						<h2 class="db-faq__title"><?php esc_html_e( 'Frequently Asked', 'digitalbridge' ); ?> <span class="db-accent"><?php esc_html_e( 'Questions.', 'digitalbridge' ); ?></span></h2>
 						<p class="db-faq__subtitle"><?php esc_html_e( 'Quick answers to common inquiries about our services, technology, and collaboration models.', 'digitalbridge' ); ?></p>
 					</div>
 
@@ -78,7 +78,7 @@ get_header();
 		<div class="db-container">
 			<div class="db-offices__header">
 				<span class="caption-mono animate-on-scroll animate-fade-in"><?php esc_html_e( 'Global Reach', 'digitalbridge' ); ?></span>
-				<h2 class="db-offices__title animate-on-scroll animate-fade-in-up animate-delay-100"><?php esc_html_e( 'Regional', 'digitalbridge' ); ?> <span style="color:var(--color-primary);font-style:italic;"><?php esc_html_e( 'Hubs.', 'digitalbridge' ); ?></span></h2>
+				<h2 class="db-offices__title animate-on-scroll animate-fade-in-up animate-delay-100"><?php esc_html_e( 'Regional', 'digitalbridge' ); ?> <span class="db-accent"><?php esc_html_e( 'Hubs.', 'digitalbridge' ); ?></span></h2>
 			</div>
 
 			<div class="db-offices__grid">

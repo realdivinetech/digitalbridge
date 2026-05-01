@@ -26,7 +26,7 @@ if ( empty( $services ) ) {
 }
 
 $section_caption = (isset($args['section_caption']) && $args['section_caption'] !== '') ? $args['section_caption'] : get_theme_mod( 'digitalbridge_services_caption', __( 'Strategic Core', 'digitalbridge' ) );
-$section_heading = (isset($args['section_heading']) && $args['section_heading'] !== '') ? $args['section_heading'] : get_theme_mod( 'digitalbridge_services_heading', __( 'Empowering Minds <span style="color:var(--color-primary);font-style:italic;">Through Systemic Innovation.</span>', 'digitalbridge' ) );
+$section_heading = (isset($args['section_heading']) && $args['section_heading'] !== '') ? $args['section_heading'] : get_theme_mod( 'digitalbridge_services_heading', __( 'Empowering Minds <span class="db-accent">Through Systemic Innovation.</span>', 'digitalbridge' ) );
 $section_tagline = (isset($args['section_tagline']) && $args['section_tagline'] !== '') ? $args['section_tagline'] : get_theme_mod( 'digitalbridge_services_tagline', __( 'DigitalBridge infrastructure enables high-fidelity educational media distribution at scale.', 'digitalbridge' ) );
 
 $module_labels = array( '01', '02', '03', '04', '05', '06' );
@@ -78,6 +78,9 @@ $default_images = array(
 							<div class="db-services__card-footer">
 								<span class="db-services__card-module"><?php printf( esc_html__( 'Module :: %s', 'digitalbridge' ), esc_html( $module_labels[ $i ] ) ); ?></span>
 								<div class="db-services__card-line"></div>
+								<div class="db-services__card-arrow">
+									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+								</div>
 							</div>
 						</div>
 					</div>

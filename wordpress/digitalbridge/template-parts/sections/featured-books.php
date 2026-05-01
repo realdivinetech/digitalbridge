@@ -14,7 +14,7 @@ $books = digitalbridge_cached_query( 'featured_books', array(
 ), 2 * HOUR_IN_SECONDS );
 
 $section_label = get_theme_mod( 'digitalbridge_books_caption', __( 'Media Catalog', 'digitalbridge' ) );
-$section_heading = get_theme_mod( 'digitalbridge_books_heading', __( 'Featured <span style="color:var(--color-primary);font-style:italic;">Publications.</span>', 'digitalbridge' ) );
+$section_heading = get_theme_mod( 'digitalbridge_books_heading', __( 'Featured <span class="db-accent">Publications.</span>', 'digitalbridge' ) );
 $browse_text = get_theme_mod( 'digitalbridge_books_link', __( 'Browse All Media', 'digitalbridge' ) );
 
 $default_images = array(

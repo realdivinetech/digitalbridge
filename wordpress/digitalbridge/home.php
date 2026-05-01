@@ -15,7 +15,7 @@ $current_cat = is_category() ? get_queried_object_id() : 0;
 <main id="primary" class="site-main" tabindex="-1">
 	<?php get_template_part( 'template-parts/global/page-header', null, array(
 		'caption'  => __( 'Editorial', 'digitalbridge' ),
-		'title'    => __( 'Digital <span style="color:var(--color-primary);font-style:italic;">Insights.</span>', 'digitalbridge' ),
+		'title'    => __( 'Digital <span class="db-accent">Insights.</span>', 'digitalbridge' ),
 		'subtitle' => __( 'Exploring the intersection of technology, education, and publishing excellence.', 'digitalbridge' )
 	) ); ?>
 

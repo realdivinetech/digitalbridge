@@ -5,7 +5,7 @@
  * @package DigitalBridge
  */
 
-$heading     = (isset($args['heading']) && $args['heading'] !== '') ? $args['heading'] : get_theme_mod( 'digitalbridge_about_heading', __( 'Empowering the <br />Next Generation of <br /><span style="color:var(--color-primary);font-style:italic;">Learners.</span>', 'digitalbridge' ) );
+$heading     = (isset($args['heading']) && $args['heading'] !== '') ? $args['heading'] : get_theme_mod( 'digitalbridge_about_heading', __( 'Empowering the <br />Next Generation of <br /><span class="db-accent">Learners.</span>', 'digitalbridge' ) );
 $description = (isset($args['description']) && $args['description'] !== '') ? $args['description'] : get_theme_mod( 'digitalbridge_about_desc', __( 'Digital Bridge is a specialized innovation hub within the Afrinoverse Ecosystem. We are focused on delivering impactful educational media, master digital literacies, and scalable knowledge-sharing solutions for the modern age.', 'digitalbridge' ) );
 $image       = (isset($args['image']) && $args['image'] !== '') ? $args['image'] : get_theme_mod( 'digitalbridge_about_image', 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=1000' );
 $quote_text  = (isset($args['quote_text']) && $args['quote_text'] !== '') ? $args['quote_text'] : get_theme_mod( 'digitalbridge_about_quote', __( 'We don\'t just publish books; we bridge the gap between static content and dynamic learning futures.', 'digitalbridge' ) );

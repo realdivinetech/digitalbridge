@@ -40,7 +40,7 @@ $side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
 				<h1 class="heading-xl db-hero__title">
 					<?php echo esc_html( $heading_1 ); ?><br>
 					<span class="db-hero__title-underline"><?php echo esc_html( $highlight ); ?></span><br>
-					<span style="color:var(--color-primary);font-style:italic;font-family:serif;"><?php echo esc_html( $heading_2 ); ?></span>
+					<span class="db-hero__title-accent"><?php echo esc_html( $heading_2 ); ?></span>
 				</h1>
 
 				<p class="db-hero__description"><?php echo esc_html( $description ); ?></p>

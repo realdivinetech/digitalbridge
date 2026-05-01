@@ -15,7 +15,7 @@ get_header();
 	} else {
 		get_template_part( 'template-parts/global/page-header', null, array(
 			'caption'  => __( 'Free Downloads', 'digitalbridge' ),
-			'title'    => 'Free <span style="color:var(--color-primary);font-style:italic;">Resources.</span>',
+			'title'    => 'Free <span class="db-accent">Resources.</span>',
 			'subtitle' => __( 'Downloadable guides, whitepapers, and research reports for educational professionals.', 'digitalbridge' ),
 		) );
 	}

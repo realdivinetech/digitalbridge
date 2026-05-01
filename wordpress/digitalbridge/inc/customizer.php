@@ -438,7 +438,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	$about_fields = array(
-		'digitalbridge_about_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Empowering the <br />Next Generation of <br /><span style="color:var(--color-primary);font-style:italic;">Learners.</span>', 'type' => 'textarea' ),
+		'digitalbridge_about_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Empowering the <br />Next Generation of <br /><span class="db-accent">Learners.</span>', 'type' => 'textarea' ),
 		'digitalbridge_about_desc'      => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'Digital Bridge is a specialized innovation hub within the Afrinoverse Ecosystem.', 'type' => 'textarea' ),
 		'digitalbridge_about_quote'     => array( 'label' => __( 'Overlay Quote', 'digitalbridge' ), 'default' => "We don't just publish books; we bridge the gap between static content and dynamic learning futures.", 'type' => 'textarea' ),
 		'digitalbridge_about_quote_author'=> array( 'label' => __( 'Quote Author', 'digitalbridge' ), 'default' => 'Digital Bridge Team', 'type' => 'text' ),
@@ -476,7 +476,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	db_customizer_field( $wp_customize, 'digitalbridge_services_heading', array(
 		'label'             => __( 'Section Heading (HTML allowed)', 'digitalbridge' ),
 		'section'           => 'digitalbridge_services_section',
-		'default'           => 'What We <span style="color:var(--color-primary);font-style:italic;">Deliver.</span>',
+		'default'           => 'What We <span class="db-accent">Deliver.</span>',
 		'sanitize_callback' => 'wp_kses_post',
 		'control_type'      => 'textarea',
 	) );
@@ -540,7 +540,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	db_customizer_field( $wp_customize, 'digitalbridge_roadmap_title', array(
 		'label'             => __( 'Section Title (HTML allowed)', 'digitalbridge' ),
 		'section'           => 'digitalbridge_roadmap',
-		'default'           => 'Vision 2030 <span style="color:var(--color-primary);font-style:italic;">Roadmap.</span>',
+		'default'           => 'Vision 2030 <span class="db-accent">Roadmap.</span>',
 		'sanitize_callback' => 'wp_kses_post',
 		'control_type'      => 'textarea',
 	) );
@@ -596,7 +596,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	db_customizer_field( $wp_customize, 'digitalbridge_faq_title', array(
 		'label'             => __( 'Section Title (HTML allowed)', 'digitalbridge' ),
 		'section'           => 'digitalbridge_faq_section',
-		'default'           => 'Frequently Asked <span style="color:var(--color-primary);font-style:italic;">Questions.</span>',
+		'default'           => 'Frequently Asked <span class="db-accent">Questions.</span>',
 		'sanitize_callback' => 'wp_kses_post',
 		'control_type'      => 'textarea',
 	) );
@@ -628,7 +628,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	db_customizer_field( $wp_customize, 'digitalbridge_offices_title', array(
 		'label'             => __( 'Section Title (HTML allowed)', 'digitalbridge' ),
 		'section'           => 'digitalbridge_offices',
-		'default'           => 'Regional <span style="color:var(--color-primary);font-style:italic;">Hubs.</span>',
+		'default'           => 'Regional <span class="db-accent">Hubs.</span>',
 		'sanitize_callback' => 'wp_kses_post',
 		'control_type'      => 'textarea',
 	) );
@@ -855,7 +855,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 
 	$why_fields = array(
 		'digitalbridge_why_label'     => array( 'label' => __( 'Section Label', 'digitalbridge' ), 'default' => 'System Integrity', 'type' => 'text' ),
-		'digitalbridge_why_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Why Partner <span style="color:var(--color-primary);font-style:italic;">With Us?</span>', 'type' => 'textarea' ),
+		'digitalbridge_why_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Why Partner <span class="db-accent">With Us?</span>', 'type' => 'textarea' ),
 		'digitalbridge_why_desc'      => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'Afrinoverse combines deep pedagogical domain expertise with high-fidelity infrastructure to deliver resources built for 2026 and beyond.', 'type' => 'textarea' ),
 	);
 
@@ -929,7 +929,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 
 	$books_fields = array(
 		'digitalbridge_books_caption'   => array( 'label' => __( 'Caption/Label', 'digitalbridge' ), 'default' => 'Media Catalog', 'type' => 'text' ),
-		'digitalbridge_books_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Featured <span style="color:var(--color-primary);font-style:italic;">Publications.</span>', 'type' => 'textarea' ),
+		'digitalbridge_books_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Featured <span class="db-accent">Publications.</span>', 'type' => 'textarea' ),
 		'digitalbridge_books_link'      => array( 'label' => __( 'Browse Button Text', 'digitalbridge' ), 'default' => 'Browse All Media', 'type' => 'text' ),
 	);
 
@@ -977,7 +977,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 
 	$process_fields = array(
 		'digitalbridge_process_caption'   => array( 'label' => __( 'Caption/Label', 'digitalbridge' ), 'default' => 'Our Methodology', 'type' => 'text' ),
-		'digitalbridge_process_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Precision from <br /><span style="color:var(--color-primary);font-style:italic;">Research to Results.</span>', 'type' => 'textarea' ),
+		'digitalbridge_process_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Precision from <br /><span class="db-accent">Research to Results.</span>', 'type' => 'textarea' ),
 		'digitalbridge_process_desc'      => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'A systematic multi-stage workflow designed for institutional scaling and pedagogical integrity.', 'type' => 'textarea' ),
 	);
 
@@ -1001,7 +1001,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 
 	$testimonials_fields = array(
 		'digitalbridge_testimonials_label'     => array( 'label' => __( 'Section Label', 'digitalbridge' ), 'default' => 'Institutional Trust', 'type' => 'text' ),
-		'digitalbridge_testimonials_title'     => array( 'label' => __( 'Title (HTML allowed)', 'digitalbridge' ), 'default' => 'Voices of <span style="color:var(--color-primary);font-style:italic;">Innovation.</span>', 'type' => 'textarea' ),
+		'digitalbridge_testimonials_title'     => array( 'label' => __( 'Title (HTML allowed)', 'digitalbridge' ), 'default' => 'Voices of <span class="db-accent">Innovation.</span>', 'type' => 'textarea' ),
 		'digitalbridge_testimonials_subtitle'  => array( 'label' => __( 'Subtitle', 'digitalbridge' ), 'default' => 'Trusted by leading secondary and tertiary institutions to architect the digital future of literacy.', 'type' => 'textarea' ),
 	);
 

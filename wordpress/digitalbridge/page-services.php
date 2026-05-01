@@ -15,7 +15,7 @@ get_header();
 	} else {
 		get_template_part( 'template-parts/global/page-header', null, array(
 			'caption'  => __( 'Our Solutions', 'digitalbridge' ),
-			'title'    => 'Specialized <span style="color:var(--color-primary);font-style:italic;">Solutions.</span>',
+			'title'    => 'Specialized <span class="db-accent">Solutions.</span>',
 			'subtitle' => __( 'Bridging the gap between traditional publishing and the digital future of education with world-class engineering and pedagogical alignment.', 'digitalbridge' ),
 		) );
 		get_template_part( 'template-parts/sections/services' );

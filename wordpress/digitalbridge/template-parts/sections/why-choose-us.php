@@ -16,7 +16,7 @@ $features = digitalbridge_cached_query( 'why_choose_us', array(
 ), 3 * HOUR_IN_SECONDS );
 
 $section_label = get_theme_mod( 'digitalbridge_why_label', __( 'System Integrity', 'digitalbridge' ) );
-$section_heading = get_theme_mod( 'digitalbridge_why_heading', __( 'Why Partner <span style="color:var(--color-primary);font-style:italic;">With Us?</span>', 'digitalbridge' ) );
+$section_heading = get_theme_mod( 'digitalbridge_why_heading', __( 'Why Partner <span class="db-accent">With Us?</span>', 'digitalbridge' ) );
 $section_desc = get_theme_mod( 'digitalbridge_why_desc', __( 'Afrinoverse combines deep pedagogical domain expertise with high-fidelity infrastructure to deliver resources built for 2026 and beyond.', 'digitalbridge' ) );
 
 $default_features = array(

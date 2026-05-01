@@ -103,6 +103,7 @@ textarea:focus-visible {
 	--font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 	--font-display: "Space Grotesk", sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+	--font-serif: "Instrument Serif", Georgia, serif;
 	--shadow-premium: 0 10px 40px rgba(0, 0, 0, 0.05);
 	--shadow-glow: 0 0 30px rgba(238, 108, 77, 0.25);
 	--radius-sm: 0.5rem;
@@ -1343,27 +1344,29 @@ body::after {
 .db-navbar__brand {
 	display: flex;
 	align-items: center;
-	gap: 1rem;
+	gap: 0.75rem;
 	text-decoration: none;
 }
 
 .db-navbar__logo {
-	width: 2.75rem;
-	height: 2.75rem;
+	width: 2.5rem;
+	height: 2.5rem;
 	background: linear-gradient(135deg, var(--color-primary), #f09078);
-	border-radius: 0.75rem;
+	border-radius: var(--radius-full);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	font-weight: 800;
 	color: white;
-	font-size: 1.25rem;
-	box-shadow: 0 8px 16px -4px rgba(238, 108, 77, 0.4);
+	font-size: 0.875rem;
+	font-family: var(--font-display);
+	box-shadow: 0 6px 16px -4px rgba(238, 108, 77, 0.4);
 	transition: all var(--transition-normal);
 }
 
 .db-navbar__brand:hover .db-navbar__logo {
-	transform: rotate(8deg) scale(1.05);
+	transform: rotate(8deg) scale(1.08);
+	box-shadow: 0 8px 20px -4px rgba(238, 108, 77, 0.5);
 }
 
 .db-navbar__title {
@@ -1408,10 +1411,13 @@ body::after {
 
 .db-navbar__link,
 .db-navbar__links>li>a {
-	font-size: 13px;
+	font-family: var(--font-mono);
+	font-size: 11px;
 	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
 	color: var(--text-secondary);
-	padding: 0.625rem 1.125rem;
+	padding: 0.5rem 1rem;
 	border-radius: var(--radius-full);
 	transition: all var(--transition-normal);
 }
@@ -1426,7 +1432,8 @@ body::after {
 .db-navbar__links>li.current-menu-item>a,
 .db-navbar__links>li.current_page_item>a {
 	color: var(--color-primary);
-	background: rgba(238, 108, 77, 0.1);
+	background: rgba(238, 108, 77, 0.12);
+	font-weight: 700;
 }
 
 .dark .db-navbar__link,
@@ -1458,32 +1465,41 @@ body::after {
 
 .db-navbar__theme-btn {
 	background: transparent;
-	border: 1px solid var(--border-color);
-	width: 2.5rem;
-	height: 2.5rem;
+	border: 1.5px solid var(--border-color);
+	width: 2.25rem;
+	height: 2.25rem;
 	border-radius: var(--radius-full);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	cursor: pointer;
-	color: var(--text-primary);
+	color: var(--text-secondary);
 	transition: all var(--transition-normal);
 }
 
 .db-navbar__theme-btn:hover {
-	background: var(--border-color);
-	transform: translateY(-2px);
+	color: var(--color-primary);
+	border-color: var(--color-primary);
+	transform: rotate(15deg);
+}
+
+.db-navbar__theme-btn svg {
+	width: 16px;
+	height: 16px;
 }
 
 .db-navbar__cta {
 	background: var(--color-dark);
 	color: white;
-	padding: 0.75rem 1.75rem;
+	padding: 0.625rem 1.5rem;
 	border-radius: var(--radius-full);
-	font-size: 13px;
+	font-family: var(--font-mono);
+	font-size: 11px;
 	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
 	transition: all var(--transition-normal);
-	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .dark .db-navbar__cta {
@@ -1492,8 +1508,8 @@ body::after {
 }
 
 .db-navbar__cta:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	transform: translateY(-3px);
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
 /* Mobile Toggle */
@@ -2079,6 +2095,15 @@ body::after {
 	z-index: -1;
 	border-radius: 4px;
 }
+
+/* Serif italic accent — matches React reference "Bridging Dreams." style */
+.db-hero__title-accent,
+.db-accent {
+	font-family: var(--font-serif);
+	font-style: italic;
+	color: var(--color-primary);
+}
+
 
 /* Hero description */
 .db-hero__description {
@@ -9353,3 +9378,252 @@ body.admin-bar .db-categories {
 /* Hide Admin Bar for non-admins */
 #wpadminbar { display: none !important; }
 html { margin-top: 0 !important; }
+
+/* React Alignment Overrides for Hero Section */
+.db-hero__image-card {
+	background: transparent !important;
+	border-radius: 48px !important;
+	padding: 0 !important;
+	box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.3) !important;
+	position: relative !important;
+	overflow: hidden !important;
+}
+.db-hero__image {
+	border-radius: 48px !important;
+}
+.db-hero__hud {
+	background: rgba(10, 10, 10, 0.6) !important;
+	backdrop-filter: blur(24px) !important;
+	-webkit-backdrop-filter: blur(24px) !important;
+	border: 1px solid rgba(255, 255, 255, 0.1) !important;
+	padding: 1.25rem !important;
+	border-radius: 20px !important;
+}
+.db-hero__orbital {
+	background: rgba(255, 255, 255, 0.9) !important;
+	backdrop-filter: blur(16px) !important;
+	-webkit-backdrop-filter: blur(16px) !important;
+	padding: 24px !important;
+	border-radius: 32px !important;
+	box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1) !important;
+}
+.dark .db-hero__orbital {
+	background: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* React Alignment Overrides for Services Bento Grid */
+@media(min-width: 1024px) {
+    .db-services__bento {
+        grid-template-columns: repeat(12, 1fr) !important;
+        grid-auto-rows: 300px !important;
+        gap: 1.5rem !important;
+    }
+    .db-services__card:nth-child(1) { grid-column: span 8 !important; grid-row: span 2 !important; }
+    .db-services__card:nth-child(2) { grid-column: span 4 !important; grid-row: span 1 !important; }
+    .db-services__card:nth-child(3) { grid-column: span 4 !important; grid-row: span 1 !important; }
+    .db-services__card:nth-child(4) { grid-column: span 6 !important; grid-row: span 1 !important; }
+    .db-services__card:nth-child(5) { grid-column: span 6 !important; grid-row: span 1 !important; }
+    .db-services__card:nth-child(6) { grid-column: span 12 !important; grid-row: span 1 !important; }
+}
+
+.db-services__card {
+    border-radius: 48px !important;
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+}
+
+.dark .db-services__card {
+    background: rgba(30, 41, 59, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.db-services__card:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    border-color: var(--color-primary) !important;
+}
+
+/* Add animating arrow to hover */
+.db-services__card-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    color: var(--color-dark);
+    transition: all var(--transition-normal);
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    opacity: 0;
+    transform: translateX(-10px);
+}
+.db-services__card:hover .db-services__card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* React Alignment Overrides for About Page */
+
+/* Roadmap Enhancements */
+.db-roadmap__item {
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 32px !important;
+    padding: 2rem !important;
+    margin-bottom: 3rem !important;
+    position: relative;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05) !important;
+    transition: all var(--transition-normal);
+}
+.dark .db-roadmap__item {
+    background: rgba(30, 41, 59, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.db-roadmap__item:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary) !important;
+}
+.db-roadmap__item-number {
+    background: var(--color-primary) !important;
+    color: white !important;
+    font-family: var(--font-mono) !important;
+    width: 48px !important;
+    height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 20px rgba(238, 108, 77, 0.4) !important;
+}
+.db-roadmap__item-image-wrapper {
+    border-radius: 24px !important;
+    overflow: hidden !important;
+}
+.db-roadmap__item-image-wrapper img {
+    border-radius: 24px !important;
+}
+
+/* Leadership Grid Enhancements */
+.db-leadership__member {
+    background: var(--bg-surface) !important;
+    border-radius: 32px !important;
+    padding: 1.5rem !important;
+    border: 1px solid var(--border-color) !important;
+    transition: all var(--transition-normal) !important;
+}
+.db-leadership__member:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15) !important;
+    border-color: var(--color-primary) !important;
+}
+.db-leadership__member-image {
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    margin-bottom: 1.5rem !important;
+    aspect-ratio: 1/1 !important;
+}
+.db-leadership__member-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 24px !important;
+    transition: transform var(--transition-slower) !important;
+}
+.db-leadership__member:hover .db-leadership__member-image img {
+    transform: scale(1.05) !important;
+}
+.db-leadership__member-name {
+    font-family: var(--font-display) !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.25rem !important;
+}
+.db-leadership__member-role {
+    font-family: var(--font-mono) !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    color: var(--color-primary) !important;
+}
+
+/* React Alignment Overrides for Resources Cards */
+.db-resource-card {
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 32px !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05) !important;
+    transition: all var(--transition-normal) !important;
+}
+.dark .db-resource-card {
+    background: rgba(30, 41, 59, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.db-resource-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15) !important;
+    border-color: var(--color-primary) !important;
+}
+.db-resource-card__image {
+    padding: 1rem !important;
+    border-radius: 32px !important;
+    overflow: hidden !important;
+}
+.db-resource-card__image img {
+    border-radius: 24px !important;
+    transition: transform var(--transition-slower) !important;
+}
+.db-resource-card:hover .db-resource-card__image img {
+    transform: scale(1.05) !important;
+}
+.db-resource-card__meta {
+    display: flex !important;
+    gap: 0.5rem !important;
+    margin-bottom: 1rem !important;
+}
+.db-resource-card__type, .db-resource-card__filesize {
+    font-family: var(--font-mono) !important;
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    background: rgba(15, 23, 42, 0.05) !important;
+    padding: 0.25rem 0.75rem !important;
+    border-radius: 20px !important;
+    color: var(--text-secondary) !important;
+}
+.dark .db-resource-card__type, .dark .db-resource-card__filesize {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+.db-resource-card__title {
+    font-family: var(--font-display) !important;
+    font-weight: 700 !important;
+    font-size: 1.25rem !important;
+}
+.db-resource-card__download-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding: 1rem 1.5rem !important;
+    border-radius: 24px !important;
+    background: var(--bg-surface-light) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    transition: all var(--transition-normal) !important;
+}
+.db-resource-card:hover .db-resource-card__download-btn {
+    background: var(--color-primary) !important;
+    color: white !important;
+    border-color: var(--color-primary) !important;
+}

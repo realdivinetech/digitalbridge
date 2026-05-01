@@ -36,7 +36,7 @@ require_once DBCORE_DIR . 'includes/class-meta-boxes.php';
    Elementor Integration
    ============================================================ */
 function dbcore_init_elementor() {
-	if ( ! did_action( 'elementor/loaded' ) && ! class_exists( '\Elementor\Plugin' ) ) {
+	if ( ! class_exists( '\Elementor\Plugin' ) ) {
 		return;
 	}
 	require_once DBCORE_DIR . 'includes/class-elementor-widgets.php';
@@ -50,12 +50,8 @@ function dbcore_init_elementor() {
 	}
 }
 
-// If Elementor is already loaded, init now. Otherwise, wait for it.
-if ( did_action( 'elementor/loaded' ) ) {
-	dbcore_init_elementor();
-} else {
-	add_action( 'elementor/loaded', 'dbcore_init_elementor' );
-}
+// Hook into elementor/init to ensure \Elementor\Widget_Base exists before our files are required.
+add_action( 'elementor/init', 'dbcore_init_elementor' );
 
 /* ============================================================
    Admin Dashboard (New Unified Menu)

@@ -15,7 +15,7 @@ get_header();
 	} else {
 		get_template_part( 'template-parts/global/page-header', null, array(
 			'caption'  => __( 'Blog & Research', 'digitalbridge' ),
-			'title'    => 'Global <span style="color:var(--color-primary);font-style:italic;">Insights.</span>',
+			'title'    => 'Global <span class="db-accent">Insights.</span>',
 			'subtitle' => __( 'Discover the stories, research, and technical shifts defining the future of educational publishing and digital literacy.', 'digitalbridge' ),
 		) );
 	}

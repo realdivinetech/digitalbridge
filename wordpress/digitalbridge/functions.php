@@ -101,9 +101,9 @@ function digitalbridge_google_fonts_url() {
 	$body_font    = get_theme_mod( 'digitalbridge_font_body', 'Inter' );
 	$mono_font    = get_theme_mod( 'digitalbridge_font_mono', 'JetBrains Mono' );
 
-	$allowed_fonts = array( 'Inter', 'Space Grotesk', 'Poppins', 'Roboto', 'Outfit', 'DM Sans', 'Plus Jakarta Sans', 'Rubik', 'Work Sans', 'Epilogue', 'Nunito', 'Lato', 'Montserrat', 'Raleway', 'Oswald', 'Fira Sans', 'Karla', 'Syne', 'Playfair Display', 'Merriweather', 'Crimson Text', 'Libre Baskerville', 'JetBrains Mono', 'Clash Display' );
+	$allowed_fonts = array( 'Inter', 'Space Grotesk', 'Poppins', 'Roboto', 'Outfit', 'DM Sans', 'Plus Jakarta Sans', 'Rubik', 'Work Sans', 'Epilogue', 'Nunito', 'Lato', 'Montserrat', 'Raleway', 'Oswald', 'Fira Sans', 'Karla', 'Syne', 'Playfair Display', 'Merriweather', 'Crimson Text', 'Libre Baskerville', 'JetBrains Mono', 'Clash Display', 'Instrument Serif' );
 
-	$fonts = array_unique( array( $heading_font, $body_font, $mono_font ) );
+	$fonts = array_unique( array( $heading_font, $body_font, $mono_font, 'Instrument Serif' ) );
 
 	$font_families = array();
 	foreach ( $fonts as $font ) {
@@ -286,6 +286,7 @@ function digitalbridge_generate_custom_css() {
 	$css .= "--font-sans:\"{$body_font}\",ui-sans-serif,system-ui,sans-serif;";
 	$css .= "--font-display:\"{$heading_font}\",sans-serif;";
 	$css .= "--font-mono:\"{$mono_font}\",ui-monospace,SFMono-Regular,monospace;";
+	$css .= "--font-serif:\"Instrument Serif\",Georgia,serif;";
 	$css .= "--header-height:80px;";
 	$css .= "--radius-sm:8px;";
 	$css .= "--radius-md:16px;";
