@@ -9746,3 +9746,198 @@ body {
     margin-top: 0 !important;
     padding-top: 180px !important;
 }
+
+/* ==========================================================================
+   Services Bento Grid Final UI Polish (Match Screenshots)
+   ========================================================================== */
+
+/* 1. Header Layout Fix */
+@media (min-width: 768px) {
+    .db-services__header {
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
+        margin-bottom: 4rem !important;
+    }
+    .db-services__header-text {
+        max-width: 60% !important;
+    }
+    .db-services__header p {
+        max-width: 35% !important;
+        text-align: right !important;
+        margin-bottom: 0 !important;
+    }
+}
+
+/* 2. Base Card Styling - Solid, Premium Look */
+.db-services__card {
+    background: #ffffff !important; /* Light mode solid */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02) !important;
+    border-radius: 2rem !important;
+    padding: 2.5rem !important; /* Internal padding */
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
+
+.dark .db-services__card {
+    background: #111827 !important; /* Deep Navy Solid */
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2) !important;
+}
+
+/* Hide background images if present to keep it clean */
+.db-services__card-bg {
+    display: none !important;
+}
+
+/* Fix content layout within card */
+.db-services__card-content {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    justify-content: space-between !important;
+    padding: 0 !important;
+}
+
+/* 3. Icon Squircles */
+.db-services__card-icon {
+    width: 48px !important;
+    height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    margin-bottom: 2rem !important;
+    background: rgba(0, 0, 0, 0.03) !important;
+    color: var(--color-primary) !important;
+}
+
+.dark .db-services__card-icon {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--color-primary) !important;
+}
+
+.db-services__card-icon svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+/* 4. Typography Adjustments */
+.db-services__card-title {
+    font-family: var(--font-sans) !important;
+    font-weight: 700 !important;
+    font-size: 1.5rem !important;
+    margin-bottom: 0.75rem !important;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.02em !important;
+}
+
+.db-services__card-desc {
+    color: var(--text-secondary) !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+}
+
+/* 5. Footer & Module Label */
+.db-services__card-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-top: 2rem !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.db-services__card-module {
+    font-family: var(--font-mono) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.2em !important;
+    color: var(--color-primary) !important;
+    text-transform: uppercase !important;
+}
+
+.db-services__card-line {
+    flex-grow: 1 !important;
+    height: 1px !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    margin: 0 1rem !important;
+}
+.dark .db-services__card-line {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* 6. Highlighted First Card (Hero Card) */
+.db-services__card:nth-child(1) {
+    border-color: rgba(238, 108, 77, 0.4) !important; /* Terracotta border */
+    position: relative;
+}
+
+/* Subtle radial glow inside the first card */
+.db-services__card:nth-child(1)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(238, 108, 77, 0.08), transparent 70%) !important;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.dark .db-services__card:nth-child(1)::before {
+    background: radial-gradient(circle at top left, rgba(238, 108, 77, 0.15), transparent 70%) !important;
+}
+
+.db-services__card:nth-child(1) .db-services__card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.db-services__card:nth-child(1) .db-services__card-title {
+    color: var(--color-primary) !important;
+}
+
+.db-services__card:nth-child(1) .db-services__card-icon {
+    background: var(--color-primary) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 20px rgba(238, 108, 77, 0.25) !important;
+}
+
+@media (min-width: 1024px) {
+    .db-services__card:nth-child(1) .db-services__card-title {
+        font-size: 2.2rem !important;
+    }
+    .db-services__card:nth-child(1) .db-services__card-desc {
+        font-size: 1.1rem !important;
+        max-width: 80% !important;
+    }
+}
+
+/* 7. Arrow Positioning */
+.db-services__card-arrow {
+    position: static !important;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    color: var(--text-primary) !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: all 0.3s ease !important;
+}
+
+.dark .db-services__card-arrow {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.db-services__card:hover .db-services__card-arrow {
+    background: var(--color-primary) !important;
+    color: white !important;
+    transform: translateX(4px) !important;
+}
+
