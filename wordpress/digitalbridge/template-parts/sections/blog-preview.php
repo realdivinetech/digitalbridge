@@ -33,7 +33,19 @@ $view_all_text = get_theme_mod( 'digitalbridge_blog_link', __( 'View All Article
 				<?php foreach ( $posts as $i => $post_data ) : ?>
 					<article class="db-blog-preview__card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 						<div class="db-blog-preview__card-image">
-							<?php echo $post_data['thumbnail']; ?>
+							<?php 
+							if ( ! empty( $post_data['thumbnail'] ) ) {
+								echo $post_data['thumbnail'];
+							} else {
+								$fallback_images = array(
+									'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=400',
+									'https://images.unsplash.com/photo-1497633762265-9a177c809852?auto=format&fit=crop&q=80&w=400',
+									'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=400'
+								);
+								$bg_img = $fallback_images[ $i % count( $fallback_images ) ];
+								echo '<img src="' . esc_url( $bg_img ) . '" alt="' . esc_attr( $post_data['title'] ) . '">';
+							}
+							?>
 						</div>
 						<div class="db-blog-preview__card-body">
 							<span class="db-blog-preview__card-category"><?php echo ! empty( $post_data['categories'] ) ? esc_html( $post_data['categories'][0]->name ) : esc_html__( 'Insights', 'digitalbridge' ); ?></span>

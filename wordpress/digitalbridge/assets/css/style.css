@@ -10174,3 +10174,409 @@ button.db-partnership__cta:hover,
 .db-partnership__partners {
     color: rgba(255, 255, 255, 0.95) !important;
 }
+
+/* ==========================================================================
+   About Page Footer Polish (CTA & Leadership)
+   ========================================================================== */
+
+/* 1. CTA Section Transformation */
+.db-cta-section {
+    padding: 6rem 0 !important;
+    background: transparent !important;
+}
+
+.db-cta-section__inner {
+    background: linear-gradient(135deg, #111827 0%, #1e293b 100%) !important; /* Deep Slate Gradient */
+    border-radius: 3rem !important; /* Premium rounded card */
+    padding: 6rem 3rem !important;
+    text-align: center !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Subtle terracotta glow inside the CTA */
+.db-cta-section__inner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(238, 108, 77, 0.15) 0%, transparent 70%) !important;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.db-cta-section__title {
+    color: #ffffff !important;
+    font-size: 3rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 1.5rem !important;
+    position: relative !important;
+    z-index: 1 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.db-cta-section__desc {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 1.2rem !important;
+    max-width: 600px !important;
+    margin: 0 auto 3rem auto !important;
+    position: relative !important;
+    z-index: 1 !important;
+    line-height: 1.6 !important;
+}
+
+.db-cta-section__buttons {
+    display: flex !important;
+    gap: 1.5rem !important;
+    justify-content: center !important;
+    position: relative !important;
+    z-index: 1 !important;
+    flex-wrap: wrap !important;
+}
+
+/* Primary CTA Button */
+.db-cta-section__btn-primary {
+    background-color: var(--color-primary) !important;
+    color: #ffffff !important;
+    padding: 1.2rem 3rem !important;
+    border-radius: 9999px !important;
+    font-weight: 700 !important;
+    transition: all 0.3s ease !important;
+    border: 1px solid var(--color-primary) !important;
+    box-shadow: 0 10px 20px rgba(238, 108, 77, 0.3) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.db-cta-section__btn-primary:hover {
+    background-color: #ffffff !important;
+    color: var(--color-primary) !important;
+    border-color: #ffffff !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 15px 30px rgba(238, 108, 77, 0.4) !important;
+}
+
+/* Secondary CTA Button */
+.db-cta-section__btn-secondary {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    padding: 1.2rem 3rem !important;
+    border-radius: 9999px !important;
+    font-weight: 700 !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.3s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.db-cta-section__btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: #ffffff !important;
+    transform: translateY(-3px) !important;
+}
+
+@media (max-width: 768px) {
+    .db-cta-section__inner {
+        padding: 4rem 1.5rem !important;
+        border-radius: 2rem !important;
+    }
+    .db-cta-section__title {
+        font-size: 2.2rem !important;
+    }
+    .db-cta-section__buttons {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+    .db-cta-section__btn-primary,
+    .db-cta-section__btn-secondary {
+        width: 100% !important;
+    }
+}
+
+/* 2. Leadership Grid Polish */
+.db-leadership__member {
+    background: #ffffff !important;
+    border-radius: 24px !important;
+    padding: 1.5rem !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.dark .db-leadership__member {
+    background: #111827 !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.db-leadership__member:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark .db-leadership__member:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+.db-leadership__member-image {
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.db-leadership__member-name {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.db-leadership__member-role {
+    color: var(--color-primary) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+}
+
+/* ==========================================================================
+   Resources Page (Catalog) UI Polish
+   ========================================================================== */
+
+/* 1. Search Bar Polish */
+.db-resources__search-wrapper {
+    position: relative !important;
+    max-width: 600px !important;
+    margin: 0 auto 2rem auto !important;
+}
+
+.db-resources__search-input {
+    width: 100% !important;
+    padding: 1.2rem 1.5rem 1.2rem 3.5rem !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    background: #ffffff !important;
+    font-size: 1rem !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+    transition: all 0.3s ease !important;
+}
+
+.dark .db-resources__search-input {
+    background: #111827 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.db-resources__search-input:focus {
+    outline: none !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 4px 20px rgba(238, 108, 77, 0.1) !important;
+}
+
+.db-resources__search-icon {
+    position: absolute !important;
+    left: 1.2rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: var(--text-secondary) !important;
+}
+
+/* 2. Filters Polish */
+.db-resources__filters {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.8rem !important;
+    justify-content: center !important;
+    margin-bottom: 4rem !important;
+    border: none !important;
+}
+
+.db-resources__filter-btn {
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    color: var(--text-primary) !important;
+    padding: 0.6rem 1.5rem !important;
+    border-radius: 9999px !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02) !important;
+}
+
+.dark .db-resources__filter-btn {
+    background: #1e293b !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    color: #f1f5f9 !important;
+}
+
+.db-resources__filter-btn:hover {
+    background: rgba(238, 108, 77, 0.1) !important;
+    color: var(--color-primary) !important;
+    border-color: rgba(238, 108, 77, 0.2) !important;
+}
+
+.db-resources__filter-btn.active {
+    background: var(--color-primary) !important;
+    color: #ffffff !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 4px 15px rgba(238, 108, 77, 0.3) !important;
+}
+
+/* 3. Card Image Fallback (Fixes broken layout) */
+.db-resource-card__image {
+    min-height: 220px !important;
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    margin-bottom: 1.5rem !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.dark .db-resource-card__image {
+    background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+}
+
+.db-resource-card__image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+}
+
+/* Fallback text if image breaks */
+.db-resource-card__image::before {
+    content: 'DOCUMENT';
+    color: rgba(0, 0, 0, 0.1);
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 0;
+}
+.dark .db-resource-card__image::before {
+    color: rgba(255, 255, 255, 0.05);
+}
+
+/* 4. Card Structure Polish */
+.db-resource-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-radius: 24px !important;
+    padding: 1.5rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.dark .db-resource-card {
+    background: #111827 !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2) !important;
+}
+
+.db-resource-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark .db-resource-card:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 5. Button Polish */
+.db-resource-card__download-btn {
+    background: #f8fafc !important;
+    color: var(--text-primary) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-radius: 12px !important;
+    padding: 1rem 1.5rem !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    margin-top: 1.5rem !important;
+    text-decoration: none !important;
+}
+
+.dark .db-resource-card__download-btn {
+    background: rgba(255, 255, 255, 0.03) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.db-resource-card__download-btn:hover {
+    background: var(--color-primary) !important;
+    color: #ffffff !important;
+    border-color: var(--color-primary) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(238, 108, 77, 0.25) !important;
+}
+
+/* 6. Typography overrides */
+.db-resource-card__title {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.5rem !important;
+    font-weight: 700 !important;
+}
+
+
+/* ==========================================================================
+   Insights (Blog) Section Fallback Fix
+   ========================================================================== */
+.db-blog-preview__card-image {
+    min-height: 220px !important; /* Force a height so it never collapses */
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important; /* Light placeholder */
+    display: block !important;
+    position: relative !important;
+}
+
+.dark .db-blog-preview__card-image {
+    background: linear-gradient(135deg, #1e293b, #0f172a) !important; /* Dark placeholder */
+}
+
+/* Give it a subtle watermark in case image completely fails */
+.db-blog-preview__card-image::after {
+    content: 'INSIGHT';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(0, 0, 0, 0.1);
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    z-index: 0;
+}
+
+.dark .db-blog-preview__card-image::after {
+    color: rgba(255, 255, 255, 0.05);
+}
+
+.db-blog-preview__card-image img {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
