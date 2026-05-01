@@ -1937,7 +1937,7 @@ body::after {
 	transition: background-color var(--transition-slow);
 }
 
-.db-hero-grid {
+.db-hero__grid {
 	position: absolute;
 	inset: 0;
 	z-index: 0;
@@ -1948,7 +1948,7 @@ body::after {
 	mask-image: radial-gradient(ellipse at center, black, transparent 80%);
 }
 
-.db-hero-orbs {
+.db-hero__orbs {
 	position: absolute;
 	inset: 0;
 	z-index: 0;
@@ -1956,14 +1956,14 @@ body::after {
 	pointer-events: none;
 }
 
-.db-hero-orb {
+.db-hero__orb {
 	position: absolute;
 	border-radius: 50%;
 	filter: blur(120px);
 	opacity: 0.15;
 }
 
-.db-hero-orb--primary {
+.db-hero__orb--primary {
 	top: -100px;
 	right: -100px;
 	width: 600px;
@@ -1972,7 +1972,7 @@ body::after {
 	animation: pulseOrb 12s ease-in-out infinite;
 }
 
-.db-hero-orb--secondary {
+.db-hero__orb--secondary {
 	bottom: -100px;
 	left: -100px;
 	width: 500px;
@@ -1981,7 +1981,7 @@ body::after {
 	animation: pulseOrb2 18s ease-in-out infinite;
 }
 
-.db-hero-content {
+.db-hero__content {
 	max-width: var(--max-width);
 	margin: 0 auto;
 	padding: 0 1.5rem;
@@ -1990,19 +1990,19 @@ body::after {
 	width: 100%;
 }
 
-.db-hero-grid-layout {
+.db-hero__grid-layout {
 	display: grid;
 	gap: 60px;
 	align-items: center;
 }
 
 @media (min-width: 1024px) {
-	.db-hero-grid-layout {
+	.db-hero__grid-layout {
 		grid-template-columns: 1.1fr 0.9fr;
 	}
 }
 
-.db-hero-text {
+.db-hero__text {
 	opacity: 0;
 	animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

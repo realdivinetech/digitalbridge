@@ -12,43 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Loaded via elementor/loaded hook — Elementor is guaranteed active.
 
-class DBCORE_Elementor_Widgets {
+// Main registration class moved to bottom to ensure all widget classes are parsed first.
 
-	private static $instance = null;
-
-	public static function get_instance() {
-		if ( ! self::$instance ) {
-			self::$instance = new self();
-		}
-		return self::$instance;
-	}
-
-	public function __construct() {
-		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
-		add_action( 'elementor/elements/categories_registered', array( $this, 'register_categories' ) );
-	}
-
-	public function register_categories( $elements_manager ) {
-		$elements_manager->add_category(
-			'digitalbridge',
-			array(
-				'title' => __( 'DigitalBridge Sections', 'digitalbridge-core' ),
-				'icon'  => 'fa fa-plug',
-			)
-		);
-	}
-
-	public function register_widgets( $widgets_manager ) {
-		$widgets_manager->register( new DBCORE_Widget_About() );
-		$widgets_manager->register( new DBCORE_Widget_Case_Studies() );
-		$widgets_manager->register( new DBCORE_Widget_Ecosystem() );
-		$widgets_manager->register( new DBCORE_Widget_Hero() );
-		$widgets_manager->register( new DBCORE_Widget_Process() );
-		$widgets_manager->register( new DBCORE_Widget_Services() );
-		$widgets_manager->register( new DBCORE_Widget_Stats() );
-		$widgets_manager->register( new DBCORE_Widget_Testimonials() );
-	}
-}
 
 class DBCORE_Widget_About extends \Elementor\Widget_Base {
 	public function get_name() { return 'db-about'; }
@@ -458,3 +423,42 @@ class DBCORE_Widget_Testimonials extends \Elementor\Widget_Base {
 	}
 }
 
+
+class DBCORE_Elementor_Widgets {
+
+	private static $instance = null;
+
+	public static function get_instance() {
+		if ( ! self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	public function __construct() {
+		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
+		add_action( 'elementor/elements/categories_registered', array( $this, 'register_categories' ) );
+	}
+
+	public function register_categories( $elements_manager ) {
+		$elements_manager->add_category(
+			'digitalbridge',
+			array(
+				'title' => __( 'DigitalBridge Sections', 'digitalbridge-core' ),
+				'icon'  => 'fa fa-plug',
+			)
+		);
+	}
+
+	public function register_widgets( $widgets_manager ) {
+		// Bulletproof instantiation
+		if ( class_exists( 'DBCORE_Widget_About' ) ) { $widgets_manager->register( new DBCORE_Widget_About() ); }
+		if ( class_exists( 'DBCORE_Widget_Case_Studies' ) ) { $widgets_manager->register( new DBCORE_Widget_Case_Studies() ); }
+		if ( class_exists( 'DBCORE_Widget_Ecosystem' ) ) { $widgets_manager->register( new DBCORE_Widget_Ecosystem() ); }
+		if ( class_exists( 'DBCORE_Widget_Hero' ) ) { $widgets_manager->register( new DBCORE_Widget_Hero() ); }
+		if ( class_exists( 'DBCORE_Widget_Process' ) ) { $widgets_manager->register( new DBCORE_Widget_Process() ); }
+		if ( class_exists( 'DBCORE_Widget_Services' ) ) { $widgets_manager->register( new DBCORE_Widget_Services() ); }
+		if ( class_exists( 'DBCORE_Widget_Stats' ) ) { $widgets_manager->register( new DBCORE_Widget_Stats() ); }
+		if ( class_exists( 'DBCORE_Widget_Testimonials' ) ) { $widgets_manager->register( new DBCORE_Widget_Testimonials() ); }
+	}
+}

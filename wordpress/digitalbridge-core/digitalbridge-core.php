@@ -36,12 +36,26 @@ require_once DBCORE_DIR . 'includes/class-meta-boxes.php';
    Elementor Integration
    ============================================================ */
 function dbcore_init_elementor() {
+	if ( ! did_action( 'elementor/loaded' ) && ! class_exists( '\Elementor\Plugin' ) ) {
+		return;
+	}
 	require_once DBCORE_DIR . 'includes/class-elementor-widgets.php';
 	require_once DBCORE_DIR . 'includes/class-elementor-image-fields.php';
-	DBCORE_Elementor_Widgets::get_instance();
-	DBCORE_Elementor_Image_Fields::get_instance();
+	
+	if ( class_exists( 'DBCORE_Elementor_Widgets' ) ) {
+		DBCORE_Elementor_Widgets::get_instance();
+	}
+	if ( class_exists( 'DBCORE_Elementor_Image_Fields' ) ) {
+		DBCORE_Elementor_Image_Fields::get_instance();
+	}
 }
-add_action( 'elementor/loaded', 'dbcore_init_elementor' );
+
+// If Elementor is already loaded, init now. Otherwise, wait for it.
+if ( did_action( 'elementor/loaded' ) ) {
+	dbcore_init_elementor();
+} else {
+	add_action( 'elementor/loaded', 'dbcore_init_elementor' );
+}
 
 /* ============================================================
    Admin Dashboard (New Unified Menu)

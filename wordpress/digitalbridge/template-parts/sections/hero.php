@@ -29,7 +29,7 @@ $side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
 		<div class="db-hero__orb db-hero__orb--secondary"></div>
 	</div>
 
-	<div class="db-hero__content">
+	<div class="db-hero__content container">
 		<div class="db-hero__grid-layout">
 			<div class="db-hero__text animate-on-scroll animate-fade-in-up">
 				<div class="db-hero__badge">

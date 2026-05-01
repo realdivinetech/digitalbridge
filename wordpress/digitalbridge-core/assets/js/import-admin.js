@@ -4,18 +4,7 @@
 
     window.dbcoreImportStart = function(btn) {
         var $button = $(btn);
-        var confirmMsg = 'This will import content from the React manifest. Continue?';
-        
-        if (typeof dbcore_import !== 'undefined' && dbcore_import.strings && dbcore_import.strings.confirm) {
-            confirmMsg = dbcore_import.strings.confirm;
-        }
-        
-        if (!confirm(confirmMsg)) {
-            console.log('Import cancelled by user.');
-            return false;
-        }
-        
-        console.log('Import confirmed, starting...');
+        console.log('Starting import...');
         
         $button.prop('disabled', true).html('<span class="dashicons dashicons-update spin"></span> Importing...');
         
