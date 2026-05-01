@@ -16,8 +16,11 @@ $subtitle = isset( $args['subtitle'] ) ? $args['subtitle'] : '';
 ?>
 <div class="db-page-header">
 	<div class="db-page-header__grid"></div>
-	<div class="db-page-header__content">
+	<div class="db-page-header__content container">
 		<div class="db-page-header__inner">
+			<div class="db-page-header__breadcrumbs">
+				<?php digitalbridge_the_breadcrumbs(); ?>
+			</div>
 			<?php if ( $caption ) : ?>
 				<span class="db-page-header__caption caption-mono"><?php echo wp_kses_post( $caption ); ?></span>
 			<?php endif; ?>

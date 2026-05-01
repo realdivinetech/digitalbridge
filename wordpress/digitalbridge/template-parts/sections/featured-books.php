@@ -68,6 +68,31 @@ $default_images = array(
 				wp_reset_postdata();
 				?>
 			</div>
+		<?php else : ?>
+			<div class="db-books__grid">
+				<?php
+				foreach ( $default_images as $idx => $img_url ) :
+					$titles = array( 'Digital Education Futures', 'Modern Publishing Hub', 'Creative Leadership' );
+					$cats = array( 'Research', 'Case Study', 'Innovation' );
+					?>
+					<div class="db-books__card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $idx + 1 ) * 100 ); ?>">
+						<div class="db-books__card-image-wrapper">
+							<img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $titles[$idx] ); ?>" class="db-books__card-image" loading="lazy">
+							<div class="db-books__card-gradient"></div>
+							<div class="db-books__card-badge"><div class="db-books__card-badge-dot"></div></div>
+							<div class="db-books__card-content">
+								<div class="caption-mono !mb-4 opacity-80"><?php echo esc_html( $cats[$idx] ); ?></div>
+								<h3 class="text-3xl font-display font-bold text-white tracking-tighter leading-[0.95] mb-5 group-hover:text-primary transition-colors text-balance"><?php echo esc_html( $titles[$idx] ); ?></h3>
+								<div class="db-books__card-meta">
+									<span class="text-white/40 text-[10px] font-mono tracking-widest uppercase">VOL 01</span>
+									<div class="db-books__card-meta-line"></div>
+									<span class="text-primary font-bold text-[10px] uppercase tracking-[0.2em]">DB-00<?php echo $idx+1; ?></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
 		<?php endif; ?>
 	</div>
 </section>

@@ -8,9 +8,6 @@
 get_header();
 ?>
 <main id="primary" class="site-main" tabindex="-1">
-	<div class="db-container">
-		<?php digitalbridge_the_breadcrumbs(); ?>
-	</div>
 	<?php
 	/* Elementor support */
 	if ( digitalbridge_is_elementor_page() ) {
@@ -89,8 +86,8 @@ get_header();
 				$offices = new WP_Query( array( 'post_type' => 'db_office', 'posts_per_page' => -1, 'post_status' => 'publish' ) );
 				$default_offices = array(
 					array( 'region' => __( 'Global HQ', 'digitalbridge' ), 'city' => __( 'London, UK', 'digitalbridge' ), 'address' => 'Tech City Central, EC1', 'email' => 'hq@digitalbridge.io', 'image' => 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&q=80&w=600' ),
-					array( 'region' => __( 'Regional Hub', 'digitalbridge' ), 'city' => __( 'Lagos, Nigeria', 'digitalbridge' ), 'address' => 'Victoria Island Business District', 'email' => 'west-africa@digitalbridge.io', 'image' => 'https://images.unsplash.com/photo-1542667261-0b3d69968edf?auto=format&fit=crop&q=80&w=600' ),
-					array( 'region' => __( 'Regional Hub', 'digitalbridge' ), 'city' => __( 'Nairobi, Kenya', 'digitalbridge' ), 'address' => 'Upper Hill Tech Towers', 'email' => 'east-africa@digitalbridge.io', 'image' => 'https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?auto=format&fit=crop&q=80&w=600' ),
+					array( 'region' => __( 'Regional Hub', 'digitalbridge' ), 'city' => __( 'Lagos, Nigeria', 'digitalbridge' ), 'address' => 'Victoria Island Business District', 'email' => 'west-africa@digitalbridge.io', 'image' => 'https://images.unsplash.com/photo-1599933310631-52631558914f?auto=format&fit=crop&q=80&w=600' ),
+					array( 'region' => __( 'Regional Hub', 'digitalbridge' ), 'city' => __( 'Nairobi, Kenya', 'digitalbridge' ), 'address' => 'Upper Hill Tech Towers', 'email' => 'east-africa@digitalbridge.io', 'image' => 'https://images.unsplash.com/photo-1629115948551-ee99bb104581?auto=format&fit=crop&q=80&w=600' ),
 				);
 
 				$k = 0;

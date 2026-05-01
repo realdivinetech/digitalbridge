@@ -82,19 +82,19 @@ class DBCORE_Manifest {
 				'title'   => 'Digital Literacy in Modern Education',
 				'content' => 'Exploring how digital literacy transforms traditional learning environments and empowers students.',
 				'category' => 'Education',
-				'image_url' => 'https://images.unsplash.com/photo-1503676266279-6dd1a3dd879?auto=format&fit=crop&q=80&w=800',
+				'image_url' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800',
 			),
 			array(
 				'title'   => 'The Future of Publishing',
 				'content' => 'How innovative publishing models are reshaping content delivery in the digital age.',
 				'category' => 'Publishing',
-				'image_url' => 'https://images.unsplash.com/photo-1456513089-a4b4c3d1d42?auto=format&fit=crop&q=80&w=800',
+				'image_url' => 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&q=80&w=800',
 			),
 			array(
 				'title'   => 'Building Knowledge Hubs',
 				'content' => 'Creating collaborative spaces for knowledge sharing and community-driven learning initiatives.',
 				'category' => 'Innovation',
-				'image_url' => 'https://images.unsplash.com/photo-1552664730-b9c2b03b9ad?auto=format&fit=crop&q=80&w=800',
+				'image_url' => 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800',
 			),
 		);
 	}
@@ -197,7 +197,7 @@ class DBCORE_Manifest {
 					'meta' => array(
 						'_db_case_study_client' => 'Global Sustainability Foundation',
 					),
-					'image_url' => 'https://images.unsplash.com/photo-1497633762265-9a177c809852?auto=format&fit=crop&q=80&w=600',
+					'image_url' => 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=600',
 				),
 				array(
 					'title' => 'Adaptive Learning Engine',
