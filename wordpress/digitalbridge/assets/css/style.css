@@ -186,11 +186,11 @@ textarea:focus-visible {
 	--border-color: rgba(0, 0, 0, 0.05);
 	--glass-bg: rgba(255, 255, 255, 0.7);
 	--glass-border: rgba(255, 255, 255, 0.3);
-	--color-dark: #0f172a; /* Ensure dark color is truly dark for contrast */
+	--color-dark: #0f172a;
 }
 
 /* ==========================================================================
-   3. Body Background (Noise SVG + Scanline) & Scrollbar
+   3. Body Background & Scrollbar
    ========================================================================== */
 
 body {
@@ -198,26 +198,6 @@ body {
 	background-color: var(--bg-body);
 	color: var(--text-primary);
 	transition: background-color var(--transition-slower), color var(--transition-slow);
-	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-	background-size: 100px 100px;
-	background-repeat: repeat;
-	background-attachment: fixed;
-	mix-blend-mode: normal;
-	opacity: 0.99;
-}
-
-body::after {
-	content: "";
-	position: fixed;
-	inset: 0;
-	pointer-events: none;
-	z-index: 100;
-	opacity: 0.01;
-	background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 1) 2px, rgba(0, 0, 0, 1) 4px);
-}
-
-:where(.dark) body::after {
-	opacity: 0.02
 }
 
 ::-webkit-scrollbar {
@@ -257,6 +237,7 @@ body::after {
 .vertical-text {
 	writing-mode: vertical-rl;
 	transform: rotate(180deg);
+}
 }
 
 .perspective-1000 {
@@ -9626,4 +9607,68 @@ html { margin-top: 0 !important; }
     background: var(--color-primary) !important;
     color: white !important;
     border-color: var(--color-primary) !important;
+}
+
+/* ==========================================================================
+   Final Premium Design Polishes
+   ========================================================================== */
+
+/* 1. Floating Header Fix (Removing the white bar) */
+.db-navbar {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.db-navbar__inner {
+    background: transparent !important;
+}
+
+/* 2. Background Cleanup (Removing Gray Noise/Texture) */
+body {
+    background-image: none !important;
+}
+body::after {
+    display: none !important;
+}
+
+/* 3. Edge Padding Fix (Ensuring sections don't touch screen edges) */
+.db-container, 
+.elementor-section.elementor-section-boxed > .elementor-container {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+}
+
+@media (max-width: 768px) {
+    .db-container, 
+    .elementor-section.elementor-section-boxed > .elementor-container {
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+    }
+}
+
+/* 4. Blog/Insights Reading Page Refinement */
+.db-single-post {
+    background: var(--bg-body) !important;
+    padding-bottom: 8rem !important;
+}
+
+.db-single-post__content-wrapper {
+    background: var(--bg-surface) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 48px !important;
+    padding: 3rem !important;
+    box-shadow: var(--shadow-premium) !important;
+}
+
+.dark .db-single-post__content-wrapper {
+    background: rgba(15, 23, 42, 0.8) !important;
+}
+
+/* Ensure sections have a max-width and don't bleed to edges on ultra-wide screens */
+section .db-container {
+    max-width: var(--max-width) !important;
+    margin: 0 auto !important;
 }
