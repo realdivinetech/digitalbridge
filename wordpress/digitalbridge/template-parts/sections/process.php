@@ -15,9 +15,9 @@ $steps = digitalbridge_cached_query( 'process', array(
 	'update_post_term_cache' => false,
 ), 3 * HOUR_IN_SECONDS );
 
-$section_label = get_theme_mod( 'digitalbridge_process_caption', __( 'Our Methodology', 'digitalbridge' ) );
-$section_heading = get_theme_mod( 'digitalbridge_process_heading', __( 'Precision from <br /><span style="color:var(--color-primary);font-style:italic;">Research to Results.</span>', 'digitalbridge' ) );
-$section_desc = get_theme_mod( 'digitalbridge_process_desc', __( 'A systematic multi-stage workflow designed for institutional scaling and pedagogical integrity.', 'digitalbridge' ) );
+$section_label = (isset($args['section_label']) && $args['section_label'] !== '') ? $args['section_label'] : get_theme_mod( 'digitalbridge_process_caption', __( 'Our Methodology', 'digitalbridge' ) );
+$section_heading = (isset($args['section_heading']) && $args['section_heading'] !== '') ? $args['section_heading'] : get_theme_mod( 'digitalbridge_process_heading', __( 'Precision from <br /><span style="color:var(--color-primary);font-style:italic;">Research to Results.</span>', 'digitalbridge' ) );
+$section_desc = (isset($args['section_desc']) && $args['section_desc'] !== '') ? $args['section_desc'] : get_theme_mod( 'digitalbridge_process_desc', __( 'A systematic multi-stage workflow designed for institutional scaling and pedagogical integrity.', 'digitalbridge' ) );
 
 $default_images = array(
 	'https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&q=80&w=800',

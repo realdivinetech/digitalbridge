@@ -5,20 +5,20 @@
  * @package DigitalBridge
  */
 
-$badge_text   = get_theme_mod( 'digitalbridge_hero_badge', __( 'Master Digital Literacies', 'digitalbridge' ) );
-$heading_1    = get_theme_mod( 'digitalbridge_hero_heading_1', __( 'Empowering', 'digitalbridge' ) );
-$highlight    = get_theme_mod( 'digitalbridge_hero_highlight', __( 'Creativity.', 'digitalbridge' ) );
-$heading_2    = get_theme_mod( 'digitalbridge_hero_heading_2', __( 'Bridging Dreams.', 'digitalbridge' ) );
-$description  = get_theme_mod( 'digitalbridge_hero_desc', __( 'Transforming individual potential through modern digital skills, innovative publishing, and the power of collaborative knowledge sharing.', 'digitalbridge' ) );
-$cta_primary  = get_theme_mod( 'digitalbridge_hero_cta_primary', __( 'Start Your Journey', 'digitalbridge' ) );
-$cta_primary_link = get_theme_mod( 'digitalbridge_hero_cta_primary_link', home_url( '/services' ) );
-$cta_secondary = get_theme_mod( 'digitalbridge_hero_cta_secondary', __( 'Our Mission', 'digitalbridge' ) );
-$cta_secondary_link = get_theme_mod( 'digitalbridge_hero_cta_secondary_link', home_url( '/about' ) );
-$hero_image   = get_theme_mod( 'digitalbridge_hero_image', 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200' );
-$hud_text     = get_theme_mod( 'digitalbridge_hero_hud_text', __( 'Bridging traditional education with digital transformation paradigms.', 'digitalbridge' ) );
-$creators_count = get_theme_mod( 'digitalbridge_hero_creators', __( '2.5k+ Creators', 'digitalbridge' ) );
-$orbital_value = get_theme_mod( 'digitalbridge_hero_orbital_value', '100%' );
-$orbital_label = get_theme_mod( 'digitalbridge_hero_orbital_label', __( 'EMPOWERMENT', 'digitalbridge' ) );
+$badge_text   = (isset($args['badge_text']) && $args['badge_text'] !== '') ? $args['badge_text'] : get_theme_mod( 'digitalbridge_hero_badge', __( 'Master Digital Literacies', 'digitalbridge' ) );
+$heading_1    = (isset($args['heading_1']) && $args['heading_1'] !== '') ? $args['heading_1'] : get_theme_mod( 'digitalbridge_hero_heading_1', __( 'Empowering', 'digitalbridge' ) );
+$highlight    = (isset($args['highlight']) && $args['highlight'] !== '') ? $args['highlight'] : get_theme_mod( 'digitalbridge_hero_highlight', __( 'Creativity.', 'digitalbridge' ) );
+$heading_2    = (isset($args['heading_2']) && $args['heading_2'] !== '') ? $args['heading_2'] : get_theme_mod( 'digitalbridge_hero_heading_2', __( 'Bridging Dreams.', 'digitalbridge' ) );
+$description  = (isset($args['description']) && $args['description'] !== '') ? $args['description'] : get_theme_mod( 'digitalbridge_hero_desc', __( 'Transforming individual potential through modern digital skills, innovative publishing, and the power of collaborative knowledge sharing.', 'digitalbridge' ) );
+$cta_primary  = (isset($args['cta_primary']) && $args['cta_primary'] !== '') ? $args['cta_primary'] : get_theme_mod( 'digitalbridge_hero_cta_primary', __( 'Start Your Journey', 'digitalbridge' ) );
+$cta_primary_link = (isset($args['cta_primary_link']) && $args['cta_primary_link'] !== '') ? $args['cta_primary_link'] : get_theme_mod( 'digitalbridge_hero_cta_primary_link', home_url( '/services' ) );
+$cta_secondary = (isset($args['cta_secondary']) && $args['cta_secondary'] !== '') ? $args['cta_secondary'] : get_theme_mod( 'digitalbridge_hero_cta_secondary', __( 'Our Mission', 'digitalbridge' ) );
+$cta_secondary_link = (isset($args['cta_secondary_link']) && $args['cta_secondary_link'] !== '') ? $args['cta_secondary_link'] : get_theme_mod( 'digitalbridge_hero_cta_secondary_link', home_url( '/about' ) );
+$hero_image   = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : get_theme_mod( 'digitalbridge_hero_image', 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200' );
+$hud_text     = (isset($args['hud_text']) && $args['hud_text'] !== '') ? $args['hud_text'] : get_theme_mod( 'digitalbridge_hero_hud_text', __( 'Bridging traditional education with digital transformation paradigms.', 'digitalbridge' ) );
+$creators_count = (isset($args['creators_count']) && $args['creators_count'] !== '') ? $args['creators_count'] : get_theme_mod( 'digitalbridge_hero_creators', __( '2.5k+ Creators', 'digitalbridge' ) );
+$orbital_value = (isset($args['orbital_value']) && $args['orbital_value'] !== '') ? $args['orbital_value'] : get_theme_mod( 'digitalbridge_hero_orbital_value', '100%' );
+$orbital_label = (isset($args['orbital_label']) && $args['orbital_label'] !== '') ? $args['orbital_label'] : get_theme_mod( 'digitalbridge_hero_orbital_label', __( 'EMPOWERMENT', 'digitalbridge' ) );
 
 $side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
 ?>

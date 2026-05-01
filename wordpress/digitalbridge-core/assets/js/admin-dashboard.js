@@ -47,15 +47,26 @@
 			
 			if(panel && panel !== 'dashboard'){
 				e.preventDefault();
-				loadPanel(panel);
+				loadPanel(panel, true);
 			}
 		});
+	}
+
+	/* Check URL for panel on load */
+	function checkUrlPanel() {
+		var urlParams = new URLSearchParams(window.location.search);
+		var panel = urlParams.get('panel');
+		if (panel && panel !== 'dashboard') {
+			loadPanel(panel, false);
+			$('.dbcore-nav-item').removeClass('active');
+			$('.dbcore-nav-item[data-panel="' + panel + '"]').addClass('active');
+		}
 	}
 
 	/* ============================================================
 	   AJAX Panel Loading
 	   ============================================================ */
-	function loadPanel(panel){
+	function loadPanel(panel, pushState){
 		var $main = $('.dbcore-admin__main');
 		
 		$main.css('opacity', '0.5');
@@ -71,6 +82,16 @@
 			success: function(response){
 				if(response.success && response.data.html){
 					$main.html(response.data.html).css('opacity', '1');
+					
+					if (pushState) {
+						var newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?page=digitalbridge&panel=' + panel;
+						window.history.pushState({path:newUrl},'',newUrl);
+					}
+
+					// Re-trigger animations if any
+					if (window.dbAnimations && typeof window.dbAnimations.init === 'function') {
+						window.dbAnimations.init();
+					}
 				}
 			},
 			error: function(){
@@ -163,5 +184,6 @@
 		initForms();
 		initQuickActions();
 		initPerformanceScan();
+		checkUrlPanel();
 	});
 })(jQuery);

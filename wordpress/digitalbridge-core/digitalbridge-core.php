@@ -32,8 +32,16 @@ require_once DBCORE_DIR . 'includes/class-shortcodes.php';
 require_once DBCORE_DIR . 'includes/class-ajax-handlers.php';
 require_once DBCORE_DIR . 'includes/class-rest-api.php';
 require_once DBCORE_DIR . 'includes/class-meta-boxes.php';
-require_once DBCORE_DIR . 'includes/class-elementor-widgets.php';
-require_once DBCORE_DIR . 'includes/class-elementor-image-fields.php';
+/* ============================================================
+   Elementor Integration
+   ============================================================ */
+function dbcore_init_elementor() {
+	require_once DBCORE_DIR . 'includes/class-elementor-widgets.php';
+	require_once DBCORE_DIR . 'includes/class-elementor-image-fields.php';
+	DBCORE_Elementor_Widgets::get_instance();
+	DBCORE_Elementor_Image_Fields::get_instance();
+}
+add_action( 'elementor/loaded', 'dbcore_init_elementor' );
 
 /* ============================================================
    Admin Dashboard (New Unified Menu)
@@ -76,16 +84,18 @@ function dbcore_init() {
 	DBCORE_Post_Types::register_all();
 	DBCORE_Taxonomies::register_all();
 	DBCORE_Shortcodes::register_all();
-	DBCORE_Ajax_Handlers::register_all();
 	DBCORE_REST_API::register_all();
-	DBCORE_Meta_Boxes::init();
-
-	/* Admin Dashboard - Unified menu */
-	DBCORE_Admin_Dashboard::init();
 
 	load_plugin_textdomain( 'digitalbridge-core', false, dirname( DBCORE_BASENAME ) . '/languages' );
 }
 add_action( 'init', 'dbcore_init' );
+
+/* Admin-only initialization — don't load on frontend */
+if ( is_admin() ) {
+	DBCORE_Admin_Dashboard::init();
+	DBCORE_Meta_Boxes::init();
+	DBCORE_Ajax_Handlers::register_all();
+}
 
 /* ============================================================
    Enqueue admin styles

@@ -113,11 +113,14 @@ class DBCORE_Admin_Dashboard {
 			true
 		);
 
+		$import_js_path = defined( 'DBCORE_DIR' ) && file_exists( DBCORE_DIR . 'assets/js/import-admin.js' )
+			? filemtime( DBCORE_DIR . 'assets/js/import-admin.js' )
+			: DBCORE_VERSION;
 		wp_enqueue_script(
 			'dbcore-import-admin',
 			DBCORE_URL . 'assets/js/import-admin.js',
-			array( 'jquery' ),
-			DBCORE_VERSION,
+			array( 'jquery', 'dbcore-admin-dashboard' ),
+			$import_js_path,
 			true
 		);
 
@@ -557,7 +560,7 @@ class DBCORE_Admin_Dashboard {
 					<p class="dbcore-panel__desc" style="margin-bottom:0;"><?php esc_html_e( 'Import pages, posts, custom post types, media, and settings from the React manifest.', 'digitalbridge-core' ); ?></p>
 				</div>
 				<div class="dbcore-import-header__actions">
-					<button type="button" id="dbcore-import-btn" class="button button-primary button-hero">
+					<button type="button" id="dbcore-import-btn" class="button button-primary button-hero" onclick="return dbcoreImportStart(this)">
 						<span class="dashicons dashicons-upload" style="margin-top:3px;"></span>
 						<?php esc_html_e( 'Start Import', 'digitalbridge-core' ); ?>
 					</button>
@@ -967,96 +970,116 @@ class DBCORE_Admin_Dashboard {
 	   ============================================================ */
 	public static function ajax_run_import() {
 		try {
-			check_ajax_referer( 'dbcore_import_nonce', 'nonce' );
+			// Verify nonce first — if this fails, WP sends a -1 response
+			if ( ! check_ajax_referer( 'dbcore_import_nonce', 'nonce', false ) ) {
+				wp_send_json_error( array( 'message' => __( 'Security check failed. Please reload the page and try again.', 'digitalbridge-core' ) ) );
+				return;
+			}
 
 			if ( ! current_user_can( 'manage_options' ) ) {
 				wp_send_json_error( array( 'message' => __( 'Permission denied.', 'digitalbridge-core' ) ) );
+				return;
 			}
 
-			$steps = isset( $_POST['steps'] ) ? array_map( 'sanitize_text_field', (array) $_POST['steps'] ) : array();
+			// Sanitize and validate steps
+			$steps = isset( $_POST['steps'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['steps'] ) ) : array();
+			$allowed_steps = array( 'media', 'styles', 'pages', 'cpt', 'sample_content', 'menus' );
+			$steps = array_values( array_intersect( $steps, $allowed_steps ) );
 
 			if ( empty( $steps ) ) {
-				wp_send_json_error( array( 'message' => __( 'No import steps specified.', 'digitalbridge-core' ) ) );
+				wp_send_json_error( array( 'message' => __( 'No valid import steps specified.', 'digitalbridge-core' ) ) );
+				return;
 			}
 
+			// Verify manifest is available
 			$manifest = DBCORE_Content_Importer::get_manifest();
 			if ( empty( $manifest ) ) {
-				wp_send_json_error( array( 'message' => __( 'No valid manifest found.', 'digitalbridge-core' ) ) );
+				wp_send_json_error( array( 'message' => __( 'No valid manifest found. Make sure the DigitalBridge Core plugin is properly installed.', 'digitalbridge-core' ) ) );
+				return;
 			}
 
 			$requested_steps = $steps;
-			$step_results = array();
-			$import_args = array(
-				'offset' => isset( $_POST['offset'] ) ? (int) $_POST['offset'] : 0,
-				'limit'  => isset( $_POST['limit'] ) ? (int) $_POST['limit'] : 0,
+			$step_results    = array();
+			$import_args     = array(
+				'offset' => isset( $_POST['offset'] ) ? absint( $_POST['offset'] ) : 0,
+				'limit'  => isset( $_POST['limit'] ) ? absint( $_POST['limit'] ) : 0,
 			);
+
+			$aggregated_logs = array();
+			$total_success   = 0;
+			$total_info      = 0;
+			$total_warning   = 0;
+			$total_error     = 0;
+			$total_time      = 0;
+			$any_error       = false;
 
 			foreach ( $steps as $step ) {
 				$single_importer = new DBCORE_Content_Importer();
-				$result = $single_importer->run( array( $step ), $import_args );
+				$result          = $single_importer->run( array( $step ), $import_args );
 
-				$step_results[ $step ] = array(
-					'success' => $result['success'],
-					'logs'    => isset( $result['logs'] ) ? $result['logs'] : array(),
-					'summary' => isset( $result['summary'] ) ? $result['summary'] : array(),
+				$step_logs    = isset( $result['logs'] ) ? $result['logs'] : array();
+				$step_summary = isset( $result['summary'] ) ? $result['summary'] : array();
+				$step_success = isset( $result['success'] ) ? (bool) $result['success'] : false;
+
+				// If no logs came back at all, add a fallback info log so the UI isn't blank
+				if ( empty( $step_logs ) ) {
+					$step_logs[] = array(
+						'type'    => $step_success ? 'success' : 'warning',
+						'message' => sprintf( 'Step %s completed %s.', $step, $step_success ? 'successfully' : 'with issues' ),
+					);
+				}
+
+				$step_data = array(
+					'success' => $step_success,
+					'logs'    => $step_logs,
+					'summary' => $step_summary,
 				);
 
-				if ( isset( $result['extra'] ) && isset( $result['extra']['has_more'] ) && $result['extra']['has_more'] ) {
-					$step_results[ $step ]['has_more'] = true;
-					$step_results[ $step ]['total']    = isset( $result['extra']['total'] ) ? $result['extra']['total'] : 0;
+				if ( isset( $result['extra'] ) && ! empty( $result['extra']['has_more'] ) ) {
+					$step_data['has_more'] = true;
+					$step_data['total']    = isset( $result['extra']['total'] ) ? (int) $result['extra']['total'] : 0;
 				}
 
-				if ( ! $result['success'] ) {
-					DBCORE_Import_Logger::warning( sprintf( 'Step "%s" completed with errors.', $step ) );
+				$step_results[ $step ] = $step_data;
+
+				// Aggregate logs and counts
+				foreach ( $step_logs as $log ) {
+					$aggregated_logs[] = $log;
+					switch ( isset( $log['type'] ) ? $log['type'] : '' ) {
+						case 'success': $total_success++; break;
+						case 'info':    $total_info++; break;
+						case 'warning': $total_warning++; break;
+						case 'error':   $total_error++; $any_error = true; break;
+					}
+				}
+
+				if ( ! empty( $step_summary['total_time'] ) ) {
+					$total_time += (float) $step_summary['total_time'];
 				}
 			}
 
-		$aggregated_logs = array();
-		$total_success = 0;
-		$total_info = 0;
-		$total_warning = 0;
-		$total_error = 0;
-		$any_error = false;
+			$completed_count = count( array_filter( $step_results, function( $r ) { return $r['success']; } ) );
+			$all_success     = ! $any_error && ( $completed_count === count( $requested_steps ) );
 
-		foreach ( $step_results as $step_name => $step_data ) {
-			foreach ( $step_data['logs'] as $log ) {
-				$aggregated_logs[] = $log;
-				switch ( $log['type'] ) {
-					case 'success': $total_success++; break;
-					case 'info':    $total_info++; break;
-					case 'warning': $total_warning++; break;
-					case 'error':   $total_error++; $any_error = true; break;
-				}
-			}
-		}
+			wp_send_json_success( array(
+				'success' => $all_success,
+				'logs'    => $aggregated_logs,
+				'summary' => array(
+					'success'     => $total_success,
+					'info'        => $total_info,
+					'warning'     => $total_warning,
+					'error'       => $total_error,
+					'total_time'  => round( $total_time, 2 ),
+					'steps_ok'    => $completed_count,
+					'steps_total' => count( $requested_steps ),
+				),
+				'steps'   => $step_results,
+			) );
 
-		$completed_count = count( array_filter( $step_results, function( $r ) { return $r['success']; } ) );
-		$all_success = $completed_count === count( $requested_steps );
-
-		$total_time = 0;
-		foreach ( $step_results as $step_data ) {
-			if ( ! empty( $step_data['summary']['total_time'] ) ) {
-				$total_time += $step_data['summary']['total_time'];
-			}
-		}
-
-		wp_send_json_success( array(
-			'success'   => $all_success,
-			'logs'      => $aggregated_logs,
-			'summary'   => array(
-				'success'    => $total_success,
-				'info'       => $total_info,
-				'warning'    => $total_warning,
-				'error'      => $total_error,
-				'total_time' => round( $total_time, 2 ),
-				'steps_ok'   => $completed_count,
-				'steps_total' => count( $requested_steps ),
-			),
-			'steps'     => $step_results,
-		) );
-		} catch ( Exception $e ) {
-			error_log( 'DBCORE Import Exception: ' . $e->getMessage() );
-			wp_send_json_error( array( 'message' => 'Import error: ' . $e->getMessage() ) );
+		} catch ( Throwable $e ) {
+			// Catch both Exception and Error (PHP 7+)
+			error_log( 'DBCORE Import Fatal: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
+			wp_send_json_error( array( 'message' => 'Import failed: ' . $e->getMessage() ) );
 		}
 	}
 }

@@ -15,7 +15,7 @@ $stats = digitalbridge_cached_query( 'stats', array(
 	'update_post_term_cache' => false,
 ), 3 * HOUR_IN_SECONDS );
 
-$footer_text = get_theme_mod( 'digitalbridge_stats_footer', __( 'Empowering individuals and institutions within the <span style="color:#fff;">Afrinoverse Ecosystem.</span>', 'digitalbridge' ) );
+$footer_text = (isset($args['footer_text']) && $args['footer_text'] !== '') ? $args['footer_text'] : get_theme_mod( 'digitalbridge_stats_footer', __( 'Empowering individuals and institutions within the <span style="color:#fff;">Afrinoverse Ecosystem.</span>', 'digitalbridge' ) );
 
 $default_icons = array( 'book', 'landmark', 'globe', 'zap' );
 $default_values = array( 120, 85, 10, 99 );

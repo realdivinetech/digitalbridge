@@ -25,9 +25,9 @@ if ( empty( $services ) ) {
 	) );
 }
 
-$section_caption = get_theme_mod( 'digitalbridge_services_caption', __( 'Strategic Core', 'digitalbridge' ) );
-$section_heading = get_theme_mod( 'digitalbridge_services_heading', __( 'Empowering Minds <span style="color:var(--color-primary);font-style:italic;">Through Systemic Innovation.</span>', 'digitalbridge' ) );
-$section_tagline = get_theme_mod( 'digitalbridge_services_tagline', __( 'DigitalBridge infrastructure enables high-fidelity educational media distribution at scale.', 'digitalbridge' ) );
+$section_caption = (isset($args['section_caption']) && $args['section_caption'] !== '') ? $args['section_caption'] : get_theme_mod( 'digitalbridge_services_caption', __( 'Strategic Core', 'digitalbridge' ) );
+$section_heading = (isset($args['section_heading']) && $args['section_heading'] !== '') ? $args['section_heading'] : get_theme_mod( 'digitalbridge_services_heading', __( 'Empowering Minds <span style="color:var(--color-primary);font-style:italic;">Through Systemic Innovation.</span>', 'digitalbridge' ) );
+$section_tagline = (isset($args['section_tagline']) && $args['section_tagline'] !== '') ? $args['section_tagline'] : get_theme_mod( 'digitalbridge_services_tagline', __( 'DigitalBridge infrastructure enables high-fidelity educational media distribution at scale.', 'digitalbridge' ) );
 
 $module_labels = array( '01', '02', '03', '04', '05', '06' );
 $default_images = array(

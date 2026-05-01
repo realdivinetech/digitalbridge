@@ -6,15 +6,16 @@
  */
 
 global $wp;
-$has_primary_menu = has_nav_menu( 'primary' );
+$menu_locations = get_nav_menu_locations();
+$has_primary_menu = isset( $menu_locations['primary'] ) && ! empty( wp_get_nav_menu_items( $menu_locations['primary'] ) );
 $current_path = isset( $wp->request ) ? trailingslashit( home_url( $wp->request ) ) : trailingslashit( home_url() );
 ?>
 <nav class="db-navbar" aria-label="<?php echo esc_attr__( 'Main navigation', 'digitalbridge' ); ?>">
-	<div class="db-navbar__container">
-		<div class="db-navbar__inner">
+	<div class="db-navbar__inner">
+		<div class="db-navbar__container">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-navbar__brand" aria-label="<?php echo esc_attr__( 'DigitalBridge Home', 'digitalbridge' ); ?>">
 				<div class="db-navbar__logo">DB</div>
-				<span class="db-navbar__title"><?php echo esc_html( get_bloginfo( 'name' ) ); ?> <span><?php echo esc_html( get_theme_mod( 'digitalbridge_brand_suffix', 'Bridge' ) ); ?></span></span>
+				<span class="db-navbar__title">Digital <span>Bridge</span></span>
 			</a>
 
 			<div class="db-navbar__desktop">

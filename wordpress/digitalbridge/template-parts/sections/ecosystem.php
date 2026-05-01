@@ -5,11 +5,11 @@
  * @package DigitalBridge
  */
 
-$label = get_theme_mod( 'digitalbridge_ecosystem_label', __( 'Part of Afrinoverse', 'digitalbridge' ) );
-$heading = get_theme_mod( 'digitalbridge_ecosystem_heading', __( 'The Ecosystem of <span style="color:var(--color-primary);">Impact.</span>', 'digitalbridge' ) );
-$desc = get_theme_mod( 'digitalbridge_ecosystem_desc', __( 'DigitalBridge operates as a cornerstone of the Afrinoverse Ecosystem. We leverage a parent network of digital logistics, infrastructure, and financial technology to ensure that educational resources are not just created, but delivered to those who need them most.', 'digitalbridge' ) );
+$label = (isset($args['label']) && $args['label'] !== '') ? $args['label'] : get_theme_mod( 'digitalbridge_ecosystem_label', __( 'Part of Afrinoverse', 'digitalbridge' ) );
+$heading = (isset($args['heading']) && $args['heading'] !== '') ? $args['heading'] : get_theme_mod( 'digitalbridge_ecosystem_heading', __( 'The Ecosystem of <span style="color:var(--color-primary);">Impact.</span>', 'digitalbridge' ) );
+$desc = (isset($args['desc']) && $args['desc'] !== '') ? $args['desc'] : get_theme_mod( 'digitalbridge_ecosystem_desc', __( 'DigitalBridge operates as a cornerstone of the Afrinoverse Ecosystem. We leverage a parent network of digital logistics, infrastructure, and financial technology to ensure that educational resources are not just created, but delivered to those who need them most.', 'digitalbridge' ) );
 
-$features_raw = get_theme_mod( 'digitalbridge_ecosystem_features', "Unified Logistics\nDigital Reach\nFintech Integration\nCultural Integrity" );
+$features_raw = (isset($args['features_raw']) && $args['features_raw'] !== '') ? $args['features_raw'] : get_theme_mod( 'digitalbridge_ecosystem_features', "Unified Logistics\nDigital Reach\nFintech Integration\nCultural Integrity" );
 $features = array_filter( array_map( 'trim', explode( "\n", $features_raw ) ) );
 ?>
 <section class="db-ecosystem">

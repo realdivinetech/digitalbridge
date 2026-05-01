@@ -15,9 +15,9 @@ $testimonials = digitalbridge_cached_query( 'testimonials', array(
 	'update_post_term_cache' => false,
 ), 2 * HOUR_IN_SECONDS );
 
-$section_label = get_theme_mod( 'digitalbridge_testimonials_label', __( 'Institutional Trust', 'digitalbridge' ) );
-$section_title = get_theme_mod( 'digitalbridge_testimonials_title', __( 'Voices of <span style="color:var(--color-primary);font-style:italic;">Innovation.</span>', 'digitalbridge' ) );
-$section_subtitle = get_theme_mod( 'digitalbridge_testimonials_subtitle', __( 'Trusted by leading secondary and tertiary institutions to architect the digital future of literacy.', 'digitalbridge' ) );
+$section_label = (isset($args['section_label']) && $args['section_label'] !== '') ? $args['section_label'] : get_theme_mod( 'digitalbridge_testimonials_label', __( 'Institutional Trust', 'digitalbridge' ) );
+$section_title = (isset($args['section_title']) && $args['section_title'] !== '') ? $args['section_title'] : get_theme_mod( 'digitalbridge_testimonials_title', __( 'Voices of <span style="color:var(--color-primary);font-style:italic;">Innovation.</span>', 'digitalbridge' ) );
+$section_subtitle = (isset($args['section_subtitle']) && $args['section_subtitle'] !== '') ? $args['section_subtitle'] : get_theme_mod( 'digitalbridge_testimonials_subtitle', __( 'Trusted by leading secondary and tertiary institutions to architect the digital future of literacy.', 'digitalbridge' ) );
 
 $default_testimonials = array(
 	array(

@@ -13,9 +13,9 @@ $projects = digitalbridge_cached_query( 'case_studies', array(
 	'update_post_term_cache' => false,
 ), 2 * HOUR_IN_SECONDS );
 
-$section_label = get_theme_mod( 'digitalbridge_projects_caption', __( 'Case Studies', 'digitalbridge' ) );
-$section_heading = get_theme_mod( 'digitalbridge_projects_heading', __( 'Proven Results in <span style="color:var(--color-primary);">Publishing.</span>', 'digitalbridge' ) );
-$view_all = get_theme_mod( 'digitalbridge_projects_link', __( 'View All Solutions', 'digitalbridge' ) );
+$section_label = (isset($args['section_label']) && $args['section_label'] !== '') ? $args['section_label'] : get_theme_mod( 'digitalbridge_projects_caption', __( 'Case Studies', 'digitalbridge' ) );
+$section_heading = (isset($args['section_heading']) && $args['section_heading'] !== '') ? $args['section_heading'] : get_theme_mod( 'digitalbridge_projects_heading', __( 'Proven Results in <span style="color:var(--color-primary);">Publishing.</span>', 'digitalbridge' ) );
+$view_all = (isset($args['view_all']) && $args['view_all'] !== '') ? $args['view_all'] : get_theme_mod( 'digitalbridge_projects_link', __( 'View All Solutions', 'digitalbridge' ) );
 
 $default_images = array(
 	'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=600',

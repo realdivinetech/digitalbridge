@@ -23,6 +23,7 @@ get_header();
 		) );
 		get_template_part( 'template-parts/sections/about' );
 	}
+	?>
 
 	<section class="db-philosophy">
 		<div class="db-container">

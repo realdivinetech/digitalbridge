@@ -451,15 +451,10 @@ function digitalbridge_generate_custom_css() {
    ============================================================ */
 function digitalbridge_add_image_sizes() {
 	add_image_size( 'db-hero', 1920, 1080, true );
-	add_image_size( 'db-hero-mobile', 768, 1024, true );
 	add_image_size( 'db-card', 600, 400, true );
-	add_image_size( 'db-book', 600, 750, true );
 	add_image_size( 'db-team', 400, 533, true );
 	add_image_size( 'db-featured', 1200, 675, true );
 	add_image_size( 'db-thumb', 200, 200, true );
-	add_image_size( 'db-full-width', 1920, 0, false );
-	add_image_size( 'db-large', 1200, 900, true );
-	add_image_size( 'db-medium', 800, 600, true );
 	add_image_size( 'db-square', 600, 600, true );
 }
 add_action( 'after_setup_theme', 'digitalbridge_add_image_sizes' );
