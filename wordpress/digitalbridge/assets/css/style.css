@@ -9672,3 +9672,77 @@ section .db-container {
     max-width: var(--max-width) !important;
     margin: 0 auto !important;
 }
+
+/* ==========================================================================
+   Final Premium Design Polishes - V2 (Fixed Header Flush)
+   ========================================================================== */
+
+/* 1. Complete Header Flush & Transparency */
+.db-navbar {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-top: 2rem !important;
+}
+
+.db-navbar__inner {
+    background: transparent !important;
+}
+
+.db-navbar__container {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dark .db-navbar__container {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 2. Remove any top pushing from content (FLUSH) */
+#page, #content, .site-content {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+body {
+    background-image: none !important;
+}
+
+/* 3. Edge Padding Fix */
+.db-container, 
+.elementor-section.elementor-section-boxed > .elementor-container {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+}
+
+/* 4. Blog/Insights Reading Page Refinement */
+.db-single-post {
+    background: var(--bg-body) !important;
+    padding-bottom: 8rem !important;
+}
+
+.db-single-post__content-wrapper {
+    background: var(--bg-surface) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 48px !important;
+    padding: 3rem !important;
+    box-shadow: var(--shadow-premium) !important;
+}
+
+.dark .db-single-post__content-wrapper {
+    background: rgba(15, 23, 42, 0.8) !important;
+}
+
+/* Ensure Hero section starts exactly at the top */
+.db-hero {
+    margin-top: 0 !important;
+    padding-top: 180px !important;
+}
