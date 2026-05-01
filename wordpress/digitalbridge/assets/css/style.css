@@ -10014,3 +10014,163 @@ body.dark .elementor-section {
     background-color: transparent !important;
 }
 
+
+/* ==========================================================================
+   Featured Publications (Books) Section Final Polish
+   ========================================================================== */
+
+/* 1. Force Transparent Background in Dark Mode */
+.db-books,
+.dark .db-books,
+.dark .elementor-section:has(.db-books) {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* 2. Fix Link Visibility ("Browse All Media") */
+.db-books__link {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    transition: color 0.3s ease !important;
+}
+
+.dark .db-books__link {
+    color: #ffffff !important;
+}
+
+.db-books__link:hover {
+    color: var(--color-primary) !important;
+}
+
+.dark .db-books__link:hover {
+    color: var(--color-primary) !important;
+}
+
+/* 3. Card Fallback UX (If Images Fail to Load) */
+.db-books__card-image-wrapper {
+    background: linear-gradient(135deg, #1e293b, #0f172a) !important; /* Premium slate fallback */
+    position: relative;
+}
+
+.dark .db-books__card-image-wrapper {
+    background: linear-gradient(135deg, #0f172a, #020617) !important; /* Deeper slate fallback */
+}
+
+/* 4. Ensure Text is Always Legible (White) Over Image/Gradient */
+.db-books__card-content {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.db-books__card-content h3 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5) !important; /* Better contrast */
+}
+
+.db-books__card-content .caption-mono,
+.db-books__card-meta span {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.db-books__card-meta .text-primary {
+    color: var(--color-primary) !important;
+}
+
+/* Ensure the dark gradient overlay is strong enough */
+.db-books__card-gradient {
+    background: linear-gradient(to top, rgba(13, 13, 13, 0.95) 0%, rgba(13, 13, 13, 0.5) 50%, transparent 100%) !important;
+    opacity: 1 !important;
+}
+
+/* 5. Fix Image Aspect Ratio to prevent stretching if they load late */
+.db-books__card-image {
+    object-fit: cover !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: transparent !important;
+}
+
+/* Fix any weird white gaps at bottom of the card */
+.db-books__card {
+    background: transparent !important;
+    border: 1px solid rgba(255,255,255,0.05) !important;
+}
+
+/* ==========================================================================
+   Stats / Banner Section Background Fix
+   ========================================================================== */
+
+/* 1. Force Transparent Background in Dark Mode to match Navy Theme */
+.dark .db-stats,
+.dark .elementor-section:has(.db-stats),
+.dark .db-ecosystem,
+.dark .elementor-section:has(.db-ecosystem),
+.dark .elementor-section:has(h2:contains("AFRINOVERSE")),
+.dark .elementor-section:has(p:contains("AFRINOVERSE")) {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Override the specific mistaken rule */
+:where(.dark) .db-stats,
+:where(.dark) .db-ecosystem {
+    background: transparent !important;
+}
+
+/* 2. Improve the Grid Pattern Spread */
+.db-stats__bg-pattern {
+    width: 100% !important; /* Spread across the entire banner */
+}
+
+/* 3. Ensure the inline white span works or overrides properly */
+.dark .db-stats__footer-text span {
+    color: var(--color-primary) !important; /* Make the 'Afrinoverse Ecosystem' pop in primary color */
+}
+
+.db-stats__footer-text span {
+    color: var(--color-primary) !important; /* Same for light mode to keep consistency */
+}
+
+/* ==========================================================================
+   Partnership Section Fix (Button and Text Contrast)
+   ========================================================================== */
+
+/* 1. Fix the Call-to-Action Button */
+button.db-partnership__cta,
+.db-partnership__cta {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 1rem 2.5rem !important;
+    background-color: #111827 !important; /* Premium Deep Navy */
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-family: var(--font-sans) !important;
+    font-size: 1rem !important;
+    border-radius: 9999px !important; /* Full pill shape */
+    border: none !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 10px 20px rgba(17, 24, 39, 0.2) !important;
+    margin-top: 1.5rem !important;
+}
+
+button.db-partnership__cta:hover,
+.db-partnership__cta:hover {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 15px 30px rgba(17, 24, 39, 0.3) !important;
+}
+
+/* 2. Fix the Heading Color Contrast */
+.db-partnership h2,
+.db-partnership__card h2 {
+    color: #111827 !important; /* Deep navy for strong contrast against terracotta */
+    font-weight: 800 !important;
+}
+
+/* 3. Ensure the text below it is clean white */
+.db-partnership p,
+.db-partnership__partners {
+    color: rgba(255, 255, 255, 0.95) !important;
+}
