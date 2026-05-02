@@ -23,9 +23,13 @@ $current_path = isset( $wp->request ) ? trailingslashit( home_url( $wp->request 
 				array( 'name' => __( 'Contact', 'digitalbridge' ), 'url' => home_url( '/contact' ) ),
 			);
 			?>
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-navbar__brand" aria-label="<?php echo esc_attr__( 'DigitalBridge Home', 'digitalbridge' ); ?>">
-				<div class="db-navbar__logo">DB</div>
-				<span class="db-navbar__title">Digital <span>Bridge</span></span>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-navbar__brand" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+				<?php if ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) : ?>
+					<div class="db-navbar__logo-img"><?php the_custom_logo(); ?></div>
+				<?php else : ?>
+					<div class="db-navbar__logo"><?php echo esc_html( substr( get_bloginfo( 'name' ) ?: 'D', 0, 1 ) ); ?></div>
+				<?php endif; ?>
+				<span class="db-navbar__title"><?php bloginfo( 'name' ); ?></span>
 			</a>
 
 			<div class="db-navbar__desktop">

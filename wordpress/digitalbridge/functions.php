@@ -38,7 +38,7 @@ function digitalbridge_setup() {
 	add_theme_support( 'customize-selective-refresh-widgets' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'wp-block-styles' );
-	// add_theme_support( 'elementor' ); // Added explicit Elementor support
+	add_theme_support( 'elementor' ); // Added explicit Elementor support
 
 	/* Custom Logo */
 	add_theme_support( 'custom-logo', array(
@@ -60,6 +60,7 @@ function digitalbridge_setup() {
 	register_nav_menus( array(
 		'primary'   => esc_html__( 'Primary Menu', 'digitalbridge' ),
 		'footer'    => esc_html__( 'Footer Menu', 'digitalbridge' ),
+		'solutions' => esc_html__( 'Solutions Menu', 'digitalbridge' ),
 		'mobile'    => esc_html__( 'Mobile Menu', 'digitalbridge' ),
 	) );
 
@@ -71,7 +72,7 @@ add_action( 'after_setup_theme', 'digitalbridge_setup' );
    Security Headers & Cache Control
    ============================================================ */
 function digitalbridge_send_headers() {
-	if ( is_admin() ) {
+	if ( is_admin() || headers_sent() ) {
 		return;
 	}
 	header( 'X-Content-Type-Options: nosniff' );
@@ -91,7 +92,7 @@ function digitalbridge_send_headers() {
 		}
 	}
 }
-// add_action( 'send_headers', 'digitalbridge_send_headers' );
+add_action( 'send_headers', 'digitalbridge_send_headers' );
 
 /* ============================================================
    Google Fonts Loading (Dynamic based on Customizer)
@@ -493,12 +494,12 @@ add_action( 'widgets_init', 'digitalbridge_widgets_init' );
 /* ============================================================
    Include Required Files
    ============================================================ */
-// require DIGITALBRIDGE_DIR . '/inc/customizer.php';
-// require DIGITALBRIDGE_DIR . '/inc/template-functions.php';
-// require DIGITALBRIDGE_DIR . '/inc/template-tags.php';
-// require DIGITALBRIDGE_DIR . '/inc/elementor-compatibility.php';
-// require DIGITALBRIDGE_DIR . '/inc/block-patterns.php';
-// require DIGITALBRIDGE_DIR . '/inc/seo.php';
+require DIGITALBRIDGE_DIR . '/inc/customizer.php';
+require DIGITALBRIDGE_DIR . '/inc/template-functions.php';
+require DIGITALBRIDGE_DIR . '/inc/template-tags.php';
+require DIGITALBRIDGE_DIR . '/inc/elementor-compatibility.php';
+require DIGITALBRIDGE_DIR . '/inc/block-patterns.php';
+require DIGITALBRIDGE_DIR . '/inc/seo.php';
 
 /* ============================================================
    Excerpt Length & More
@@ -621,6 +622,30 @@ add_action( 'switch_theme', 'digitalbridge_invalidate_query_cache' );
 /* ============================================================
    SEO Meta Tags (Open Graph, Twitter Cards)
    ============================================================ */
+/* ============================================================
+   Section Shortcodes
+   ============================================================ */
+function digitalbridge_process_shortcode() {
+	ob_start();
+	get_template_part( 'template-parts/sections/process' );
+	return ob_get_clean();
+}
+add_shortcode( 'digitalbridge_process', 'digitalbridge_process_shortcode' );
+
+function digitalbridge_impact_shortcode() {
+	ob_start();
+	get_template_part( 'template-parts/sections/impact' );
+	return ob_get_clean();
+}
+add_shortcode( 'digitalbridge_impact', 'digitalbridge_impact_shortcode' );
+
+function digitalbridge_spotlight_shortcode() {
+	ob_start();
+	get_template_part( 'template-parts/sections/spotlight' );
+	return ob_get_clean();
+}
+add_shortcode( 'digitalbridge_spotlight', 'digitalbridge_spotlight_shortcode' );
+
 function digitalbridge_output_seo_meta() {
 	if ( is_admin() ) return;
 

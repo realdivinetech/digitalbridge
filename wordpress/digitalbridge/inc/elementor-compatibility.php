@@ -12,10 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* ============================================================
    Elementor Locations (Header/Footer)
    ============================================================ */
-function digitalbridge_elementor_register_locations() {
-	if ( class_exists( '\Elementor\Plugin' ) ) {
-		\Elementor\Plugin::$instance->theme_manager->register_all_core_location();
-	}
+function digitalbridge_elementor_register_locations( $elementor_theme_manager ) {
+	$elementor_theme_manager->register_all_core_location();
 }
 add_action( 'elementor/theme/register_locations', 'digitalbridge_elementor_register_locations' );
 

@@ -24,8 +24,12 @@ $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('
 		<div class="db-footer__grid">
 			<div>
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-footer__brand">
-					<div class="db-footer__logo">DB</div>
-					<span class="db-footer__name">Digital Bridge <span>Publishing Studio</span></span>
+					<?php if ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) : ?>
+						<div class="db-footer__logo-img"><?php the_custom_logo(); ?></div>
+					<?php else : ?>
+						<div class="db-footer__logo"><?php echo esc_html( substr( get_bloginfo( 'name' ) ?: 'D', 0, 1 ) ); ?></div>
+					<?php endif; ?>
+					<span class="db-footer__name"><?php bloginfo( 'name' ); ?></span>
 				</a>
 				<p class="db-footer__desc"><?php echo wp_kses_post( $footer_desc ); ?></p>
 			</div>
@@ -46,11 +50,16 @@ $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('
 
 			<div>
 				<h4 class="db-footer__title"><?php esc_html_e( 'Solutions', 'digitalbridge' ); ?></h4>
-				<ul class="db-footer__links">
-					<?php foreach ( $solutions as $solution ) : ?>
-						<li><a href="<?php echo esc_url( home_url( '/services' ) ); ?>" class="db-footer__link"><?php echo esc_html( $solution ); ?></a></li>
-					<?php endforeach; ?>
-				</ul>
+				<?php
+				wp_nav_menu( array(
+					'theme_location' => 'solutions',
+					'menu_class'     => 'db-footer__links',
+					'container'      => false,
+					'depth'          => 1,
+					'fallback_cb'    => false,
+					'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
+				) );
+				?>
 			</div>
 
 			<div>
