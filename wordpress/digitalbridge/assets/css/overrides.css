@@ -1,0 +1,71 @@
+
+/* ==========================================================================
+    SECTION OVERRIDES & FIXES
+    ========================================================================== */
+
+/* Process Section */
+.db-process {
+    padding: 100px 0 !important;
+    background: var(--bg-body) !important;
+    width: 100% !important;
+    display: block !important;
+}
+
+.db-process__header {
+    text-align: center !important;
+    max-width: 800px !important;
+    margin: 0 auto 60px !important;
+    display: block !important;
+}
+
+.db-process__title {
+    margin: 20px 0 !important;
+    font-size: clamp(32px, 5vw, 56px) !important;
+    line-height: 1.1 !important;
+    display: block !important;
+}
+
+.db-process__grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 40px !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+
+@media (min-width: 1024px) {
+    .db-process__grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 20px !important;
+    }
+}
+
+.db-process__step {
+    flex: 1 1 250px !important;
+    max-width: 300px !important;
+}
+
+/* Navbar Fixes */
+.db-navbar {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.db-navbar__container {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+.dark .db-navbar__container {
+    background: rgba(2, 6, 23, 0.85) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.db-container {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+    display: block !important;
+}

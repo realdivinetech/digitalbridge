@@ -1,0 +1,27 @@
+
+/* ==========================================================================
+    16. Animation Utilities
+    ========================================================================== */
+
+.animate-on-scroll {
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-on-scroll.animated {
+    opacity: 1;
+    transform: none !important;
+}
+
+.animate-fade-in { transform: none; }
+.animate-fade-in-up { transform: translateY(30px); }
+.animate-fade-in-down { transform: translateY(-30px); }
+.animate-fade-in-left { transform: translateX(30px); }
+.animate-fade-in-right { transform: translateX(-30px); }
+.animate-scale-up { transform: scale(0.9); }
+
+.animate-delay-100 { transition-delay: 100ms; }
+.animate-delay-200 { transition-delay: 200ms; }
+.animate-delay-300 { transition-delay: 300ms; }
+.animate-delay-400 { transition-delay: 400ms; }
+.animate-delay-500 { transition-delay: 500ms; }

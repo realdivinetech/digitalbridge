@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DIGITALBRIDGE_VERSION', '2.0.0' );
+define( 'DIGITALBRIDGE_VERSION', '2.1.0' );
 define( 'DIGITALBRIDGE_DIR', get_template_directory() );
 define( 'DIGITALBRIDGE_URI', get_template_directory_uri() );
 
@@ -143,6 +143,7 @@ function digitalbridge_enqueue_scripts() {
 
 	/* Main stylesheet */
 	wp_enqueue_style( 'digitalbridge-style', DIGITALBRIDGE_URI . '/assets/css/style.css', array(), DIGITALBRIDGE_VERSION );
+	wp_enqueue_style( 'digitalbridge-overrides', DIGITALBRIDGE_URI . '/assets/css/overrides.css', array( 'digitalbridge-style' ), DIGITALBRIDGE_VERSION . '-final' );
 
 	/* Dynamic CSS from Customizer */
 	wp_add_inline_style( 'digitalbridge-style', digitalbridge_generate_custom_css() );
@@ -421,14 +422,14 @@ function digitalbridge_generate_custom_css() {
 	$header_logo_size = absint( get_theme_mod( 'digitalbridge_header_logo_size', '40' ) );
 	$header_transparent = (bool) get_theme_mod( 'digitalbridge_header_transparent', true );
 	
-	$css .= ".db-navbar{background:transparent;}";
-	$css .= ".db-navbar__container{background:{$header_bg};}";
-	$css .= ".db-navbar__title,.db-navbar__link{color:{$header_text};}";
+	$css .= ".db-navbar{background:transparent !important;}";
+	$css .= ".db-navbar__container{background:{$header_bg} !important;}";
+	$css .= ".db-navbar__title,.db-navbar__link{color:{$header_text} !important;}";
 	$css .= ".db-navbar__logo{width:{$header_logo_size}px;height:{$header_logo_size}px;}";
 	if ( $header_transparent ) {
-		$css .= '.db-navbar:not(.scrolled){background:transparent;}';
-		$css .= '.db-navbar:not(.scrolled) .db-navbar__container{background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);}';
-		$css .= '.dark .db-navbar:not(.scrolled) .db-navbar__container{background:rgba(2,6,23,0.8);border-color:rgba(255,255,255,0.1);}';
+		$css .= '.db-navbar:not(.scrolled){background:transparent !important;}';
+		$css .= '.db-navbar:not(.scrolled) .db-navbar__container{background:rgba(255,255,255,0.7) !important;backdrop-filter:blur(12px) !important;}';
+		$css .= '.dark .db-navbar:not(.scrolled) .db-navbar__container{background:rgba(2,6,23,0.8) !important;border-color:rgba(255,255,255,0.1) !important;}';
 	}
 
 	/* Footer overrides */
