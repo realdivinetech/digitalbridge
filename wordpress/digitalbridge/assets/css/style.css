@@ -1272,6 +1272,7 @@ body {
 	z-index: var(--z-navbar);
 	padding: 1.5rem 0;
 	transition: all var(--transition-slow);
+	background: transparent;
 }
 
 .db-navbar.scrolled {

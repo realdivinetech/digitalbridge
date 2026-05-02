@@ -420,11 +420,15 @@ function digitalbridge_generate_custom_css() {
 	$header_text = sanitize_hex_color( get_theme_mod( 'digitalbridge_header_text_color', '#0D0D0D' ) ) ?: '#0D0D0D';
 	$header_logo_size = absint( get_theme_mod( 'digitalbridge_header_logo_size', '40' ) );
 	$header_transparent = (bool) get_theme_mod( 'digitalbridge_header_transparent', true );
-	$css .= ".db-navbar{background:{$header_bg};}";
+	
+	$css .= ".db-navbar{background:transparent;}";
+	$css .= ".db-navbar__container{background:{$header_bg};}";
 	$css .= ".db-navbar__title,.db-navbar__link{color:{$header_text};}";
 	$css .= ".db-navbar__logo{width:{$header_logo_size}px;height:{$header_logo_size}px;}";
 	if ( $header_transparent ) {
-		$css .= '.db-navbar--transparent{background:transparent;}';
+		$css .= '.db-navbar:not(.scrolled){background:transparent;}';
+		$css .= '.db-navbar:not(.scrolled) .db-navbar__container{background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);}';
+		$css .= '.dark .db-navbar:not(.scrolled) .db-navbar__container{background:rgba(2,6,23,0.8);border-color:rgba(255,255,255,0.1);}';
 	}
 
 	/* Footer overrides */
