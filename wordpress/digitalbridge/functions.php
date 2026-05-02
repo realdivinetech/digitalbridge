@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DIGITALBRIDGE_VERSION', '2.1.0' );
+define( 'DIGITALBRIDGE_VERSION', '2.3.0' );
 define( 'DIGITALBRIDGE_DIR', get_template_directory() );
 define( 'DIGITALBRIDGE_URI', get_template_directory_uri() );
 
