@@ -35,19 +35,19 @@ if ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_loca
 		// Hero
 		get_template_part( 'template-parts/sections/hero' );
 
-		// Why / Education Shift
+		// The Shift in Education (Why We Exist)
 		get_template_part( 'template-parts/sections/education-shift' );
 
 		// What We Do (Solutions)
 		get_template_part( 'template-parts/sections/services' );
 
-		// Core Pillars
+		// Core Pillars (Digital Skills, Trade, Entrepreneurship)
 		get_template_part( 'template-parts/sections/core-pillars' );
 
-		// How Learning Works
+		// How Learning Works (Learn, Practice, Build, Apply)
 		get_template_part( 'template-parts/sections/how-learning-works' );
 
-		// Products & Solutions
+		// Products & Solutions (Publications, E-Learning, Training)
 		get_template_part( 'template-parts/sections/featured-books' );
 
 		// Who We Serve
@@ -62,17 +62,14 @@ if ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_loca
 		// Partnership CTA
 		get_template_part( 'template-parts/sections/partnership' );
 
-		// About
+		// About DigitalBridge
 		get_template_part( 'template-parts/sections/about' );
 
-		// Testimonials
+		// Testimonials (optional — kept for social proof)
 		get_template_part( 'template-parts/sections/testimonials' );
 
 		// Contact
 		get_template_part( 'template-parts/sections/contact' );
-
-		// Newsletter
-		get_template_part( 'template-parts/sections/newsletter' );
 	}
 	?>
 </main>

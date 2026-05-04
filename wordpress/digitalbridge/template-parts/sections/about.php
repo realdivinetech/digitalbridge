@@ -1,57 +1,37 @@
 <?php
 /**
- * About Section Template Part
+ * About Section — DigitalBridge Publishing Studio
  *
  * @package DigitalBridge
  */
 
-$heading     = (isset($args['heading']) && $args['heading'] !== '') ? $args['heading'] : get_theme_mod( 'digitalbridge_about_heading', __( 'Empowering the <br />Next Generation of <br /><span class="db-accent">Learners.</span>', 'digitalbridge' ) );
-$description = (isset($args['description']) && $args['description'] !== '') ? $args['description'] : get_theme_mod( 'digitalbridge_about_desc', __( 'Digital Bridge is a specialized innovation hub within the Afrinoverse Ecosystem. We are focused on delivering impactful educational media, master digital literacies, and scalable knowledge-sharing solutions for the modern age.', 'digitalbridge' ) );
-$image       = (isset($args['image']) && $args['image'] !== '') ? $args['image'] : get_theme_mod( 'digitalbridge_about_image', 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=1000' );
-$quote_text  = (isset($args['quote_text']) && $args['quote_text'] !== '') ? $args['quote_text'] : get_theme_mod( 'digitalbridge_about_quote', __( 'We don\'t just publish books; we bridge the gap between static content and dynamic learning futures.', 'digitalbridge' ) );
-$quote_author = (isset($args['quote_author']) && $args['quote_author'] !== '') ? $args['quote_author'] : get_theme_mod( 'digitalbridge_about_quote_author', __( 'Digital Bridge Team', 'digitalbridge' ) );
-$quote_role  = (isset($args['quote_role']) && $args['quote_role'] !== '') ? $args['quote_role'] : get_theme_mod( 'digitalbridge_about_quote_role', __( 'Innovation Hub', 'digitalbridge' ) );
-$btn_text    = (isset($args['btn_text']) && $args['btn_text'] !== '') ? $args['btn_text'] : get_theme_mod( 'digitalbridge_about_btn', __( 'Learn More About Us', 'digitalbridge' ) );
-
-$highlights_raw = (isset($args['highlights_raw']) && $args['highlights_raw'] !== '') ? $args['highlights_raw'] : get_theme_mod( 'digitalbridge_about_highlights', "Educational publishing excellence\nPrint and digital solutions\nInnovation-driven learning resources\nInstitutional partnerships" );
-$highlights = array_filter( array_map( 'trim', explode( "\n", $highlights_raw ) ) );
+$heading     = (isset($args['heading']) && $args['heading'] !== '') ? $args['heading'] : get_theme_mod( 'digitalbridge_about_heading', __( 'About <span class="db-accent">DigitalBridge.</span>', 'digitalbridge' ) );
+$description = (isset($args['description']) && $args['description'] !== '') ? $args['description'] : get_theme_mod( 'digitalbridge_about_desc', __( 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy, focused on developing curriculum-aligned learning resources in digital and vocational education.', 'digitalbridge' ) );
+$sub_description = (isset($args['sub_description']) && $args['sub_description'] !== '') ? $args['sub_description'] : get_theme_mod( 'digitalbridge_about_sub_desc', __( 'Through DigitalBridgeEdu, we deliver integrated learning solutions that combine publishing, technology, and training to support schools across Nigeria.', 'digitalbridge' ) );
 ?>
 <section id="about" class="db-about">
 	<div class="db-container">
 		<div class="db-about__grid">
-			<div class="db-about__image-wrapper animate-on-scroll animate-fade-in-scale">
-				<div class="db-about__image-container">
-					<img src="<?php echo esc_url( $image ); ?>" alt="<?php esc_attr_e( 'Modern Education', 'digitalbridge' ); ?>" class="db-about__image">
-					<div class="db-about__image-tint"></div>
-				</div>
-				<div class="db-about__quote-card animate-on-scroll animate-fade-in-up animate-delay-300">
-					<p class="db-about__quote-text">"<?php echo wp_kses_post( $quote_text ); ?>"</p>
-					<div class="db-about__quote-author">
-						<div class="db-about__quote-avatar"></div>
-						<div>
-							<div class="db-about__quote-name"><?php echo esc_html( $quote_author ); ?></div>
-							<div class="db-about__quote-role"><?php echo esc_html( $quote_role ); ?></div>
-						</div>
-					</div>
-				</div>
-			</div>
-
 			<div class="animate-on-scroll animate-fade-in-up">
 				<h2 class="db-about__text-title"><?php echo digitalbridge_kses_post( $heading ); ?></h2>
 				<p class="db-about__text-desc"><?php echo digitalbridge_kses_post( $description ); ?></p>
+				<p class="db-about__text-desc db-about__text-desc--secondary"><?php echo digitalbridge_kses_post( $sub_description ); ?></p>
+			</div>
 
-				<?php if ( ! empty( $highlights ) ) : ?>
-					<div class="db-about__highlights">
-						<?php foreach ( $highlights as $item ) : ?>
-							<div class="db-about__highlight">
-								<div class="db-about__highlight-dot"></div>
-								<span class="db-about__highlight-text"><?php echo esc_html( $item ); ?></span>
-							</div>
-						<?php endforeach; ?>
+			<div class="animate-on-scroll animate-fade-in-up animate-delay-200">
+				<div class="db-about__identity-card glass-card">
+					<div class="db-about__identity-header">
+						<span class="db-about__identity-label"><?php esc_html_e( 'Parent Organization', 'digitalbridge' ); ?></span>
 					</div>
-				<?php endif; ?>
-
-				<a href="<?php echo esc_url( home_url( '/about' ) ); ?>" class="db-about__btn"><?php echo esc_html( $btn_text ); ?></a>
+					<h3 class="db-about__identity-name"><?php esc_html_e( 'Ibadan Digital Academy', 'digitalbridge' ); ?></h3>
+					<p class="db-about__identity-desc"><?php esc_html_e( 'A forward-thinking education technology organization focused on digital literacy, skills training, and educational innovation.', 'digitalbridge' ); ?></p>
+					<div class="db-about__identity-links">
+						<a href="<?php echo esc_url( home_url( '/about' ) ); ?>" class="db-about__identity-link">
+							<?php esc_html_e( 'Learn More', 'digitalbridge' ); ?>
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+						</a>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>

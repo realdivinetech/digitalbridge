@@ -1,61 +1,48 @@
 <?php
 /**
- * Partnership Section Template Part
+ * Partnership Section — Transform Learning in Your School
  *
  * @package DigitalBridge
  */
 
-$heading = get_theme_mod( 'digitalbridge_partnership_heading', __( 'Connected for <br />Empowerment', 'digitalbridge' ) );
-$desc = get_theme_mod( 'digitalbridge_partnership_desc', __( 'Digital Bridge doesn\'t work in isolation. We are a specialized hub within the Afrinoverse ecosystem, focused on bridging the skills gap through tech-driven education.', 'digitalbridge' ) );
-$cta_text = get_theme_mod( 'digitalbridge_partnership_cta', __( 'Join the Network', 'digitalbridge' ) );
+$heading = ( isset( $args['heading'] ) && $args['heading'] !== '' ) ? $args['heading'] : get_theme_mod( 'digitalbridge_partnership_heading', __( 'Transform Learning <span class="db-accent">in Your School.</span>', 'digitalbridge' ) );
+$desc = ( isset( $args['desc'] ) && $args['desc'] !== '' ) ? $args['desc'] : get_theme_mod( 'digitalbridge_partnership_desc', __( 'Partner with DigitalBridge to implement digital and trade subjects effectively, access curriculum-aligned learning resources, equip teachers with modern teaching tools, and prepare students for real-world opportunities.', 'digitalbridge' ) );
 
-$partners_raw = get_theme_mod( 'digitalbridge_partnership_partners', "EduBoard\nLogisticsSync\nAfrinoPay\nEduTech Africa" );
-$partners = array_filter( array_map( 'trim', explode( "\n", $partners_raw ) ) );
-
-$stat_1_value = get_theme_mod( 'digitalbridge_partnership_stat_1', '1,200+' );
-$stat_1_label = get_theme_mod( 'digitalbridge_partnership_stat_1_label', __( 'Schools Impacted', 'digitalbridge' ) );
-$stat_2_value = get_theme_mod( 'digitalbridge_partnership_stat_2', '400+' );
-$stat_2_label = get_theme_mod( 'digitalbridge_partnership_stat_2_label', __( 'Eco-Resources', 'digitalbridge' ) );
+$partnership_items = array(
+	__( 'Implement digital and trade subjects effectively', 'digitalbridge' ),
+	__( 'Access curriculum-aligned learning resources', 'digitalbridge' ),
+	__( 'Equip teachers with modern teaching tools', 'digitalbridge' ),
+	__( 'Prepare students for real-world opportunities', 'digitalbridge' ),
+);
 ?>
 <section id="partnership" class="db-partnership">
 	<div class="db-container">
-		<div class="db-partnership__card animate-on-scroll animate-fade-in-scale">
-			<div class="db-partnership__grid">
-				<div>
-					<div class="db-partnership__icon">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-					</div>
-					<h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6"><?php echo wp_kses_post( $heading ); ?></h2>
-					<p class="text-white/80 text-lg mb-8 leading-relaxed max-w-md"><?php echo esc_html( $desc ); ?></p>
-					<div class="db-partnership__partners">
-						<?php foreach ( $partners as $partner ) : ?>
-							<div class="db-partnership__partner"><?php echo esc_html( $partner ); ?></div>
-						<?php endforeach; ?>
-					</div>
-					<button class="db-partnership__cta"><?php echo esc_html( $cta_text ); ?></button>
-				</div>
+		<div class="db-partnership__header animate-on-scroll animate-fade-in-up">
+			<h2 class="heading-lg"><?php echo wp_kses_post( $heading ); ?></h2>
+		</div>
 
-				<div>
-					<div class="db-partnership__stats-grid">
-						<div class="db-partnership__stat">
-							<div class="db-partnership__stat-value"><?php echo esc_html( $stat_1_value ); ?></div>
-							<div class="db-partnership__stat-label"><?php echo esc_html( $stat_1_label ); ?></div>
-						</div>
-						<div class="db-partnership__stat-image">
-							<img src="<?php echo esc_url( 'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=400' ); ?>" alt="<?php esc_attr_e( 'Digital Math Platform', 'digitalbridge' ); ?>">
-							<div class="db-partnership__stat-image-label"><span class="db-partnership__stat-image-text"><?php esc_html_e( 'ECOSYSTEM :: LIVE', 'digitalbridge' ); ?></span></div>
-						</div>
-						<div class="db-partnership__stat-image">
-							<img src="<?php echo esc_url( 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=400' ); ?>" alt="<?php esc_attr_e( 'Digital Innovation', 'digitalbridge' ); ?>">
-							<div class="db-partnership__stat-image-label"><span class="db-partnership__stat-image-text"><?php esc_html_e( 'ASSETS :: SYNC', 'digitalbridge' ); ?></span></div>
-						</div>
-						<div class="db-partnership__stat">
-							<div class="db-partnership__stat-value"><?php echo esc_html( $stat_2_value ); ?></div>
-							<div class="db-partnership__stat-label"><?php echo esc_html( $stat_2_label ); ?></div>
-						</div>
+		<div class="db-partnership__items">
+			<?php foreach ( $partnership_items as $i => $item ) : ?>
+				<div class="db-partnership__item animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
+					<div class="db-partnership__item-icon">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
 					</div>
+					<p class="db-partnership__item-text"><?php echo esc_html( $item ); ?></p>
 				</div>
-			</div>
+			<?php endforeach; ?>
+		</div>
+
+		<div class="db-partnership__ctas animate-on-scroll animate-fade-in-up animate-delay-400">
+			<a href="#contact" class="db-btn db-btn--primary">
+				<?php esc_html_e( 'Request Partnership', 'digitalbridge' ); ?>
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+			</a>
+			<a href="#contact" class="db-btn db-btn--secondary">
+				<?php esc_html_e( 'Download Catalogue', 'digitalbridge' ); ?>
+			</a>
+			<a href="#contact" class="db-btn db-btn--outline">
+				<?php esc_html_e( 'Schedule Demo', 'digitalbridge' ); ?>
+			</a>
 		</div>
 	</div>
 </section>

@@ -1,36 +1,20 @@
 <?php
 /**
- * Contact Section Template Part
+ * Contact Section
  *
  * @package DigitalBridge
  */
 
-$email   = get_theme_mod( 'digitalbridge_contact_email', 'hello@digitalbridge.pub' );
-$phone   = get_theme_mod( 'digitalbridge_contact_phone', '+234 800 DIGITAL' );
-$address = get_theme_mod( 'digitalbridge_contact_address', __( 'Innovation District, Lagos, Nigeria', 'digitalbridge' ) );
-$heading = get_theme_mod( 'digitalbridge_contact_heading', __( "Let's Build Better <br />Learning Together", 'digitalbridge' ) );
-$desc    = get_theme_mod( 'digitalbridge_contact_desc', __( 'Have a publishing project or want to collaborate on institutional solutions? Reach out to our team of experts.', 'digitalbridge' ) );
-
-$socials = array(
-	get_theme_mod( 'digitalbridge_social_instagram', '#' ),
-	get_theme_mod( 'digitalbridge_social_twitter', '#' ),
-	get_theme_mod( 'digitalbridge_social_linkedin', '#' ),
-	get_theme_mod( 'digitalbridge_social_facebook', '#' ),
-);
-
-$social_icons = array(
-	'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
-	'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>',
-	'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>',
-	'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
-);
+$email   = get_theme_mod( 'digitalbridge_contact_email', 'digitalbridgepublishing@gmail.com' );
+$phone   = get_theme_mod( 'digitalbridge_contact_phone', '+234 [Insert Number]' );
+$address = get_theme_mod( 'digitalbridge_contact_address', __( 'Ibadan Digital Academy, Oyo State', 'digitalbridge' ) );
+$heading = ( isset( $args['heading'] ) && $args['heading'] !== '' ) ? $args['heading'] : get_theme_mod( 'digitalbridge_contact_heading', __( 'Contact <span class="db-accent">Us.</span>', 'digitalbridge' ) );
 ?>
 <section id="contact" class="db-contact">
 	<div class="db-container">
 		<div class="db-contact__grid">
 			<div class="animate-on-scroll animate-fade-in-left">
-				<h2 class="font-display text-4xl md:text-5xl font-bold text-dark dark:text-white mb-8 tracking-tight transition-colors"><?php echo wp_kses_post( $heading ); ?></h2>
-				<p class="text-lg text-dark/60 dark:text-white/60 mb-12 font-medium transition-colors"><?php echo wp_kses_post( $desc ); ?></p>
+				<h2 class="font-display text-4xl md:text-5xl font-bold text-dark dark:text-white mb-8 tracking-tight transition-colors"><?php echo digitalbridge_kses_post( $heading ); ?></h2>
 
 				<div class="db-contact__info">
 					<div class="db-contact__info-item">
@@ -56,16 +40,10 @@ $social_icons = array(
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
 						</div>
 						<div>
-							<div class="db-contact__info-label"><?php esc_html_e( 'Studio', 'digitalbridge' ); ?></div>
+							<div class="db-contact__info-label"><?php esc_html_e( 'Location', 'digitalbridge' ); ?></div>
 							<div class="db-contact__info-value"><?php echo esc_html( $address ); ?></div>
 						</div>
 					</div>
-				</div>
-
-				<div class="db-contact__socials">
-					<?php foreach ( $socials as $i => $url ) : ?>
-						<a href="<?php echo esc_url( $url ); ?>" class="db-contact__social-link" aria-label="Social link"><?php echo $social_icons[ $i ]; ?></a>
-					<?php endforeach; ?>
 				</div>
 			</div>
 
@@ -97,14 +75,14 @@ $social_icons = array(
 							<label for="contact-subject"><?php esc_html_e( 'Subject', 'digitalbridge' ); ?></label>
 							<select id="contact-subject" name="subject">
 								<option><?php esc_html_e( 'Partnership Inquiry', 'digitalbridge' ); ?></option>
-								<option><?php esc_html_e( 'Book Publishing', 'digitalbridge' ); ?></option>
-								<option><?php esc_html_e( 'Digital Solutions', 'digitalbridge' ); ?></option>
-								<option><?php esc_html_e( 'Consulting', 'digitalbridge' ); ?></option>
+								<option><?php esc_html_e( 'Textbooks & Workbooks', 'digitalbridge' ); ?></option>
+								<option><?php esc_html_e( 'E-Learning Platform', 'digitalbridge' ); ?></option>
+								<option><?php esc_html_e( 'Teacher Training', 'digitalbridge' ); ?></option>
 							</select>
 						</div>
 						<div class="db-contact__field">
 							<label for="contact-message"><?php esc_html_e( 'Message', 'digitalbridge' ); ?></label>
-							<textarea id="contact-message" name="message" rows="4" required placeholder="<?php esc_attr_e( 'Tell us about your project...', 'digitalbridge' ); ?>"></textarea>
+							<textarea id="contact-message" name="message" rows="4" required placeholder="<?php esc_attr_e( 'Tell us about your needs...', 'digitalbridge' ); ?>"></textarea>
 						</div>
 						<button type="submit" class="db-contact__submit">
 							<?php esc_html_e( 'Send Message', 'digitalbridge' ); ?>

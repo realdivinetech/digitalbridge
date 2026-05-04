@@ -1,34 +1,34 @@
 <?php
 /**
- * How Learning Works Section — Visual process flow
+ * How Learning Works Section — From Classroom to Career
  *
  * @package DigitalBridge
  */
 
-$caption = ( isset( $args['caption'] ) && $args['caption'] !== '' ) ? $args['caption'] : __( 'The Process', 'digitalbridge' );
-$heading = ( isset( $args['heading'] ) && $args['heading'] !== '' ) ? $args['heading'] : __( 'How Learning <span class="db-accent">Comes Alive.</span>', 'digitalbridge' );
-$description = ( isset( $args['description'] ) && $args['description'] !== '' ) ? $args['description'] : __( 'From concept to classroom — our proven methodology turns raw knowledge into engaging, measurable learning experiences.', 'digitalbridge' );
+$caption = ( isset( $args['caption'] ) && $args['caption'] !== '' ) ? $args['caption'] : __( 'How Learning Works', 'digitalbridge' );
+$heading = ( isset( $args['heading'] ) && $args['heading'] !== '' ) ? $args['heading'] : __( 'From Classroom <span class="db-accent">to Career.</span>', 'digitalbridge' );
+$description = ( isset( $args['description'] ) && $args['description'] !== '' ) ? $args['description'] : __( 'Our approach is simple and effective. Students don\'t just learn—they create, build, and earn.', 'digitalbridge' );
 
 $steps = array(
 	array(
 		'num'   => '01',
-		'title' => __( 'Content Architecture', 'digitalbridge' ),
-		'desc'  => __( 'We map curricula to learning objectives, structuring content for maximum retention and engagement.', 'digitalbridge' ),
+		'title' => __( 'Learn', 'digitalbridge' ),
+		'desc'  => __( 'Clear, simplified concepts', 'digitalbridge' ),
 	),
 	array(
 		'num'   => '02',
-		'title' => __( 'Digital Transformation', 'digitalbridge' ),
-		'desc'  => __( 'Static materials are converted into interactive, multimedia-rich digital formats with embedded assessments.', 'digitalbridge' ),
+		'title' => __( 'Practice', 'digitalbridge' ),
+		'desc'  => __( 'Guided exercises and activities', 'digitalbridge' ),
 	),
 	array(
 		'num'   => '03',
-		'title' => __( 'Quality Assurance', 'digitalbridge' ),
-		'desc'  => __( 'Every resource undergoes rigorous pedagogical review, accessibility testing, and technical validation.', 'digitalbridge' ),
+		'title' => __( 'Build', 'digitalbridge' ),
+		'desc'  => __( 'Real-world projects', 'digitalbridge' ),
 	),
 	array(
 		'num'   => '04',
-		'title' => __( 'Deployment & Impact', 'digitalbridge' ),
-		'desc'  => __( 'Content is distributed through our ecosystem, reaching learners with analytics to track real outcomes.', 'digitalbridge' ),
+		'title' => __( 'Apply', 'digitalbridge' ),
+		'desc'  => __( 'Skills linked to income opportunities', 'digitalbridge' ),
 	),
 );
 
@@ -59,6 +59,10 @@ if ( isset( $args['steps'] ) && is_array( $args['steps'] ) ) {
 					</div>
 				</div>
 			<?php endforeach; ?>
+		</div>
+
+		<div class="db-how-learning__closing animate-on-scroll animate-fade-in-up animate-delay-500">
+			<p class="db-how-learning__closing-text"><?php esc_html_e( 'Students don\'t just learn — they create, build, and earn.', 'digitalbridge' ); ?></p>
 		</div>
 	</div>
 </section>

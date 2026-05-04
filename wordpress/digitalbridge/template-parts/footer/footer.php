@@ -6,18 +6,18 @@
  */
 
 $nav_items = array(
-	array( 'name' => __( 'Home', 'digitalbridge' ), 'path' => home_url( '/' ) ),
-	array( 'name' => __( 'Services', 'digitalbridge' ), 'path' => home_url( '/services' ) ),
-	array( 'name' => __( 'About', 'digitalbridge' ), 'path' => home_url( '/about' ) ),
-	array( 'name' => __( 'Resources', 'digitalbridge' ), 'path' => home_url( '/resources' ) ),
-	array( 'name' => __( 'Insights', 'digitalbridge' ), 'path' => home_url( '/insights' ) ),
-	array( 'name' => __( 'Contact', 'digitalbridge' ), 'path' => home_url( '/contact' ) ),
+	array( 'name' => __( 'Home', 'digitalbridge' ),        'path' => '#hero' ),
+	array( 'name' => __( 'Solutions', 'digitalbridge' ),   'path' => '#solutions' ),
+	array( 'name' => __( 'Products', 'digitalbridge' ),    'path' => '#products' ),
+	array( 'name' => __( 'Partnership', 'digitalbridge' ), 'path' => '#partnership' ),
+	array( 'name' => __( 'About', 'digitalbridge' ),       'path' => '#about' ),
+	array( 'name' => __( 'Contact', 'digitalbridge' ),     'path' => '#contact' ),
 );
 
-$solutions = array( 'Digital Literacy', 'Content Innovation', 'Knowledge Hubs', 'Skill Mastery' );
+$solutions = array( 'Digital Skills', 'Trade & Vocational', 'Entrepreneurship' );
 
-$footer_desc = get_theme_mod( 'digitalbridge_footer_description', __( 'A specialized publishing studio within the Afrinoverse Ecosystem. Bridging the gap through digital literacy, master skills, and collaborative knowledge sharing.', 'digitalbridge' ) );
-$copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('Y') . ' DIGITAL BRIDGE PUBLISHING STUDIO. A SUBSECTION OF AFRINOVERSE.' );
+$footer_desc = get_theme_mod( 'digitalbridge_footer_description', __( 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy.', 'digitalbridge' ) );
+$copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('Y') . ' DigitalBridge Publishing Studio. Beyond Books. Into Skills.' );
 ?>
 <footer class="db-footer" role="contentinfo">
 	<div class="db-container">
@@ -31,35 +31,26 @@ $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('
 					<?php endif; ?>
 					<span class="db-footer__name"><?php bloginfo( 'name' ); ?></span>
 				</a>
+				<p class="db-footer__tagline"><?php esc_html_e( 'Beyond Books. Into Skills.', 'digitalbridge' ); ?></p>
 				<p class="db-footer__desc"><?php echo wp_kses_post( $footer_desc ); ?></p>
 			</div>
 
 			<div>
 				<h4 class="db-footer__title"><?php esc_html_e( 'Navigation', 'digitalbridge' ); ?></h4>
-				<?php
-				wp_nav_menu( array(
-					'theme_location' => 'footer',
-					'menu_class'     => 'db-footer__links',
-					'container'      => false,
-					'depth'          => 1,
-					'fallback_cb'    => false,
-					'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
-				) );
-				?>
+				<ul class="db-footer__links">
+					<?php foreach ( $nav_items as $item ) : ?>
+						<li><a href="<?php echo esc_url( $item['path'] ); ?>"><?php echo esc_html( $item['name'] ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
 			</div>
 
 			<div>
 				<h4 class="db-footer__title"><?php esc_html_e( 'Solutions', 'digitalbridge' ); ?></h4>
-				<?php
-				wp_nav_menu( array(
-					'theme_location' => 'solutions',
-					'menu_class'     => 'db-footer__links',
-					'container'      => false,
-					'depth'          => 1,
-					'fallback_cb'    => false,
-					'items_wrap'     => '<ul id="%1$s" class="%2$s">%3$s</ul>',
-				) );
-				?>
+				<ul class="db-footer__links">
+					<?php foreach ( $solutions as $sol ) : ?>
+						<li><a href="#solutions"><?php echo esc_html( $sol ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
 			</div>
 
 			<div>

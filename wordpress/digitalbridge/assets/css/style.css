@@ -11811,3 +11811,365 @@ html {
 .dark .db-how-learning__step-content { background: rgba(255,255,255,0.04); }
 .dark .db-education-shift__stat { background: rgba(255,255,255,0.04); }
 
+/* ==========================================================================
+    23. Products & Solutions Section
+    ========================================================================== */
+
+.db-products {
+	padding: var(--section-padding) 0;
+	background: var(--bg-body);
+	transition: background-color var(--transition-slow);
+}
+
+.dark .db-products {
+	background: var(--color-dark);
+}
+
+.db-products__header {
+	text-align: center;
+	max-width: 800px;
+	margin: 0 auto 5rem;
+}
+
+.db-products__header .caption-mono {
+	display: block;
+	margin-bottom: 1rem;
+}
+
+.db-products__header .heading-lg {
+	margin: 0;
+}
+
+.db-products__grid {
+	display: grid;
+	grid-template-columns: repeat(1, 1fr);
+	gap: 2rem;
+}
+
+@media (min-width: 768px) {
+	.db-products__grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 1024px) {
+	.db-products__grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.db-products__card {
+	position: relative;
+	padding: 2.5rem;
+	border-radius: var(--radius-xl);
+	transition: all var(--transition-normal);
+	overflow: hidden;
+}
+
+.db-products__card:hover {
+	transform: translateY(-4px);
+}
+
+.db-products__card-icon {
+	width: 3.5rem;
+	height: 3.5rem;
+	background: rgba(238, 108, 77, 0.1);
+	border-radius: var(--radius-lg);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 1.5rem;
+	color: var(--color-primary);
+	transition: all var(--transition-normal);
+}
+
+.db-products__card:hover .db-products__card-icon {
+	background: var(--color-primary);
+	color: white;
+}
+
+.db-products__card-icon svg {
+	width: 28px;
+	height: 28px;
+}
+
+.db-products__card-title {
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	font-weight: 700;
+	margin: 0 0 0.75rem;
+	color: var(--text-primary);
+}
+
+.dark .db-products__card-title {
+	color: var(--color-white);
+}
+
+.db-products__card-desc {
+	font-size: 0.9375rem;
+	color: var(--text-secondary);
+	line-height: 1.6;
+	margin: 0 0 1.5rem;
+}
+
+.dark .db-products__card-desc {
+	color: rgba(255, 255, 255, 0.6);
+}
+
+.db-products__card-list {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.db-products__card-list-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	font-size: 0.875rem;
+	color: var(--text-secondary);
+	line-height: 1.5;
+}
+
+.dark .db-products__card-list-item {
+	color: rgba(255, 255, 255, 0.5);
+}
+
+.db-products__card-list-dot {
+	flex-shrink: 0;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--color-primary);
+	margin-top: 0.4em;
+}
+
+.db-products__card-number {
+	position: absolute;
+	top: 1.5rem;
+	right: 1.5rem;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--color-primary);
+	opacity: 0.3;
+}
+
+/* ==========================================================================
+    24. Stats / Impact Vision Section — Commitment List
+    ========================================================================== */
+
+.db-stats__commitments {
+	display: grid;
+	grid-template-columns: repeat(1, 1fr);
+	gap: 1.5rem;
+	margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+	.db-stats__commitments {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.db-stats__commitment {
+	display: flex;
+	align-items: flex-start;
+	gap: 1rem;
+	padding: 1.5rem;
+	background: rgba(255, 255, 255, 0.05);
+	border-radius: var(--radius-lg);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	transition: all var(--transition-normal);
+}
+
+.db-stats__commitment:hover {
+	background: rgba(255, 255, 255, 0.08);
+	transform: translateY(-2px);
+}
+
+.db-stats__commitment-icon {
+	flex-shrink: 0;
+	width: 2rem;
+	height: 2rem;
+	color: var(--color-primary);
+}
+
+.db-stats__commitment-icon svg {
+	width: 20px;
+	height: 20px;
+}
+
+.db-stats__commitment-text {
+	font-size: 1rem;
+	color: rgba(255, 255, 255, 0.85);
+	line-height: 1.5;
+	margin: 0;
+}
+
+.db-stats__footer {
+	padding-top: 2rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.db-stats__footer-text {
+	font-size: 0.9375rem;
+	color: rgba(255, 255, 255, 0.5);
+	line-height: 1.7;
+	margin: 0;
+	max-width: 800px;
+}
+
+/* ==========================================================================
+    25. Partnership Section — Items & CTAs
+    ========================================================================== */
+
+.db-partnership__header {
+	text-align: center;
+	max-width: 800px;
+	margin: 0 auto 3rem;
+}
+
+.db-partnership__header .heading-lg {
+	margin: 0;
+}
+
+.db-partnership__items {
+	display: grid;
+	grid-template-columns: repeat(1, 1fr);
+	gap: 1rem;
+	max-width: 600px;
+	margin: 0 auto 3rem;
+}
+
+@media (min-width: 768px) {
+	.db-partnership__items {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.db-partnership__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	padding: 1rem 1.25rem;
+	background: rgba(255, 255, 255, 0.03);
+	border-radius: var(--radius-md);
+	transition: all var(--transition-normal);
+}
+
+.db-partnership__item:hover {
+	background: rgba(255, 255, 255, 0.06);
+}
+
+.db-partnership__item-icon {
+	flex-shrink: 0;
+	width: 1.25rem;
+	height: 1.25rem;
+	color: var(--color-primary);
+	margin-top: 0.15em;
+}
+
+.db-partnership__item-icon svg {
+	width: 20px;
+	height: 20px;
+}
+
+.db-partnership__item-text {
+	font-size: 0.9375rem;
+	color: rgba(255, 255, 255, 0.7);
+	line-height: 1.5;
+	margin: 0;
+}
+
+.db-partnership__ctas {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+}
+
+/* ==========================================================================
+    26. Button Components (db-btn)
+    ========================================================================== */
+
+.db-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.875rem 2rem;
+	border-radius: var(--radius-full);
+	font-weight: 600;
+	font-size: 0.9375rem;
+	text-decoration: none;
+	cursor: pointer;
+	transition: all var(--transition-normal);
+	border: none;
+	white-space: nowrap;
+}
+
+.db-btn:hover {
+	transform: translateY(-2px);
+}
+
+.db-btn:active {
+	transform: translateY(0);
+}
+
+.db-btn--primary {
+	background: var(--color-primary);
+	color: white;
+	box-shadow: 0 10px 25px -5px rgba(238, 108, 77, 0.4);
+}
+
+.db-btn--primary:hover {
+	box-shadow: 0 20px 35px -10px rgba(238, 108, 77, 0.5);
+}
+
+.db-btn--secondary {
+	background: var(--color-white);
+	color: var(--color-dark);
+}
+
+.dark .db-btn--secondary {
+	background: rgba(255, 255, 255, 0.1);
+	color: white;
+}
+
+.db-btn--secondary:hover {
+	background: var(--color-dark);
+	color: white;
+}
+
+.dark .db-btn--secondary:hover {
+	background: white;
+	color: var(--color-dark);
+}
+
+.db-btn--outline {
+	background: transparent;
+	color: rgba(255, 255, 255, 0.7);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.db-btn--outline:hover {
+	border-color: var(--color-primary);
+	color: var(--color-primary);
+}
+
+/* ==========================================================================
+    27. Footer Tagline
+    ========================================================================== */
+
+.db-footer__tagline {
+	font-family: var(--font-accent, var(--font-serif));
+	font-style: italic;
+	font-size: 1.125rem;
+	color: var(--color-primary);
+	margin: 0.5rem 0 1rem;
+}
+

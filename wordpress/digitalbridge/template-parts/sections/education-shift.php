@@ -1,44 +1,59 @@
 <?php
 /**
- * Education Shift Section — Why the world needs DigitalBridge
+ * Education Shift Section — Why We Exist (Nigeria's New Curriculum)
  *
  * @package DigitalBridge
  */
 
-$caption  = ( isset( $args['caption'] ) && $args['caption'] !== '' )  ? $args['caption']  : __( 'The Challenge', 'digitalbridge' );
-$heading  = ( isset( $args['heading'] ) && $args['heading'] !== '' )  ? $args['heading']  : __( 'Education Is <span class="db-accent">Changing.</span> Are You?', 'digitalbridge' );
-$description = ( isset( $args['description'] ) && $args['description'] !== '' ) ? $args['description'] : __( 'The traditional education model was built for a different era. Today\'s learners need dynamic, digital-first content that meets them where they are — on screens, on mobile, on demand.', 'digitalbridge' );
-$stat_1_value = ( isset( $args['stat_1_value'] ) && $args['stat_1_value'] !== '' ) ? $args['stat_1_value'] : '87%';
-$stat_1_label = ( isset( $args['stat_1_label'] ) && $args['stat_1_label'] !== '' ) ? $args['stat_1_label'] : __( 'of students prefer digital learning materials', 'digitalbridge' );
-$stat_2_value = ( isset( $args['stat_2_value'] ) && $args['stat_2_value'] !== '' ) ? $args['stat_2_value'] : '3x';
-$stat_2_label = ( isset( $args['stat_2_label'] ) && $args['stat_2_label'] !== '' ) ? $args['stat_2_label'] : __( 'faster knowledge retention with interactive content', 'digitalbridge' );
-$stat_3_value = ( isset( $args['stat_3_value'] ) && $args['stat_3_value'] !== '' ) ? $args['stat_3_value'] : '60%';
-$stat_3_label = ( isset( $args['stat_3_label'] ) && $args['stat_3_label'] !== '' ) ? $args['stat_3_label'] : __( 'of African schools lack modern digital resources', 'digitalbridge' );
-$closing  = ( isset( $args['closing'] ) && $args['closing'] !== '' ) ? $args['closing'] : __( 'DigitalBridge exists to close this gap — transforming how educational content is created, distributed, and experienced across the continent.', 'digitalbridge' );
+$caption  = ( isset( $args['caption'] ) && $args['caption'] !== '' )  ? $args['caption']  : __( 'The Shift in Education', 'digitalbridge' );
+$heading  = ( isset( $args['heading'] ) && $args['heading'] !== '' )  ? $args['heading']  : __( 'Nigeria\'s New Curriculum <span class="db-accent">Requires a New Approach.</span>', 'digitalbridge' );
+
+$curriculum_items = array(
+	__( 'Digital Technologies as a core subject', 'digitalbridge' ),
+	__( 'Trade & vocational skills as mainstream learning', 'digitalbridge' ),
+	__( 'Greater focus on employability and entrepreneurship', 'digitalbridge' ),
+);
+
+$challenges_raw = ( isset( $args['challenges_raw'] ) && $args['challenges_raw'] !== '' ) ? $args['challenges_raw'] : get_theme_mod( 'digitalbridge_shift_challenges', "Limited practical teaching resources\nLack of structured digital and trade content\nInsufficient teacher capacity for skill-based learning" );
+$challenges = array_filter( array_map( 'trim', explode( "\n", $challenges_raw ) ) );
+
+$closing  = ( isset( $args['closing'] ) && $args['closing'] !== '' ) ? $args['closing'] : get_theme_mod( 'digitalbridge_shift_closing', __( 'We don\'t just provide books. We enable schools to deliver the skills layer of the curriculum effectively.', 'digitalbridge' ) );
 ?>
-<section id="education-shift" class="db-education-shift">
+<section id="shift" class="db-education-shift">
 	<div class="db-container">
 		<div class="db-education-shift__header animate-on-scroll animate-fade-in-up">
 			<span class="caption-mono"><?php echo esc_html( $caption ); ?></span>
 			<h2 class="heading-lg"><?php echo wp_kses_post( $heading ); ?></h2>
-			<p class="db-education-shift__desc"><?php echo esc_html( $description ); ?></p>
 		</div>
 
-		<div class="db-education-shift__stats">
-			<div class="db-education-shift__stat glass-card animate-on-scroll animate-fade-in-up animate-delay-100">
-				<span class="db-education-shift__stat-value"><?php echo esc_html( $stat_1_value ); ?></span>
-				<span class="db-education-shift__stat-label"><?php echo esc_html( $stat_1_label ); ?></span>
-			</div>
-			<div class="db-education-shift__stat glass-card animate-on-scroll animate-fade-in-up animate-delay-200">
-				<span class="db-education-shift__stat-value"><?php echo esc_html( $stat_2_value ); ?></span>
-				<span class="db-education-shift__stat-label"><?php echo esc_html( $stat_2_label ); ?></span>
-			</div>
-			<div class="db-education-shift__stat glass-card animate-on-scroll animate-fade-in-up animate-delay-300">
-				<span class="db-education-shift__stat-value"><?php echo esc_html( $stat_3_value ); ?></span>
-				<span class="db-education-shift__stat-label"><?php echo esc_html( $stat_3_label ); ?></span>
-			</div>
+		<div class="db-education-shift__curriculum animate-on-scroll animate-fade-in-up animate-delay-100">
+			<p class="db-education-shift__curriculum-intro"><?php esc_html_e( 'Nigeria\'s evolving education framework has introduced:', 'digitalbridge' ); ?></p>
+			<ul class="db-education-shift__curriculum-list">
+				<?php foreach ( $curriculum_items as $item ) : ?>
+					<li class="db-education-shift__curriculum-item">
+						<span class="db-education-shift__curriculum-check"></span>
+						<span><?php echo esc_html( $item ); ?></span>
+					</li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
 
-		<p class="db-education-shift__closing animate-on-scroll animate-fade-in-up animate-delay-400"><?php echo esc_html( $closing ); ?></p>
+		<?php if ( ! empty( $challenges ) ) : ?>
+		<div class="db-education-shift__challenges animate-on-scroll animate-fade-in-up animate-delay-200">
+			<h3 class="db-education-shift__challenges-title"><?php esc_html_e( 'Yet, most schools face a major challenge:', 'digitalbridge' ); ?></h3>
+			<div class="db-education-shift__challenges-list">
+				<?php foreach ( $challenges as $challenge ) : ?>
+					<div class="db-education-shift__challenge-item">
+						<span class="db-education-shift__challenge-icon">&#10060;</span>
+						<span class="db-education-shift__challenge-text"><?php echo esc_html( $challenge ); ?></span>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<?php endif; ?>
+
+		<div class="db-education-shift__closing animate-on-scroll animate-fade-in-up animate-delay-400">
+			<p class="db-education-shift__closing-text"><?php echo wp_kses_post( $closing ); ?></p>
+		</div>
 	</div>
 </section>

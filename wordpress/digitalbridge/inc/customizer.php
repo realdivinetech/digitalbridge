@@ -349,7 +349,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	db_customizer_field( $wp_customize, 'digitalbridge_footer_description', array(
 		'label'             => __( 'Footer Description', 'digitalbridge' ),
 		'section'           => 'digitalbridge_footer_settings',
-		'default'           => 'A specialized innovation hub within the Afrinoverse Ecosystem.',
+		'default'           => 'The curriculum implementation brand of Ibadan Digital Academy. Making quality skills education accessible to every Nigerian student.',
 		'sanitize_callback' => 'sanitize_textarea_field',
 		'control_type'      => 'textarea',
 	) );
@@ -357,7 +357,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	db_customizer_field( $wp_customize, 'digitalbridge_footer_copyright', array(
 		'label'             => __( 'Footer Copyright', 'digitalbridge' ),
 		'section'           => 'digitalbridge_footer_settings',
-		'default'           => '© 2026 DIGITAL BRIDGE HUB.',
+		'default'           => '© 2026 DigitalBridge. A brand of Ibadan Digital Academy.',
 		'sanitize_callback' => 'sanitize_text_field',
 		'control_type'      => 'text',
 	) );
@@ -379,15 +379,15 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	$hero_fields = array(
-		'digitalbridge_hero_badge'             => array( 'label' => __( 'Badge Text', 'digitalbridge' ), 'default' => 'Master Digital Literacies', 'type' => 'text' ),
-		'digitalbridge_hero_heading_1'         => array( 'label' => __( 'Heading Line 1', 'digitalbridge' ), 'default' => 'Empowering', 'type' => 'text' ),
-		'digitalbridge_hero_highlight'         => array( 'label' => __( 'Highlighted Word', 'digitalbridge' ), 'default' => 'Creativity.', 'type' => 'text' ),
-		'digitalbridge_hero_heading_2'         => array( 'label' => __( 'Heading Line 2', 'digitalbridge' ), 'default' => 'Bridging Dreams.', 'type' => 'text' ),
-		'digitalbridge_hero_desc'              => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'Transforming individual potential through modern digital skills, innovative publishing, and the power of collaborative knowledge sharing.', 'type' => 'textarea' ),
-		'digitalbridge_hero_cta_primary'       => array( 'label' => __( 'Primary CTA Text', 'digitalbridge' ), 'default' => 'Start Your Journey', 'type' => 'text' ),
-		'digitalbridge_hero_cta_primary_link'  => array( 'label' => __( 'Primary CTA Link', 'digitalbridge' ), 'default' => '/services', 'type' => 'text' ),
-		'digitalbridge_hero_cta_secondary'     => array( 'label' => __( 'Secondary CTA Text', 'digitalbridge' ), 'default' => 'Our Mission', 'type' => 'text' ),
-		'digitalbridge_hero_cta_secondary_link'=> array( 'label' => __( 'Secondary CTA Link', 'digitalbridge' ), 'default' => '/about', 'type' => 'text' ),
+		'digitalbridge_hero_badge'             => array( 'label' => __( 'Badge Text', 'digitalbridge' ), 'default' => 'DigitalBridgeEdu', 'type' => 'text' ),
+		'digitalbridge_hero_heading_1'         => array( 'label' => __( 'Heading Line 1', 'digitalbridge' ), 'default' => 'Powering Nigeria\'s Digital', 'type' => 'text' ),
+		'digitalbridge_hero_highlight'         => array( 'label' => __( 'Highlighted Word', 'digitalbridge' ), 'default' => '& Skills-Based Curriculum.', 'type' => 'text' ),
+		'digitalbridge_hero_heading_2'         => array( 'label' => __( 'Heading Line 2', 'digitalbridge' ), 'default' => '', 'type' => 'text' ),
+		'digitalbridge_hero_desc'              => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'We equip schools to deliver digital, vocational, and entrepreneurship education—preparing students for real-world careers, innovation, and income opportunities.', 'type' => 'textarea' ),
+		'digitalbridge_hero_cta_primary'       => array( 'label' => __( 'Primary CTA Text', 'digitalbridge' ), 'default' => 'Explore Our Solutions', 'type' => 'text' ),
+		'digitalbridge_hero_cta_primary_link'  => array( 'label' => __( 'Primary CTA Link', 'digitalbridge' ), 'default' => '#solutions', 'type' => 'text' ),
+		'digitalbridge_hero_cta_secondary'     => array( 'label' => __( 'Secondary CTA Text', 'digitalbridge' ), 'default' => 'Partner With Us', 'type' => 'text' ),
+		'digitalbridge_hero_cta_secondary_link'=> array( 'label' => __( 'Secondary CTA Link', 'digitalbridge' ), 'default' => '#partnership', 'type' => 'text' ),
 		'digitalbridge_hero_hud_text'          => array( 'label' => __( 'HUD Overlay Text', 'digitalbridge' ), 'default' => 'Bridging traditional education with digital transformation paradigms.', 'type' => 'textarea' ),
 		'digitalbridge_hero_creators'          => array( 'label' => __( 'Creators Count', 'digitalbridge' ), 'default' => '2.5k+ Creators', 'type' => 'text' ),
 		'digitalbridge_hero_orbital_value'     => array( 'label' => __( 'Orbital Value', 'digitalbridge' ), 'default' => '100%', 'type' => 'text' ),
@@ -438,13 +438,13 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	$about_fields = array(
-		'digitalbridge_about_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Empowering the <br />Next Generation of <br /><span class="db-accent">Learners.</span>', 'type' => 'textarea' ),
-		'digitalbridge_about_desc'      => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'Digital Bridge is a specialized innovation hub within the Afrinoverse Ecosystem.', 'type' => 'textarea' ),
+		'digitalbridge_about_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'About <span class="db-accent">DigitalBridge.</span>', 'type' => 'textarea' ),
+		'digitalbridge_about_desc'      => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy, focused on developing curriculum-aligned learning resources in digital and vocational education.', 'type' => 'textarea' ),
 		'digitalbridge_about_quote'     => array( 'label' => __( 'Overlay Quote', 'digitalbridge' ), 'default' => "We don't just publish books; we bridge the gap between static content and dynamic learning futures.", 'type' => 'textarea' ),
 		'digitalbridge_about_quote_author'=> array( 'label' => __( 'Quote Author', 'digitalbridge' ), 'default' => 'Digital Bridge Team', 'type' => 'text' ),
 		'digitalbridge_about_quote_role'=> array( 'label' => __( 'Quote Role', 'digitalbridge' ), 'default' => 'Innovation Hub', 'type' => 'text' ),
 		'digitalbridge_about_btn'       => array( 'label' => __( 'Button Text', 'digitalbridge' ), 'default' => 'Learn More About Us', 'type' => 'text' ),
-		'digitalbridge_about_highlights'=> array( 'label' => __( 'Highlights (one per line)', 'digitalbridge' ), 'default' => "Educational publishing excellence\nPrint and digital solutions\nInnovation-driven learning resources\nInstitutional partnerships", 'type' => 'textarea' ),
+		'digitalbridge_about_highlights'=> array( 'label' => __( 'Highlights (one per line)', 'digitalbridge' ), 'default' => "Curriculum-aligned resources\nPrint and digital delivery\nTeacher training programmes\nSchool onboarding and support", 'type' => 'textarea' ),
 	);
 
 	foreach ( $about_fields as $id => $args ) {
@@ -476,7 +476,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	db_customizer_field( $wp_customize, 'digitalbridge_services_heading', array(
 		'label'             => __( 'Section Heading (HTML allowed)', 'digitalbridge' ),
 		'section'           => 'digitalbridge_services_section',
-		'default'           => 'What We <span class="db-accent">Deliver.</span>',
+		'default'           => 'We Build Curriculum-Aligned <span class="db-accent">Learning Systems.</span>',
 		'sanitize_callback' => 'wp_kses_post',
 		'control_type'      => 'textarea',
 	) );
@@ -484,7 +484,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	db_customizer_field( $wp_customize, 'digitalbridge_services_desc', array(
 		'label'             => __( 'Section Description', 'digitalbridge' ),
 		'section'           => 'digitalbridge_services_section',
-		'default'           => 'Bridging the gap between traditional publishing and the digital future of education with world-class engineering and pedagogical alignment.',
+		'default'           => 'DigitalBridge combines textbooks, e-learning, and teacher training into one integrated solution designed for real classroom implementation.',
 		'sanitize_callback' => 'sanitize_textarea_field',
 		'control_type'      => 'textarea',
 	) );
@@ -650,11 +650,11 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	$contact_fields = array(
-		'digitalbridge_contact_email'    => array( 'label' => __( 'Email', 'digitalbridge' ), 'default' => 'hello@digitalbridge.pub', 'type' => 'text' ),
-		'digitalbridge_contact_phone'    => array( 'label' => __( 'Phone', 'digitalbridge' ), 'default' => '+234 800 DIGITAL', 'type' => 'text' ),
-		'digitalbridge_contact_address'  => array( 'label' => __( 'Studio Address', 'digitalbridge' ), 'default' => 'Innovation District, Lagos, Nigeria', 'type' => 'text' ),
-		'digitalbridge_contact_heading'  => array( 'label' => __( 'Heading', 'digitalbridge' ), 'default' => "Let's Build Better <br />Learning Together", 'type' => 'textarea' ),
-		'digitalbridge_contact_desc'     => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'Have a publishing project or want to collaborate on institutional solutions?', 'type' => 'textarea' ),
+		'digitalbridge_contact_email'    => array( 'label' => __( 'Email', 'digitalbridge' ), 'default' => 'digitalbridgepublishing@gmail.com', 'type' => 'text' ),
+		'digitalbridge_contact_phone'    => array( 'label' => __( 'Phone', 'digitalbridge' ), 'default' => '+234 [Insert Number]', 'type' => 'text' ),
+		'digitalbridge_contact_address'  => array( 'label' => __( 'Studio Address', 'digitalbridge' ), 'default' => 'Ibadan Digital Academy, Oyo State', 'type' => 'text' ),
+		'digitalbridge_contact_heading'  => array( 'label' => __( 'Heading', 'digitalbridge' ), 'default' => "Contact <span class=\"db-accent\">Us.</span>", 'type' => 'textarea' ),
+		'digitalbridge_contact_desc'     => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'Need curriculum resources, teacher training, or e-learning solutions? Reach out to our team.', 'type' => 'textarea' ),
 	);
 
 	foreach ( $contact_fields as $id => $args ) {
@@ -703,9 +703,9 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	$partnership_fields = array(
-		'digitalbridge_partnership_heading'      => array( 'label' => __( 'Heading', 'digitalbridge' ), 'default' => "Connected for <br />Empowerment", 'type' => 'textarea' ),
-		'digitalbridge_partnership_desc'         => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => "Digital Bridge doesn't work in isolation.", 'type' => 'textarea' ),
-		'digitalbridge_partnership_cta'          => array( 'label' => __( 'CTA Button Text', 'digitalbridge' ), 'default' => 'Join the Network', 'type' => 'text' ),
+		'digitalbridge_partnership_heading'      => array( 'label' => __( 'Heading', 'digitalbridge' ), 'default' => "Transform Learning <span class=\"db-accent\">in Your School.</span>", 'type' => 'textarea' ),
+		'digitalbridge_partnership_desc'         => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => "Partner with DigitalBridge to implement digital and trade subjects effectively, access curriculum-aligned learning resources, equip teachers with modern teaching tools, and prepare students for real-world opportunities.", 'type' => 'textarea' ),
+		'digitalbridge_partnership_cta'          => array( 'label' => __( 'CTA Button Text', 'digitalbridge' ), 'default' => 'Request Partnership', 'type' => 'text' ),
 		'digitalbridge_partnership_partners'     => array( 'label' => __( 'Partner Names (one per line)', 'digitalbridge' ), 'default' => "EduBoard\nLogisticsSync\nAfrinoPay\nEduTech Africa", 'type' => 'textarea' ),
 		'digitalbridge_partnership_stat_1'       => array( 'label' => __( 'Stat 1 Value', 'digitalbridge' ), 'default' => '1,200+', 'type' => 'text' ),
 		'digitalbridge_partnership_stat_1_label' => array( 'label' => __( 'Stat 1 Label', 'digitalbridge' ), 'default' => 'Schools Impacted', 'type' => 'text' ),
@@ -854,9 +854,9 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	$why_fields = array(
-		'digitalbridge_why_label'     => array( 'label' => __( 'Section Label', 'digitalbridge' ), 'default' => 'System Integrity', 'type' => 'text' ),
-		'digitalbridge_why_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Why Partner <span class="db-accent">With Us?</span>', 'type' => 'textarea' ),
-		'digitalbridge_why_desc'      => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'Afrinoverse combines deep pedagogical domain expertise with high-fidelity infrastructure to deliver resources built for 2026 and beyond.', 'type' => 'textarea' ),
+		'digitalbridge_why_label'     => array( 'label' => __( 'Section Label', 'digitalbridge' ), 'default' => 'Why DigitalBridge', 'type' => 'text' ),
+		'digitalbridge_why_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Not Just a Publisher—<span class="db-accent">A Curriculum Implementation Partner.</span>', 'type' => 'textarea' ),
+		'digitalbridge_why_desc'      => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'We deliver learning resources that are curriculum-aligned, teacher-supported, and affordable.', 'type' => 'textarea' ),
 	);
 
 	foreach ( $why_fields as $id => $args ) {
@@ -928,8 +928,8 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	$books_fields = array(
-		'digitalbridge_books_caption'   => array( 'label' => __( 'Caption/Label', 'digitalbridge' ), 'default' => 'Media Catalog', 'type' => 'text' ),
-		'digitalbridge_books_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Featured <span class="db-accent">Publications.</span>', 'type' => 'textarea' ),
+		'digitalbridge_books_caption'   => array( 'label' => __( 'Caption/Label', 'digitalbridge' ), 'default' => 'Products & Solutions', 'type' => 'text' ),
+		'digitalbridge_books_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'Curriculum Resources <span class="db-accent">That Work.</span>', 'type' => 'textarea' ),
 		'digitalbridge_books_link'      => array( 'label' => __( 'Browse Button Text', 'digitalbridge' ), 'default' => 'Browse All Media', 'type' => 'text' ),
 	);
 

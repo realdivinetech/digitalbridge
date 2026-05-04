@@ -128,35 +128,47 @@ class DBCORE_Manifest {
 			'digitalbridge_typo_letter_spacing' => -0.02,
 
 			// Hero section
-			'digitalbridge_hero_badge'        => 'Master Digital Literacies',
-			'digitalbridge_hero_heading_1'    => 'Empowering',
-			'digitalbridge_hero_highlight'    => 'Creativity.',
-			'digitalbridge_hero_heading_2'    => 'Bridging Dreams.',
-			'digitalbridge_hero_desc'        => 'Transforming individual potential through modern digital skills, innovative publishing, and the power of collaborative knowledge sharing.',
-			'digitalbridge_hero_cta_primary' => 'Explore Solutions',
-			'digitalbridge_hero_cta_primary_link' => '/#solutions',
-			'digitalbridge_hero_cta_secondary' => 'Our Mission',
-			'digitalbridge_hero_cta_secondary_link' => '/#about',
+			'digitalbridge_hero_badge'        => 'DigitalBridgeEdu',
+			'digitalbridge_hero_heading_1'    => 'Powering Nigeria\'s Digital',
+			'digitalbridge_hero_highlight'    => '& Skills-Based Curriculum.',
+			'digitalbridge_hero_heading_2'    => '',
+			'digitalbridge_hero_desc'        => 'We equip schools to deliver digital, vocational, and entrepreneurship education—preparing students for real-world careers, innovation, and income opportunities.',
+			'digitalbridge_hero_sub_desc'    => 'DigitalBridge Publishing Studio, through DigitalBridgeEdu, provides curriculum-aligned learning systems that transform classrooms into skill-building environments.',
+			'digitalbridge_hero_cta_primary' => 'Explore Our Solutions',
+			'digitalbridge_hero_cta_primary_link' => '#solutions',
+			'digitalbridge_hero_cta_secondary' => 'Partner With Us',
+			'digitalbridge_hero_cta_secondary_link' => '#partnership',
 			'digitalbridge_hero_image'       => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200',
 
-			// Ecosystem section
-			'digitalbridge_ecosystem_label'   => 'Part of Afrinoverse',
-			'digitalbridge_ecosystem_heading' => 'The Ecosystem of <span style="color:var(--color-primary);">Impact.</span>',
-			'digitalbridge_ecosystem_desc'   => 'DigitalBridge operates as a cornerstone of the Afrinoverse Ecosystem. We leverage a parent network of digital logistics, infrastructure, and financial technology to ensure that educational resources are not just created, but delivered to those who need them most.',
-			'digitalbridge_ecosystem_features' => "Unified Logistics\nDigital Reach\nFintech Integration\nCultural Integrity",
-
 			// About section
-			'digitalbridge_about_heading' => 'Empowering the <br />Next Generation of <br /><span style="color:var(--color-primary);font-style:italic;">Learners.</span>',
-			'digitalbridge_about_desc'    => 'Digital Bridge is a specialized innovation hub within the Afrinoverse Ecosystem. We are focused on delivering impactful educational media, master digital literacies, and scalable knowledge-sharing solutions for the modern age.',
-			'digitalbridge_about_quote'  => 'We don\'t just publish books; we bridge the gap between static content and dynamic learning futures.',
-			'digitalbridge_about_quote_author' => 'Digital Bridge Team',
-			'digitalbridge_about_quote_role'   => 'Innovation Hub',
-			'digitalbridge_about_highlights'   => "Educational publishing excellence\nPrint and digital solutions\nInnovation-driven learning resources\nInstitutional partnerships",
-			'digitalbridge_about_btn'        => 'Learn More About Us',
+			'digitalbridge_about_heading' => 'About <span class="db-accent">DigitalBridge.</span>',
+			'digitalbridge_about_desc'    => 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy, focused on developing curriculum-aligned learning resources in digital and vocational education.',
+			'digitalbridge_about_sub_desc' => 'Through DigitalBridgeEdu, we deliver integrated learning solutions that combine publishing, technology, and training to support schools across Nigeria.',
+			'digitalbridge_about_highlights'   => "Curriculum-aligned resources\nPrint and digital delivery\nTeacher training programmes\nSchool onboarding and support",
+
+			// Services section
+			'digitalbridge_services_heading' => 'We Build Curriculum-Aligned <span class="db-accent">Learning Systems.</span>',
+			'digitalbridge_services_desc'   => 'DigitalBridge combines textbooks, e-learning, and teacher training into one integrated solution designed for real classroom implementation.',
+
+			// Why Choose Us section
+			'digitalbridge_why_label'     => 'Why DigitalBridge',
+			'digitalbridge_why_heading'   => 'Not Just a Publisher—<span class="db-accent">A Curriculum Implementation Partner.</span>',
+			'digitalbridge_why_desc'      => 'We deliver learning resources that are curriculum-aligned, teacher-supported, and affordable.',
+
+			// Partnership section
+			'digitalbridge_partnership_heading' => 'Transform Learning <span class="db-accent">in Your School.</span>',
+			'digitalbridge_partnership_desc'    => 'Partner with DigitalBridge to implement digital and trade subjects effectively, access curriculum-aligned learning resources, equip teachers with modern teaching tools, and prepare students for real-world opportunities.',
+			'digitalbridge_partnership_cta'     => 'Request Partnership',
+
+			// Contact section
+			'digitalbridge_contact_email'   => 'digitalbridgepublishing@gmail.com',
+			'digitalbridge_contact_phone'   => '+234 [Insert Number]',
+			'digitalbridge_contact_address' => 'Ibadan Digital Academy, Oyo State',
+			'digitalbridge_contact_heading' => "Contact <span class=\"db-accent\">Us.</span>",
 
 			// Footer
-			'digitalbridge_footer_description' => 'A specialized innovation hub within the Afrinoverse Ecosystem. Bridging the gap through digital literacy, master skills, and collaborative knowledge sharing.',
-			'digitalbridge_footer_copyright'  => '&copy; 2026 DIGITAL BRIDGE HUB. A SUBSECTION OF AFRINOVERSE.',
+			'digitalbridge_footer_description' => 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy.',
+			'digitalbridge_footer_copyright'  => '&copy; 2026 DigitalBridge Publishing Studio. Beyond Books. Into Skills.',
 
 			// Brand
 			'digitalbridge_brand_suffix' => 'Bridge',
