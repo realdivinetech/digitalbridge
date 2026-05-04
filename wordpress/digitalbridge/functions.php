@@ -488,37 +488,7 @@ function digitalbridge_who_we_serve_shortcode() {
 add_shortcode( 'digitalbridge_who_we_serve', 'digitalbridge_who_we_serve_shortcode' );
 
 
-/**
- * Helper: Check if current page is being edited or rendered by Elementor.
- */
-function digitalbridge_is_elementor_page() {
-	if ( ! did_action( 'elementor/loaded' ) ) {
-		return false;
-	}
 
-	$post_id = get_the_ID();
-	if ( ! $post_id ) {
-		return false;
-	}
-
-	// Check if Elementor is actually enabled for this post
-	return \Elementor\Plugin::$instance->db->is_built_with_elementor( $post_id );
-}
-
-
-
-/**
- * Add theme support for Elementor features.
- */
-function digitalbridge_elementor_support() {
-	add_theme_support( 'elementor' );
-	
-	// Register theme locations for Elementor Pro Theme Builder (if used)
-	add_action( 'elementor/theme/register_locations', function( $elementor_theme_manager ) {
-		$elementor_theme_manager->register_all_core_location();
-	} );
-}
-add_action( 'after_setup_theme', 'digitalbridge_elementor_support' );
 
 
 // Ensure the admin bar is visible for administrators
@@ -615,3 +585,17 @@ function digitalbridge_output_seo_meta() {
 	}
 }
 add_action( 'wp_head', 'digitalbridge_output_seo_meta', 5 );
+
+function digitalbridge_services_shortcode() {
+	ob_start();
+	get_template_part( 'template-parts/sections/services' );
+	return ob_get_clean();
+}
+add_shortcode( 'digitalbridge_services', 'digitalbridge_services_shortcode' );
+
+function digitalbridge_partnership_shortcode() {
+	ob_start();
+	get_template_part( 'template-parts/sections/partnership' );
+	return ob_get_clean();
+}
+add_shortcode( 'digitalbridge_partnership', 'digitalbridge_partnership_shortcode' );

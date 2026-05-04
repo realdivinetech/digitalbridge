@@ -14,6 +14,7 @@ function digitalbridge_kses_svg() {
 			'width'            => true,
 			'height'           => true,
 			'viewBox'          => true,
+			'viewbox'          => true,
 			'fill'             => true,
 			'stroke'           => true,
 			'stroke-width'     => true,

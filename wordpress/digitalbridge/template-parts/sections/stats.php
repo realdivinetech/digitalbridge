@@ -5,7 +5,7 @@
  * @package DigitalBridge
  */
 
-$caption = ( isset( $args['caption'] ) && $args['caption'] !== '' ) ? $args['caption'] : get_theme_mod( 'digitalbridge_stats_caption', __( 'Impact Vision', 'digitalbridge' ) );
+$caption = ( isset( $args['caption'] ) && $args['caption'] !== '' ) ? $args['caption'] : get_theme_mod( 'digitalbridge_stats_caption', __( 'OUR IMPACT VISION', 'digitalbridge' ) );
 $heading = ( isset( $args['heading'] ) && $args['heading'] !== '' ) ? $args['heading'] : get_theme_mod( 'digitalbridge_stats_heading', __( 'Building a Generation That Can <span class="db-accent">Create, Not Just Consume.</span>', 'digitalbridge' ) );
 $footer_text = ( isset( $args['footer_text'] ) && $args['footer_text'] !== '' ) ? $args['footer_text'] : get_theme_mod( 'digitalbridge_stats_footer', __( 'We are committed to expanding access to digital and vocational education, equipping learners with employable skills, supporting schools in curriculum transformation, and driving innovation and entrepreneurship among young people.', 'digitalbridge' ) );
 

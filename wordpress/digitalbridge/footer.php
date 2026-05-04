@@ -13,5 +13,6 @@
 
 <?php wp_footer(); ?>
 
+<script>document.body.classList.add('js-active');</script>
 </body>
 </html>

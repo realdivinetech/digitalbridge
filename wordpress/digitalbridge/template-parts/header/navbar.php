@@ -34,9 +34,10 @@ $is_front     = is_front_page();
 			<div class="db-navbar__desktop">
 				<div class="db-navbar__links">
 					<?php foreach ( $one_page_nav as $item ) :
+						$url = ( is_front_page() ) ? $item['url'] : home_url( '/' ) . $item['url'];
 						$is_active = $is_front && ( '#' . sanitize_title( $item['name'] ) === $item['url'] || ( $item['name'] === 'Home' && $is_front ) );
 						?>
-						<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__link<?php echo $is_active ? esc_attr( ' active' ) : ''; ?>">
+						<a href="<?php echo esc_url( $url ); ?>" class="db-navbar__link<?php echo $is_active ? esc_attr( ' active' ) : ''; ?>">
 							<?php echo esc_html( $item['name'] ); ?>
 						</a>
 					<?php endforeach; ?>
@@ -67,9 +68,10 @@ $is_front     = is_front_page();
 	<div class="db-navbar__mobile-menu" id="mobile-menu">
 		<div class="glass-card">
 			<?php foreach ( $one_page_nav as $item ) :
+				$url = ( is_front_page() ) ? $item['url'] : home_url( '/' ) . $item['url'];
 				$is_active = $is_front && ( $item['name'] === 'Home' );
 				?>
-				<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__mobile-link<?php echo $is_active ? esc_attr( ' active' ) : ''; ?>">
+				<a href="<?php echo esc_url( $url ); ?>" class="db-navbar__mobile-link<?php echo $is_active ? esc_attr( ' active' ) : ''; ?>">
 					<?php echo esc_html( $item['name'] ); ?>
 				</a>
 			<?php endforeach; ?>
