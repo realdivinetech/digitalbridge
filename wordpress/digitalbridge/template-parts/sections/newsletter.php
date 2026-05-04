@@ -20,6 +20,11 @@ $subtext = get_theme_mod( 'digitalbridge_newsletter_subtext', __( 'Join 12,000+ 
 			<form class="db-newsletter__form" id="newsletter-form" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" method="post">
 				<input type="hidden" name="action" value="digitalbridge_newsletter_signup">
 				<?php wp_nonce_field( 'digitalbridge_newsletter_nonce', 'newsletter_nonce' ); ?>
+				<input type="hidden" name="db_form_started" value="<?php echo esc_attr( time() ); ?>">
+				<div style="display:none;">
+					<label for="newsletter-website"><?php esc_html_e( 'Website', 'digitalbridge' ); ?></label>
+					<input type="text" id="newsletter-website" name="db_form_hp" tabindex="-1" autocomplete="off">
+				</div>
 				<input type="email" name="email" placeholder="<?php esc_attr_e( 'Enter your business email', 'digitalbridge' ); ?>" class="db-newsletter__input" required>
 				<button type="submit" class="db-newsletter__btn"><?php esc_html_e( 'Subscribe Now', 'digitalbridge' ); ?></button>
 			</form>

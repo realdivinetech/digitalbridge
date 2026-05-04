@@ -16,8 +16,14 @@ $cta_secondary = (isset($args['cta_secondary']) && $args['cta_secondary'] !== ''
 $cta_secondary_link = (isset($args['cta_secondary_link']) && $args['cta_secondary_link'] !== '') ? $args['cta_secondary_link'] : get_theme_mod( 'digitalbridge_hero_cta_secondary_link', '#partnership' );
 $hero_image   = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : get_theme_mod( 'digitalbridge_hero_image', 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200' );
 $sub_description = (isset($args['sub_description']) && $args['sub_description'] !== '') ? $args['sub_description'] : get_theme_mod( 'digitalbridge_hero_sub_desc', __( 'DigitalBridge Publishing Studio, through DigitalBridgeEdu, provides curriculum-aligned learning systems that transform classrooms into skill-building environments.', 'digitalbridge' ) );
+$creators_count = (isset($args['creators_count']) && $args['creators_count'] !== '') ? $args['creators_count'] : __( 'Nigeria\'s Schools', 'digitalbridge' );
+$creators_label = (isset($args['creators_label']) && $args['creators_label'] !== '') ? $args['creators_label'] : __( 'Skill-Building Environments', 'digitalbridge' );
+$orbital_value = (isset($args['orbital_value']) && $args['orbital_value'] !== '') ? $args['orbital_value'] : __( 'BEYOND', 'digitalbridge' );
+$orbital_label = (isset($args['orbital_label']) && $args['orbital_label'] !== '') ? $args['orbital_label'] : __( 'BOOKS → SKILLS', 'digitalbridge' );
 
-$side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
+$side_indicators_raw = (isset($args['side_indicators_raw']) && $args['side_indicators_raw'] !== '') ? $args['side_indicators_raw'] : "VISION\nLEARN\nHUB\nGROW";
+$side_indicators = array_filter( array_map( 'trim', explode( "\n", $side_indicators_raw ) ) );
+
 ?>
 <section id="hero" class="db-hero">
 	<div class="db-hero__grid"></div>
@@ -76,8 +82,8 @@ $side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
 									<div class="db-hero__creators-avatar"></div>
 								</div>
 								<div class="db-hero__creators-info">
-									<span class="db-hero__creators-count"><?php esc_html_e( 'Nigeria\'s Schools', 'digitalbridge' ); ?></span>
-									<span class="db-hero__creators-label"><?php esc_html_e( 'Skill-Building Environments', 'digitalbridge' ); ?></span>
+									<span class="db-hero__creators-count"><?php echo esc_html( $creators_count ); ?></span>
+									<span class="db-hero__creators-label"><?php echo esc_html( $creators_label ); ?></span>
 								</div>
 							</div>
 							<div class="db-hero__arrow-btn">
@@ -88,8 +94,8 @@ $side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
 				</div>
 
 				<div class="db-hero__orbital">
-					<div class="db-hero__orbital-value"><?php esc_html_e( 'BEYOND', 'digitalbridge' ); ?></div>
-					<div class="db-hero__orbital-label"><?php esc_html_e( 'BOOKS → SKILLS', 'digitalbridge' ); ?></div>
+					<div class="db-hero__orbital-value"><?php echo esc_html( $orbital_value ); ?></div>
+					<div class="db-hero__orbital-label"><?php echo esc_html( $orbital_label ); ?></div>
 				</div>
 			</div>
 		</div>

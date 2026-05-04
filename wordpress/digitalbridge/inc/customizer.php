@@ -354,6 +354,22 @@ function digitalbridge_customizer_register( $wp_customize ) {
 		'control_type'      => 'textarea',
 	) );
 
+	db_customizer_field( $wp_customize, 'digitalbridge_footer_tagline', array(
+		'label'             => __( 'Footer Tagline', 'digitalbridge' ),
+		'section'           => 'digitalbridge_footer_settings',
+		'default'           => 'Beyond Books. Into Skills.',
+		'sanitize_callback' => 'sanitize_text_field',
+		'control_type'      => 'text',
+	) );
+
+	db_customizer_field( $wp_customize, 'digitalbridge_footer_solutions', array(
+		'label'             => __( 'Footer Solutions (one per line)', 'digitalbridge' ),
+		'section'           => 'digitalbridge_footer_settings',
+		'default'           => "Digital Skills\nTrade & Vocational\nEntrepreneurship",
+		'sanitize_callback' => 'sanitize_textarea_field',
+		'control_type'      => 'textarea',
+	) );
+
 	db_customizer_field( $wp_customize, 'digitalbridge_footer_copyright', array(
 		'label'             => __( 'Footer Copyright', 'digitalbridge' ),
 		'section'           => 'digitalbridge_footer_settings',

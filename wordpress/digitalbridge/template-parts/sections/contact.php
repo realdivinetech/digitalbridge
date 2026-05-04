@@ -61,6 +61,11 @@ $heading = ( isset( $args['heading'] ) && $args['heading'] !== '' ) ? $args['hea
 					<form class="db-contact__form" id="contact-form" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" method="post">
 						<input type="hidden" name="action" value="digitalbridge_contact_form">
 						<?php wp_nonce_field( 'digitalbridge_contact_nonce', 'contact_nonce' ); ?>
+						<input type="hidden" name="db_form_started" value="<?php echo esc_attr( time() ); ?>">
+						<div style="display:none;">
+							<label for="contact-website"><?php esc_html_e( 'Website', 'digitalbridge' ); ?></label>
+							<input type="text" id="contact-website" name="db_form_hp" tabindex="-1" autocomplete="off">
+						</div>
 						<div class="db-contact__form-row">
 							<div class="db-contact__field">
 								<label for="contact-name"><?php esc_html_e( 'Full Name', 'digitalbridge' ); ?></label>

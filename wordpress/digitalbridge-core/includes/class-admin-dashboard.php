@@ -35,8 +35,20 @@ class DBCORE_Admin_Dashboard {
 			return get_option( 'dbcore_settings', array() );
 		}
 		$sanitized = array();
-		$sanitized['api_key']       = sanitize_text_field( $input['api_key'] ?? '' );
-		$sanitized['default_email'] = sanitize_email( $input['default_email'] ?? get_option( 'admin_email' ) );
+		$provider_options = array( 'none', 'mailchimp', 'brevo', 'webhook' );
+		$provider         = sanitize_key( $input['newsletter_provider'] ?? 'none' );
+
+		$sanitized['api_key']                       = sanitize_text_field( $input['api_key'] ?? '' );
+		$sanitized['default_email']                 = sanitize_email( $input['default_email'] ?? get_option( 'admin_email' ) );
+		$sanitized['contact_notifications_enabled'] = isset( $input['contact_notifications_enabled'] ) ? 1 : 0;
+		$sanitized['newsletter_provider']           = in_array( $provider, $provider_options, true ) ? $provider : 'none';
+		$sanitized['newsletter_api_key']            = sanitize_text_field( $input['newsletter_api_key'] ?? '' );
+		$sanitized['newsletter_list_id']            = sanitize_text_field( $input['newsletter_list_id'] ?? '' );
+		$sanitized['newsletter_double_opt_in']      = isset( $input['newsletter_double_opt_in'] ) ? 1 : 0;
+		$sanitized['contact_webhook_url']           = esc_url_raw( $input['contact_webhook_url'] ?? '' );
+		$sanitized['newsletter_webhook_url']        = esc_url_raw( $input['newsletter_webhook_url'] ?? '' );
+		$sanitized['webhook_secret']                = sanitize_text_field( $input['webhook_secret'] ?? '' );
+		$sanitized['store_ip_addresses']            = isset( $input['store_ip_addresses'] ) ? 1 : 0;
 		return $sanitized;
 	}
 
@@ -213,6 +225,11 @@ class DBCORE_Admin_Dashboard {
 				'icon'  => 'dashicons-admin-settings',
 			),
 			array(
+				'id'    => 'lead-capture',
+				'label' => __( 'Lead Capture', 'digitalbridge-core' ),
+				'icon'  => 'dashicons-email-alt2',
+			),
+			array(
 				'id'    => 'theme-options',
 				'label' => __( 'Theme Options', 'digitalbridge-core' ),
 				'icon'  => 'dashicons-admin-customizer',
@@ -257,6 +274,9 @@ class DBCORE_Admin_Dashboard {
 				break;
 			case 'settings':
 				self::render_settings_panel();
+				break;
+			case 'lead-capture':
+				self::render_lead_capture_panel();
 				break;
 			case 'theme-options':
 				self::render_theme_options_panel();
@@ -365,6 +385,12 @@ class DBCORE_Admin_Dashboard {
 				'url'   => admin_url( 'admin.php?page=' . self::$menu_slug . '&tab=settings' ),
 			),
 			array(
+				'title' => __( 'Lead Capture', 'digitalbridge-core' ),
+				'desc'  => __( 'Review contact leads and subscribers', 'digitalbridge-core' ),
+				'icon'  => 'dashicons-email-alt2',
+				'url'   => admin_url( 'admin.php?page=' . self::$menu_slug . '&tab=lead-capture' ),
+			),
+			array(
 				'title' => __( 'Theme Options', 'digitalbridge-core' ),
 				'desc'  => __( 'Customize theme behavior', 'digitalbridge-core' ),
 				'icon'  => 'dashicons-admin-customizer',
@@ -422,8 +448,123 @@ class DBCORE_Admin_Dashboard {
 						   class="regular-text">
 					<p class="description"><?php esc_html_e( 'Contact form submissions will be sent to this email.', 'digitalbridge-core' ); ?></p>
 				</div>
+				<div class="dbcore-form__group">
+					<label>
+						<input type="checkbox"
+							   name="dbcore_settings[contact_notifications_enabled]"
+							   value="1"
+							   <?php checked( ! empty( $settings['contact_notifications_enabled'] ) ); ?>>
+						<?php esc_html_e( 'Send contact email notifications', 'digitalbridge-core' ); ?>
+					</label>
+				</div>
+				<div class="dbcore-form__group">
+					<label for="dbcore_newsletter_provider"><?php esc_html_e( 'Newsletter Provider', 'digitalbridge-core' ); ?></label>
+					<select id="dbcore_newsletter_provider" name="dbcore_settings[newsletter_provider]" class="regular-text">
+						<option value="none" <?php selected( $settings['newsletter_provider'] ?? 'none', 'none' ); ?>><?php esc_html_e( 'Store Locally Only', 'digitalbridge-core' ); ?></option>
+						<option value="mailchimp" <?php selected( $settings['newsletter_provider'] ?? '', 'mailchimp' ); ?>><?php esc_html_e( 'Mailchimp', 'digitalbridge-core' ); ?></option>
+						<option value="brevo" <?php selected( $settings['newsletter_provider'] ?? '', 'brevo' ); ?>><?php esc_html_e( 'Brevo', 'digitalbridge-core' ); ?></option>
+						<option value="webhook" <?php selected( $settings['newsletter_provider'] ?? '', 'webhook' ); ?>><?php esc_html_e( 'Custom Webhook', 'digitalbridge-core' ); ?></option>
+					</select>
+					<p class="description"><?php esc_html_e( 'Choose where newsletter signups should sync after being stored locally.', 'digitalbridge-core' ); ?></p>
+				</div>
+				<div class="dbcore-form__group">
+					<label for="dbcore_newsletter_api_key"><?php esc_html_e( 'Newsletter API Key', 'digitalbridge-core' ); ?></label>
+					<input type="password"
+						   id="dbcore_newsletter_api_key"
+						   name="dbcore_settings[newsletter_api_key]"
+						   value="<?php echo esc_attr( $settings['newsletter_api_key'] ?? '' ); ?>"
+						   class="regular-text">
+					<p class="description"><?php esc_html_e( 'Used for Mailchimp or Brevo newsletter sync.', 'digitalbridge-core' ); ?></p>
+				</div>
+				<div class="dbcore-form__group">
+					<label for="dbcore_newsletter_list_id"><?php esc_html_e( 'Audience / List ID', 'digitalbridge-core' ); ?></label>
+					<input type="text"
+						   id="dbcore_newsletter_list_id"
+						   name="dbcore_settings[newsletter_list_id]"
+						   value="<?php echo esc_attr( $settings['newsletter_list_id'] ?? '' ); ?>"
+						   class="regular-text">
+					<p class="description"><?php esc_html_e( 'Mailchimp audience ID or Brevo list ID.', 'digitalbridge-core' ); ?></p>
+				</div>
+				<div class="dbcore-form__group">
+					<label>
+						<input type="checkbox"
+							   name="dbcore_settings[newsletter_double_opt_in]"
+							   value="1"
+							   <?php checked( ! empty( $settings['newsletter_double_opt_in'] ) ); ?>>
+						<?php esc_html_e( 'Use double opt-in when supported', 'digitalbridge-core' ); ?>
+					</label>
+				</div>
+				<div class="dbcore-form__group">
+					<label for="dbcore_contact_webhook_url"><?php esc_html_e( 'Contact Webhook URL', 'digitalbridge-core' ); ?></label>
+					<input type="url"
+						   id="dbcore_contact_webhook_url"
+						   name="dbcore_settings[contact_webhook_url]"
+						   value="<?php echo esc_attr( $settings['contact_webhook_url'] ?? '' ); ?>"
+						   class="regular-text">
+					<p class="description"><?php esc_html_e( 'Optional webhook destination for contact leads, e.g. Zapier or Make.', 'digitalbridge-core' ); ?></p>
+				</div>
+				<div class="dbcore-form__group">
+					<label for="dbcore_newsletter_webhook_url"><?php esc_html_e( 'Newsletter Webhook URL', 'digitalbridge-core' ); ?></label>
+					<input type="url"
+						   id="dbcore_newsletter_webhook_url"
+						   name="dbcore_settings[newsletter_webhook_url]"
+						   value="<?php echo esc_attr( $settings['newsletter_webhook_url'] ?? '' ); ?>"
+						   class="regular-text">
+					<p class="description"><?php esc_html_e( 'Used only when the provider is set to Custom Webhook.', 'digitalbridge-core' ); ?></p>
+				</div>
+				<div class="dbcore-form__group">
+					<label for="dbcore_webhook_secret"><?php esc_html_e( 'Webhook Secret', 'digitalbridge-core' ); ?></label>
+					<input type="password"
+						   id="dbcore_webhook_secret"
+						   name="dbcore_settings[webhook_secret]"
+						   value="<?php echo esc_attr( $settings['webhook_secret'] ?? '' ); ?>"
+						   class="regular-text">
+					<p class="description"><?php esc_html_e( 'If set, the plugin signs webhook requests with an HMAC header.', 'digitalbridge-core' ); ?></p>
+				</div>
+				<div class="dbcore-form__group">
+					<label>
+						<input type="checkbox"
+							   name="dbcore_settings[store_ip_addresses]"
+							   value="1"
+							   <?php checked( ! empty( $settings['store_ip_addresses'] ) ); ?>>
+						<?php esc_html_e( 'Store IP addresses with submissions', 'digitalbridge-core' ); ?>
+					</label>
+				</div>
 				<?php submit_button( __( 'Save Settings', 'digitalbridge-core' ) ); ?>
 			</form>
+		</div>
+		<?php
+	}
+
+	private static function render_lead_capture_panel() {
+		$counts = DBCORE_Lead_Capture::get_counts();
+		$settings = DBCORE_Lead_Capture::get_settings();
+		$export_nonce = wp_create_nonce( 'dbcore_export_leads' );
+		?>
+		<div class="dbcore-panel">
+			<h2 class="dbcore-panel__title"><?php esc_html_e( 'Lead Capture', 'digitalbridge-core' ); ?></h2>
+			<p class="dbcore-panel__desc"><?php esc_html_e( 'All contact submissions and newsletter signups are stored locally first, then synced to your chosen provider.', 'digitalbridge-core' ); ?></p>
+			<div class="dbcore-ie-grid">
+				<div class="dbcore-ie-card">
+					<h3><?php esc_html_e( 'Contact Leads', 'digitalbridge-core' ); ?></h3>
+					<p><?php echo esc_html( sprintf( _n( '%d lead stored locally.', '%d leads stored locally.', $counts['contacts'], 'digitalbridge-core' ), $counts['contacts'] ) ); ?></p>
+					<p><a class="button button-primary" href="<?php echo esc_url( admin_url( 'edit.php?post_type=' . DBCORE_Lead_Capture::CONTACT_POST_TYPE ) ); ?>"><?php esc_html_e( 'View Leads', 'digitalbridge-core' ); ?></a></p>
+					<p><a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=dbcore_export_contact_leads' ), 'dbcore_export_leads' ) ); ?>"><?php esc_html_e( 'Export Leads CSV', 'digitalbridge-core' ); ?></a></p>
+				</div>
+				<div class="dbcore-ie-card">
+					<h3><?php esc_html_e( 'Newsletter Subscribers', 'digitalbridge-core' ); ?></h3>
+					<p><?php echo esc_html( sprintf( _n( '%d subscriber stored locally.', '%d subscribers stored locally.', $counts['subscribers'], 'digitalbridge-core' ), $counts['subscribers'] ) ); ?></p>
+					<p><a class="button button-primary" href="<?php echo esc_url( admin_url( 'edit.php?post_type=' . DBCORE_Lead_Capture::SUBSCRIBER_POST_TYPE ) ); ?>"><?php esc_html_e( 'View Subscribers', 'digitalbridge-core' ); ?></a></p>
+					<p><a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=dbcore_export_subscribers' ), 'dbcore_export_leads' ) ); ?>"><?php esc_html_e( 'Export Subscribers CSV', 'digitalbridge-core' ); ?></a></p>
+				</div>
+				<div class="dbcore-ie-card">
+					<h3><?php esc_html_e( 'Sync Status', 'digitalbridge-core' ); ?></h3>
+					<p><strong><?php esc_html_e( 'Notification email:', 'digitalbridge-core' ); ?></strong> <?php echo esc_html( $settings['default_email'] ?? get_option( 'admin_email' ) ); ?></p>
+					<p><strong><?php esc_html_e( 'Newsletter provider:', 'digitalbridge-core' ); ?></strong> <?php echo esc_html( strtoupper( $settings['newsletter_provider'] ?? 'NONE' ) ); ?></p>
+					<p><strong><?php esc_html_e( 'Double opt-in:', 'digitalbridge-core' ); ?></strong> <?php echo ! empty( $settings['newsletter_double_opt_in'] ) ? esc_html__( 'Enabled', 'digitalbridge-core' ) : esc_html__( 'Disabled', 'digitalbridge-core' ); ?></p>
+					<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::$menu_slug . '&tab=settings' ) ); ?>"><?php esc_html_e( 'Open Capture Settings', 'digitalbridge-core' ); ?></a></p>
+				</div>
+			</div>
 		</div>
 		<?php
 	}

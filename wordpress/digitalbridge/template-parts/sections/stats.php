@@ -9,7 +9,7 @@ $caption = ( isset( $args['caption'] ) && $args['caption'] !== '' ) ? $args['cap
 $heading = ( isset( $args['heading'] ) && $args['heading'] !== '' ) ? $args['heading'] : get_theme_mod( 'digitalbridge_stats_heading', __( 'Building a Generation That Can <span class="db-accent">Create, Not Just Consume.</span>', 'digitalbridge' ) );
 $footer_text = ( isset( $args['footer_text'] ) && $args['footer_text'] !== '' ) ? $args['footer_text'] : get_theme_mod( 'digitalbridge_stats_footer', __( 'We are committed to expanding access to digital and vocational education, equipping learners with employable skills, supporting schools in curriculum transformation, and driving innovation and entrepreneurship among young people.', 'digitalbridge' ) );
 
-$vision_items = array(
+$vision_items = (isset($args['vision_items']) && is_array($args['vision_items'])) ? $args['vision_items'] : array(
 	__( 'Expanding access to digital and vocational education', 'digitalbridge' ),
 	__( 'Equipping learners with employable skills', 'digitalbridge' ),
 	__( 'Supporting schools in curriculum transformation', 'digitalbridge' ),

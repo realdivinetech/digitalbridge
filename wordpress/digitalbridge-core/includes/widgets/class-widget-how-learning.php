@@ -39,6 +39,35 @@ class DBCORE_Widget_How_Learning extends \Elementor\Widget_Base {
 			'default' => __( 'From concept to classroom — our proven methodology turns raw knowledge into engaging experiences.', 'digitalbridge-core' ),
 		) );
 
+		$repeater = new \Elementor\Repeater();
+		$repeater->add_control( 'num', array(
+			'label'   => __( 'Number (e.g. 01)', 'digitalbridge-core' ),
+			'type'    => \Elementor\Controls_Manager::TEXT,
+			'default' => '01',
+		) );
+		$repeater->add_control( 'title', array(
+			'label'   => __( 'Title', 'digitalbridge-core' ),
+			'type'    => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Step Title', 'digitalbridge-core' ),
+		) );
+		$repeater->add_control( 'desc', array(
+			'label'   => __( 'Description', 'digitalbridge-core' ),
+			'type'    => \Elementor\Controls_Manager::TEXTAREA,
+		) );
+
+		$this->add_control( 'steps', array(
+			'label'   => __( 'Steps', 'digitalbridge-core' ),
+			'type'    => \Elementor\Controls_Manager::REPEATER,
+			'fields'  => $repeater->get_controls(),
+			'default' => array(
+				array( 'num' => '01', 'title' => 'Learn', 'desc' => 'Clear, simplified concepts' ),
+				array( 'num' => '02', 'title' => 'Practice', 'desc' => 'Guided exercises and activities' ),
+				array( 'num' => '03', 'title' => 'Build', 'desc' => 'Real-world projects' ),
+				array( 'num' => '04', 'title' => 'Apply', 'desc' => 'Skills linked to income opportunities' ),
+			),
+			'title_field' => '{{{ num }}} - {{{ title }}}',
+		) );
+
 		$this->end_controls_section();
 	}
 
@@ -48,6 +77,7 @@ class DBCORE_Widget_How_Learning extends \Elementor\Widget_Base {
 			'caption'     => $s['caption'],
 			'heading'     => $s['heading'],
 			'description' => $s['description'],
+			'steps'       => isset( $s['steps'] ) && is_array( $s['steps'] ) ? $s['steps'] : array(),
 		) );
 	}
 }

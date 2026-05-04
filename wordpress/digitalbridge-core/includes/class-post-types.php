@@ -114,6 +114,34 @@ class DBCORE_Post_Types {
 			'show_in_rest'  => true,
 			'menu_icon'     => 'dashicons-download',
 		) );
+
+		self::register( 'db_contact_lead', array(
+			'name'               => __( 'Contact Leads', 'digitalbridge-core' ),
+			'singular'           => __( 'Contact Lead', 'digitalbridge-core' ),
+			'description'        => __( 'Captured contact form submissions.', 'digitalbridge-core' ),
+			'supports'           => array( 'title' ),
+			'public'             => false,
+			'has_archive'        => false,
+			'rewrite'            => false,
+			'exclude_from_search'=> true,
+			'publicly_queryable' => false,
+			'show_in_rest'       => false,
+			'menu_icon'          => 'dashicons-email-alt2',
+		) );
+
+		self::register( 'db_subscriber', array(
+			'name'               => __( 'Subscribers', 'digitalbridge-core' ),
+			'singular'           => __( 'Subscriber', 'digitalbridge-core' ),
+			'description'        => __( 'Captured newsletter subscribers.', 'digitalbridge-core' ),
+			'supports'           => array( 'title' ),
+			'public'             => false,
+			'has_archive'        => false,
+			'rewrite'            => false,
+			'exclude_from_search'=> true,
+			'publicly_queryable' => false,
+			'show_in_rest'       => false,
+			'menu_icon'          => 'dashicons-groups',
+		) );
 	}
 
 	private static function register( $post_type, $args ) {

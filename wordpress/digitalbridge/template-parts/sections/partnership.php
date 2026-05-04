@@ -8,11 +8,11 @@
 $heading = ( isset( $args['heading'] ) && $args['heading'] !== '' ) ? $args['heading'] : get_theme_mod( 'digitalbridge_partnership_heading', __( 'Transform Learning <span class="db-accent">in Your School.</span>', 'digitalbridge' ) );
 $intro = __( 'Partner with DigitalBridge to:', 'digitalbridge' );
 
-$partnership_items = array(
-	__( 'Implement digital and trade subjects effectively', 'digitalbridge' ),
-	__( 'Access curriculum-aligned learning resources', 'digitalbridge' ),
-	__( 'Equip teachers with modern teaching tools', 'digitalbridge' ),
-	__( 'Prepare students for real-world opportunities', 'digitalbridge' ),
+$partnership_items = (isset($args['partnership_items']) && is_array($args['partnership_items'])) ? $args['partnership_items'] : array(
+	array('text' => __( 'Implement digital and trade subjects effectively', 'digitalbridge' )),
+	array('text' => __( 'Access curriculum-aligned learning resources', 'digitalbridge' )),
+	array('text' => __( 'Equip teachers with modern teaching tools', 'digitalbridge' )),
+	array('text' => __( 'Prepare students for real-world opportunities', 'digitalbridge' )),
 );
 ?>
 <section id="partnership" class="db-partnership">
@@ -29,7 +29,7 @@ $partnership_items = array(
 					<div class="db-partnership__item-icon">
 						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
 					</div>
-					<p class="db-partnership__item-text"><?php echo esc_html( $item ); ?></p>
+					<p class="db-partnership__item-text"><?php echo esc_html( is_array($item) ? $item['text'] : $item ); ?></p>
 				</div>
 			<?php endforeach; ?>
 		</div>

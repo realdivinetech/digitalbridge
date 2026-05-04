@@ -38,16 +38,44 @@ class DBCORE_Widget_Partnership extends \Elementor\Widget_Base {
 			'default' => "EduBoard\nLogisticsSync\nAfrinoPay\nEduTech Africa",
 		) );
 
+		$repeater = new \Elementor\Repeater();
+		$repeater->add_control( 'text', array(
+			'label' => __( 'Item Text', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+		) );
+
+		$this->add_control( 'partnership_items', array(
+			'label' => __( 'Partnership Items', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::REPEATER,
+			'fields' => $repeater->get_controls(),
+			'default' => array(
+				array( 'text' => __( 'Implement digital and trade subjects effectively', 'digitalbridge-core' ) ),
+				array( 'text' => __( 'Access curriculum-aligned learning resources', 'digitalbridge-core' ) ),
+				array( 'text' => __( 'Equip teachers with modern teaching tools', 'digitalbridge-core' ) ),
+				array( 'text' => __( 'Prepare students for real-world opportunities', 'digitalbridge-core' ) ),
+			),
+			'title_field' => '{{{ text }}}',
+		) );
+
 		$this->end_controls_section();
 	}
 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
+		
+		$items_array = array();
+		if ( ! empty( $settings['partnership_items'] ) ) {
+			foreach ( $settings['partnership_items'] as $item ) {
+				$items_array[] = $item;
+			}
+		}
+
 		$args = array(
 			'heading'      => $settings['heading'],
 			'desc'         => $settings['description'],
 			'cta_text'     => $settings['cta_text'],
 			'partners_raw' => $settings['partners_raw'],
+			'partnership_items' => $items_array,
 		);
 		get_template_part( 'template-parts/sections/partnership', null, $args );
 	}

@@ -19,6 +19,11 @@ class DBCORE_Ajax_Handlers {
 			wp_send_json_error( __( 'Security check failed.', 'digitalbridge-core' ) );
 		}
 
+		$guard_check = DBCORE_Lead_Capture::validate_submission_guard( $_POST );
+		if ( is_wp_error( $guard_check ) ) {
+			wp_send_json_error( $guard_check->get_error_message() );
+		}
+
 		$name    = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
 		$email   = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
 		$subject = sanitize_text_field( wp_unslash( $_POST['subject'] ?? '' ) );
@@ -32,32 +37,27 @@ class DBCORE_Ajax_Handlers {
 			wp_send_json_error( __( 'Please enter a valid email address.', 'digitalbridge-core' ) );
 		}
 
-		$to      = get_option( 'admin_email' );
-		$safe_name = str_replace( array( "\r", "\n", '<', '>', '"' ), '', $name );
-		$safe_email = sanitize_email( $email );
-		if ( ! is_email( $safe_email ) ) {
-			wp_send_json_error( __( 'Please enter a valid email address.', 'digitalbridge-core' ) );
-		}
-		$headers = array(
-			'Content-Type: text/html; charset=UTF-8',
-			sprintf( 'Reply-To: %s <%s>', $safe_name, $safe_email ),
-		);
-		$body = sprintf(
-			"<h2>%s</h2><p><strong>%s:</strong> %s</p><p><strong>%s:</strong> %s</p><p><strong>%s:</strong> %s</p><p><strong>%s:</strong><br>%s</p>",
-			esc_html__( 'New Contact Form Submission', 'digitalbridge-core' ),
-			esc_html__( 'Name', 'digitalbridge-core' ), esc_html( $name ),
-			esc_html__( 'Email', 'digitalbridge-core' ), esc_html( $email ),
-			esc_html__( 'Subject', 'digitalbridge-core' ), esc_html( $subject ),
-			esc_html__( 'Message', 'digitalbridge-core' ), nl2br( esc_html( $message ) )
+		$lead_id = DBCORE_Lead_Capture::store_contact_submission(
+			array(
+				'name'    => $name,
+				'email'   => $email,
+				'subject' => $subject,
+				'message' => $message,
+			)
 		);
 
-		$sent = wp_mail( $to, '[DigitalBridge] ' . $subject, $body, $headers );
-
-		if ( $sent ) {
-			wp_send_json_success( __( 'Message sent successfully!', 'digitalbridge-core' ) );
-		} else {
-			wp_send_json_error( __( 'Failed to send message. Please try again.', 'digitalbridge-core' ) );
+		if ( is_wp_error( $lead_id ) ) {
+			wp_send_json_error( $lead_id->get_error_message() );
 		}
+
+		$notification_result = DBCORE_Lead_Capture::send_contact_notification( $lead_id );
+		$webhook_result      = DBCORE_Lead_Capture::sync_contact_webhook( $lead_id );
+
+		if ( is_wp_error( $notification_result ) || is_wp_error( $webhook_result ) ) {
+			wp_send_json_success( __( 'Your message has been received and saved. Follow-up delivery will continue in the background.', 'digitalbridge-core' ) );
+		}
+
+		wp_send_json_success( __( 'Message sent successfully!', 'digitalbridge-core' ) );
 	}
 
 	public static function handle_newsletter_signup() {
@@ -66,13 +66,31 @@ class DBCORE_Ajax_Handlers {
 			wp_send_json_error( __( 'Security check failed.', 'digitalbridge-core' ) );
 		}
 
+		$guard_check = DBCORE_Lead_Capture::validate_submission_guard( $_POST );
+		if ( is_wp_error( $guard_check ) ) {
+			wp_send_json_error( $guard_check->get_error_message() );
+		}
+
 		$email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
 
 		if ( ! is_email( $email ) ) {
 			wp_send_json_error( __( 'Please enter a valid email.', 'digitalbridge-core' ) );
 		}
 
-		do_action( 'digitalbridge_newsletter_subscribed', $email );
+		$subscriber_id = DBCORE_Lead_Capture::store_newsletter_signup(
+			array(
+				'email' => $email,
+			)
+		);
+
+		if ( is_wp_error( $subscriber_id ) ) {
+			wp_send_json_error( $subscriber_id->get_error_message() );
+		}
+
+		$sync_result = DBCORE_Lead_Capture::sync_newsletter_subscriber( $subscriber_id );
+		if ( is_wp_error( $sync_result ) ) {
+			wp_send_json_success( __( 'Subscription saved locally. Remote email sync is pending setup or retry.', 'digitalbridge-core' ) );
+		}
 
 		wp_send_json_success( __( 'Successfully subscribed!', 'digitalbridge-core' ) );
 	}

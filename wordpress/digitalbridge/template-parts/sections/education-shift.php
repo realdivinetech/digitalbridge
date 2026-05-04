@@ -8,7 +8,7 @@
 $caption  = ( isset( $args['caption'] ) && $args['caption'] !== '' )  ? $args['caption']  : __( 'OUR MISSION', 'digitalbridge' );
 $heading  = ( isset( $args['heading'] ) && $args['heading'] !== '' )  ? $args['heading']  : __( 'Nigeria’s New Curriculum <span class="db-accent">Requires a New Approach.</span>', 'digitalbridge' );
 
-$curriculum_data = array(
+$curriculum_data = (isset($args['curriculum_data']) && is_array($args['curriculum_data'])) ? $args['curriculum_data'] : array(
 	array(
 		'text' => __( 'Digital Technologies as a core subject', 'digitalbridge' ),
 		'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>'
@@ -22,6 +22,8 @@ $curriculum_data = array(
 		'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
 	),
 );
+
+$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800';
 
 $challenges_raw = ( isset( $args['challenges_raw'] ) && $args['challenges_raw'] !== '' ) ? $args['challenges_raw'] : get_theme_mod( 'digitalbridge_shift_challenges', "Limited practical teaching resources\nLack of structured digital and trade content\nInsufficient teacher capacity for skill-based learning" );
 $challenges = array_filter( array_map( 'trim', explode( "\n", $challenges_raw ) ) );
@@ -73,7 +75,7 @@ $closing  = ( isset( $args['closing'] ) && $args['closing'] !== '' ) ? $args['cl
 			</div>
 			<div class="db-education-shift__image animate-on-scroll animate-fade-in-right">
 				<div class="db-education-shift__img-wrapper glass-card">
-					<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800" alt="<?php esc_attr_e( 'Students learning digital skills', 'digitalbridge' ); ?>">
+					<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php esc_attr_e( 'Students learning digital skills', 'digitalbridge' ); ?>">
 					<div class="db-education-shift__img-overlay"></div>
 					<div class="db-education-shift__img-badge animate-pulse">
 						<span class="db-education-shift__badge-icon">✓</span>

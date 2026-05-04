@@ -31,6 +31,7 @@ require_once DBCORE_DIR . 'includes/class-taxonomies.php';
 require_once DBCORE_DIR . 'includes/class-shortcodes.php';
 require_once DBCORE_DIR . 'includes/class-ajax-handlers.php';
 require_once DBCORE_DIR . 'includes/class-rest-api.php';
+require_once DBCORE_DIR . 'includes/class-lead-capture.php';
 require_once DBCORE_DIR . 'includes/class-meta-boxes.php';
 /* ============================================================
    Elementor Integration
@@ -95,12 +96,13 @@ function dbcore_init() {
 	DBCORE_Taxonomies::register_all();
 	DBCORE_Shortcodes::register_all();
 	DBCORE_REST_API::register_all();
+	DBCORE_Ajax_Handlers::register_all();
+	DBCORE_Lead_Capture::init();
 
 	/* Admin-only initialization */
 	if ( is_admin() ) {
 		DBCORE_Admin_Dashboard::init();
 		DBCORE_Meta_Boxes::init();
-		DBCORE_Ajax_Handlers::register_all();
 	}
 
 	load_plugin_textdomain( 'digitalbridge-core', false, dirname( DBCORE_BASENAME ) . '/languages' );

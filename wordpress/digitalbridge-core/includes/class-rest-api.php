@@ -70,25 +70,32 @@ class DBCORE_REST_API {
 			return new WP_Error( 'missing_fields', __( 'Please fill in all required fields.', 'digitalbridge-core' ), array( 'status' => 400 ) );
 		}
 
-		$to      = get_option( 'admin_email' );
-		$safe_name = str_replace( array( "\r", "\n", '<', '>', '"' ), '', $name );
-		$safe_email = sanitize_email( $params['email'] ?? '' );
-		if ( ! is_email( $safe_email ) ) {
+		if ( ! is_email( $email ) ) {
 			return new WP_Error( 'invalid_email', __( 'Invalid email.', 'digitalbridge-core' ), array( 'status' => 400 ) );
 		}
-		$headers = array(
-			'Content-Type: text/html; charset=UTF-8',
-			sprintf( 'Reply-To: %s <%s>', $safe_name, $safe_email ),
-		);
-		$body    = sprintf( "<p><strong>%s:</strong> %s</p><p><strong>%s:</strong> %s</p><p><strong>%s:</strong> %s</p><p><strong>%s:</strong><br>%s</p>",
-			__( 'Name', 'digitalbridge-core' ), esc_html( $name ),
-			__( 'Email', 'digitalbridge-core' ), esc_html( $email ),
-			__( 'Subject', 'digitalbridge-core' ), esc_html( $subject ),
-			__( 'Message', 'digitalbridge-core' ), nl2br( esc_html( $message ) )
+
+		$lead_id = DBCORE_Lead_Capture::store_contact_submission(
+			array(
+				'name'    => $name,
+				'email'   => $email,
+				'subject' => $subject,
+				'message' => $message,
+			)
 		);
 
-		$sent = wp_mail( $to, '[DigitalBridge REST] ' . $subject, $body, $headers );
-		return $sent ? rest_ensure_response( array( 'success' => true ) ) : new WP_Error( 'mail_failed', __( 'Failed to send.', 'digitalbridge-core' ), array( 'status' => 500 ) );
+		if ( is_wp_error( $lead_id ) ) {
+			return new WP_Error( 'lead_store_failed', $lead_id->get_error_message(), array( 'status' => 500 ) );
+		}
+
+		DBCORE_Lead_Capture::send_contact_notification( $lead_id );
+		DBCORE_Lead_Capture::sync_contact_webhook( $lead_id );
+
+		return rest_ensure_response(
+			array(
+				'success' => true,
+				'lead_id' => $lead_id,
+			)
+		);
 	}
 
 	public static function handle_newsletter( $request ) {
@@ -99,8 +106,24 @@ class DBCORE_REST_API {
 			return new WP_Error( 'invalid_email', __( 'Invalid email.', 'digitalbridge-core' ), array( 'status' => 400 ) );
 		}
 
-		do_action( 'digitalbridge_newsletter_subscribed', $email );
-		return rest_ensure_response( array( 'success' => true ) );
+		$subscriber_id = DBCORE_Lead_Capture::store_newsletter_signup(
+			array(
+				'email' => $email,
+			)
+		);
+
+		if ( is_wp_error( $subscriber_id ) ) {
+			return new WP_Error( 'subscriber_store_failed', $subscriber_id->get_error_message(), array( 'status' => 500 ) );
+		}
+
+		DBCORE_Lead_Capture::sync_newsletter_subscriber( $subscriber_id );
+
+		return rest_ensure_response(
+			array(
+				'success'       => true,
+				'subscriber_id' => $subscriber_id,
+			)
+		);
 	}
 
 	public static function search_resources( $request ) {

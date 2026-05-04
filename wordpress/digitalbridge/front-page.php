@@ -41,20 +41,14 @@ if ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_loca
 		// What We Do (Solutions)
 		get_template_part( 'template-parts/sections/services' );
 
-		// Detailed Solutions (Imported from Services page)
-		get_template_part( 'template-parts/sections/detailed-services' );
-
 		// Core Pillars (Digital Skills, Trade, Entrepreneurship)
 		get_template_part( 'template-parts/sections/core-pillars' );
 
 		// How Learning Works (Learn, Practice, Build, Apply)
 		get_template_part( 'template-parts/sections/how-learning-works' );
 
-        // Learning Library (temporarily removed): keep the hero and primary sections only
-        // get_template_part( 'template-parts/sections/featured-books' );
-
-		// Resources List (Imported from Resources page)
-		get_template_part( 'template-parts/sections/resources-list' );
+		// Products & Solutions
+		get_template_part( 'template-parts/sections/featured-books' );
 
 		// Who We Serve
 		get_template_part( 'template-parts/sections/who-we-serve' );

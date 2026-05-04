@@ -39,6 +39,31 @@ class DBCORE_Widget_Who_We_Serve extends \Elementor\Widget_Base {
 			'default' => __( 'We partner with the people and institutions shaping the future of education.', 'digitalbridge-core' ),
 		) );
 
+		$repeater = new \Elementor\Repeater();
+		$repeater->add_control( 'title', array(
+			'label'   => __( 'Title', 'digitalbridge-core' ),
+			'type'    => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Audience Title', 'digitalbridge-core' ),
+		) );
+		$repeater->add_control( 'desc', array(
+			'label'   => __( 'Description', 'digitalbridge-core' ),
+			'type'    => \Elementor\Controls_Manager::TEXTAREA,
+		) );
+		$repeater->add_control( 'icon', array(
+			'label'   => __( 'Icon (SVG/HTML)', 'digitalbridge-core' ),
+			'type'    => \Elementor\Controls_Manager::TEXTAREA,
+		) );
+
+		$this->add_control( 'audiences', array(
+			'label'   => __( 'Audiences', 'digitalbridge-core' ),
+			'type'    => \Elementor\Controls_Manager::REPEATER,
+			'fields'  => $repeater->get_controls(),
+			'default' => array(
+				array( 'title' => 'Primary & Secondary Schools', 'desc' => 'Equipping schools...' ),
+			),
+			'title_field' => '{{{ title }}}',
+		) );
+
 		$this->end_controls_section();
 	}
 
@@ -48,6 +73,7 @@ class DBCORE_Widget_Who_We_Serve extends \Elementor\Widget_Base {
 			'caption'     => $s['caption'],
 			'heading'     => $s['heading'],
 			'description' => $s['description'],
+			'audiences'   => isset($s['audiences']) && is_array($s['audiences']) ? $s['audiences'] : array(),
 		) );
 	}
 }

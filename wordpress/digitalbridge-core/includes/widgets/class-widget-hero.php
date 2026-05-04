@@ -75,17 +75,27 @@ class DBCORE_Widget_Hero extends \Elementor\Widget_Base {
 		$this->add_control( 'creators_count', array(
 			'label' => __( 'Creators Count', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::TEXT,
-			'default' => __( '2.5k+ Creators', 'digitalbridge' ),
+			'default' => __( 'Nigeria\'s Schools', 'digitalbridge' ),
+		) );
+		$this->add_control( 'creators_label', array(
+			'label' => __( 'Creators Label', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Skill-Building Environments', 'digitalbridge' ),
 		) );
 		$this->add_control( 'orbital_value', array(
 			'label' => __( 'Orbital Value', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::TEXT,
-			'default' => '100%',
+			'default' => 'BEYOND',
 		) );
 		$this->add_control( 'orbital_label', array(
 			'label' => __( 'Orbital Label', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::TEXT,
-			'default' => __( 'EMPOWERMENT', 'digitalbridge' ),
+			'default' => __( 'BOOKS → SKILLS', 'digitalbridge' ),
+		) );
+		$this->add_control( 'side_indicators_raw', array(
+			'label' => __( 'Side Indicators (one per line)', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => "VISION\nLEARN\nHUB\nGROW",
 		) );
 
 		$this->end_controls_section();
@@ -106,8 +116,11 @@ class DBCORE_Widget_Hero extends \Elementor\Widget_Base {
 			'hero_image' => isset($settings['hero_image']['url']) ? $settings['hero_image']['url'] : '',
 			'hud_text' => $settings['hud_text'],
 			'creators_count' => $settings['creators_count'],
+			'creators_label' => $settings['creators_label'],
 			'orbital_value' => $settings['orbital_value'],
 			'orbital_label' => $settings['orbital_label'],
+			'side_indicators_raw' => $settings['side_indicators_raw'],
+			'sub_description' => $settings['hud_text'], // Alias for hud_text
 		);
 		get_template_part( 'template-parts/sections/hero', null, $args );
 	}

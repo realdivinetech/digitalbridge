@@ -14,8 +14,10 @@ $nav_items = array(
 	array( 'name' => __( 'Contact', 'digitalbridge' ),     'path' => '#contact' ),
 );
 
-$solutions = array( 'Digital Skills', 'Trade & Vocational', 'Entrepreneurship' );
+$solutions_raw = get_theme_mod( 'digitalbridge_footer_solutions', "Digital Skills\nTrade & Vocational\nEntrepreneurship" );
+$solutions = array_filter( array_map( 'trim', explode( "\n", $solutions_raw ) ) );
 
+$footer_tagline = get_theme_mod( 'digitalbridge_footer_tagline', __( 'Beyond Books. Into Skills.', 'digitalbridge' ) );
 $footer_desc = get_theme_mod( 'digitalbridge_footer_description', __( 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy.', 'digitalbridge' ) );
 $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('Y') . ' DigitalBridge Publishing Studio. Beyond Books. Into Skills.' );
 ?>
@@ -31,7 +33,7 @@ $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('
 					<?php endif; ?>
 					<span class="db-footer__name"><?php bloginfo( 'name' ); ?></span>
 				</a>
-				<p class="db-footer__tagline"><?php esc_html_e( 'Beyond Books. Into Skills.', 'digitalbridge' ); ?></p>
+				<p class="db-footer__tagline"><?php echo esc_html( $footer_tagline ); ?></p>
 				<p class="db-footer__desc"><?php echo wp_kses_post( $footer_desc ); ?></p>
 			</div>
 
@@ -58,6 +60,11 @@ $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('
 				<p class="db-footer__newsletter-text"><?php esc_html_e( 'Stay updated with our latest insights and publishing news.', 'digitalbridge' ); ?></p>
 				<form id="newsletter-form" class="db-footer__newsletter-form" action="<?php echo esc_url( admin_url('admin-ajax.php?action=digitalbridge_newsletter_signup') ); ?>" method="post">
 					<?php wp_nonce_field( 'digitalbridge_newsletter_nonce', 'newsletter_nonce' ); ?>
+					<input type="hidden" name="db_form_started" value="<?php echo esc_attr( time() ); ?>">
+					<div style="display:none;">
+						<label for="footer-newsletter-website"><?php esc_html_e( 'Website', 'digitalbridge' ); ?></label>
+						<input type="text" id="footer-newsletter-website" name="db_form_hp" tabindex="-1" autocomplete="off">
+					</div>
 					<label for="footer-newsletter-email" class="screen-reader-text"><?php esc_html_e( 'Email Address', 'digitalbridge' ); ?></label>
 					<input type="email" id="footer-newsletter-email" name="email" placeholder="<?php esc_attr_e( 'Enter your email', 'digitalbridge' ); ?>" class="db-footer__newsletter-input" required>
 					<button type="submit" class="db-footer__newsletter-btn"><?php esc_html_e( 'Subscribe', 'digitalbridge' ); ?></button>
