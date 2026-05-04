@@ -17,7 +17,7 @@ $cta_secondary_link = (isset($args['cta_secondary_link']) && $args['cta_secondar
 $hero_image   = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : get_theme_mod( 'digitalbridge_hero_image', 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200' );
 $sub_description = (isset($args['sub_description']) && $args['sub_description'] !== '') ? $args['sub_description'] : get_theme_mod( 'digitalbridge_hero_sub_desc', __( 'DigitalBridge Publishing Studio, through DigitalBridgeEdu, provides curriculum-aligned learning systems that transform classrooms into skill-building environments.', 'digitalbridge' ) );
 
-$side_indicators = array( 'DIGITAL SKILLS', 'TRADE', 'ENTREPRENEURSHIP', 'EMPOWERMENT' );
+$side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
 ?>
 <section id="hero" class="db-hero">
 	<div class="db-hero__grid"></div>
@@ -42,8 +42,6 @@ $side_indicators = array( 'DIGITAL SKILLS', 'TRADE', 'ENTREPRENEURSHIP', 'EMPOWE
 				</h1>
 
 				<p class="db-hero__description"><?php echo digitalbridge_kses_post( $description ); ?></p>
-
-				<p class="db-hero__sub-description"><?php echo digitalbridge_kses_post( $sub_description ); ?></p>
 
 				<div class="db-hero__ctas">
 					<a href="<?php echo esc_url( $cta_primary_link ); ?>" class="db-hero__cta-primary magnetic-btn">

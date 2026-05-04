@@ -50,8 +50,8 @@ if ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_loca
 		// How Learning Works (Learn, Practice, Build, Apply)
 		get_template_part( 'template-parts/sections/how-learning-works' );
 
-		// Products & Solutions (Publications, E-Learning, Training)
-		get_template_part( 'template-parts/sections/featured-books' );
+        // Learning Library (temporarily removed): keep the hero and primary sections only
+        // get_template_part( 'template-parts/sections/featured-books' );
 
 		// Resources List (Imported from Resources page)
 		get_template_part( 'template-parts/sections/resources-list' );

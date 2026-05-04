@@ -19,6 +19,9 @@ $sub_description = (isset($args['sub_description']) && $args['sub_description'] 
 				
 				<div class="db-about__identity-card glass-card mt-8">
 					<div class="db-about__identity-header">
+						<div class="db-about__identity-logo">
+							<img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&q=80&w=200" alt="<?php esc_attr_e( 'Ibadan Digital Academy Logo', 'digitalbridge' ); ?>">
+						</div>
 						<span class="db-about__identity-label"><?php esc_html_e( 'Parent Organization', 'digitalbridge' ); ?></span>
 					</div>
 					<h3 class="db-about__identity-name"><?php esc_html_e( 'Ibadan Digital Academy', 'digitalbridge' ); ?></h3>

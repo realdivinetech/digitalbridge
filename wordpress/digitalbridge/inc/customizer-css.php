@@ -182,14 +182,13 @@ function digitalbridge_generate_custom_css() {
 	$header_logo_size = absint( get_theme_mod( 'digitalbridge_header_logo_size', '40' ) );
 	$header_transparent = (bool) get_theme_mod( 'digitalbridge_header_transparent', true );
 	
-	$css .= ".db-navbar{background:transparent !important;}";
-	$css .= ".db-navbar__container{background:{$header_bg} !important;}";
+	$css .= ".db-navbar{background:transparent;}";
+	$css .= ".db-navbar:not(.scrolled) .db-navbar__container{background:transparent !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important;}";
+	$css .= ".db-navbar.scrolled .db-navbar__container{background:{$header_bg} !important;}";
 	$css .= ".db-navbar__title,.db-navbar__link{color:{$header_text} !important;}";
 	$css .= ".db-navbar__logo{width:{$header_logo_size}px;height:{$header_logo_size}px;}";
 	if ( $header_transparent ) {
 		$css .= '.db-navbar:not(.scrolled){background:transparent !important;}';
-		$css .= '.db-navbar:not(.scrolled) .db-navbar__container{background:rgba(255,255,255,0.7) !important;backdrop-filter:blur(12px) !important;}';
-		$css .= '.dark .db-navbar:not(.scrolled) .db-navbar__container{background:rgba(2,6,23,0.8) !important;border-color:rgba(255,255,255,0.1) !important;}';
 	}
 
 	/* Footer overrides */
