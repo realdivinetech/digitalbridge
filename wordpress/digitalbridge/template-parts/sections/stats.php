@@ -49,13 +49,12 @@ $default_descs = array(
 						<div class="stat-number">
 							<span class="stat-counter" data-value="<?php echo esc_attr( $value ); ?>" data-suffix="<?php echo esc_attr( $suffix ); ?>">0</span>
 						</div>
-						<p class="stat-label"><?php echo esc_html( get_the_title() ); ?></p>
+						<p class="stat-label"><?php echo esc_html( $post_data['title'] ); ?></p>
 						<p class="db-stats__desc"><?php echo esc_html( $desc ); ?></p>
 					</div>
 					<?php
 					$i++;
 				endforeach;
-				wp_reset_postdata();
 			endif;
 			?>
 		</div>

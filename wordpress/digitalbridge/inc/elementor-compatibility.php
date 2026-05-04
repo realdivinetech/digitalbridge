@@ -17,6 +17,8 @@ function digitalbridge_elementor_register_locations( $elementor_theme_manager ) 
 }
 add_action( 'elementor/theme/register_locations', 'digitalbridge_elementor_register_locations' );
 
+// Category registration moved to digitalbridge-core plugin for consistency.
+
 /* ============================================================
    Override Elementor Default Settings
    ============================================================ */
@@ -79,11 +81,19 @@ function digitalbridge_is_elementor_page( $post_id = null ) {
 		return false;
 	}
 
+	// Ensure Plugin instance and components are ready
+	if ( ! isset( \Elementor\Plugin::$instance ) || ! isset( \Elementor\Plugin::$instance->editor ) || ! isset( \Elementor\Plugin::$instance->preview ) ) {
+		return false;
+	}
+
 	if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
 		return true;
 	}
 
 	try {
+		if ( ! isset( \Elementor\Plugin::$instance->documents ) ) {
+			return false;
+		}
 		$builder = \Elementor\Plugin::$instance->documents->get( $post_id );
 		return $builder && $builder->is_built_with_elementor();
 	} catch ( Exception $e ) {

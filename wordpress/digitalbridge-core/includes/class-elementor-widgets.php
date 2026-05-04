@@ -62,7 +62,7 @@ class DBCORE_Widget_About extends \Elementor\Widget_Base {
 		) );
 		$this->add_control( 'highlights_raw', array(
 			'label' => __( 'Highlights Raw', 'digitalbridge-core' ),
-			'type' => \Elementor\Controls_Manager::TEXT,
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
 			'default' => "Educational publishing excellence\nPrint and digital solutions\nInnovation-driven learning resources\nInstitutional partnerships",
 		) );
 
@@ -108,7 +108,7 @@ class DBCORE_Widget_Case_Studies extends \Elementor\Widget_Base {
 		$this->add_control( 'view_all', array(
 			'label' => __( 'View All', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::URL,
-			'default' => array( 'url' => __( 'View All Solutions', 'digitalbridge' ) ),
+			'default' => array( 'url' => home_url( '/services' ) ),
 		) );
 
 		$this->end_controls_section();
@@ -152,7 +152,7 @@ class DBCORE_Widget_Ecosystem extends \Elementor\Widget_Base {
 		) );
 		$this->add_control( 'features_raw', array(
 			'label' => __( 'Features Raw', 'digitalbridge-core' ),
-			'type' => \Elementor\Controls_Manager::TEXT,
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
 			'default' => "Unified Logistics\nDigital Reach\nFintech Integration\nCultural Integrity",
 		) );
 
@@ -423,6 +423,538 @@ class DBCORE_Widget_Testimonials extends \Elementor\Widget_Base {
 	}
 }
 
+class DBCORE_Widget_Blog_Preview extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-blog-preview'; }
+	public function get_title() { return __( 'Blog Preview Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-posts-grid'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'title', array(
+			'label' => __( 'Title', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Latest Insights', 'digitalbridge' ),
+		) );
+		$this->add_control( 'description', array(
+			'label' => __( 'Description', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( 'Exploring the intersection of technology, education, and publishing excellence.', 'digitalbridge' ),
+		) );
+		$this->add_control( 'count', array(
+			'label' => __( 'Post Count', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::NUMBER,
+			'default' => 3,
+		) );
+		$this->add_control( 'view_all_text', array(
+			'label' => __( 'View All Text', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'View All Articles', 'digitalbridge' ),
+		) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'count'         => $settings['count'],
+			'section_title' => $settings['title'],
+			'section_desc'  => $settings['description'],
+			'view_all_text' => $settings['view_all_text'],
+		);
+		get_template_part( 'template-parts/sections/blog-preview', null, $args );
+	}
+}
+
+class DBCORE_Widget_Contact extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-contact'; }
+	public function get_title() { return __( 'Contact Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-mail'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'heading', array(
+			'label' => __( 'Heading', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( "Let's Build Better <br />Learning Together", 'digitalbridge' ),
+		) );
+		$this->add_control( 'description', array(
+			'label' => __( 'Description', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( 'Have a publishing project or want to collaborate on institutional solutions? Reach out to our team of experts.', 'digitalbridge' ),
+		) );
+		$this->add_control( 'email', array(
+			'label' => __( 'Email', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => 'hello@digitalbridge.pub',
+		) );
+		$this->add_control( 'phone', array(
+			'label' => __( 'Phone', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => '+234 800 DIGITAL',
+		) );
+		$this->add_control( 'address', array(
+			'label' => __( 'Address', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Innovation District, Lagos, Nigeria', 'digitalbridge' ),
+		) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'heading' => $settings['heading'],
+			'desc'    => $settings['description'],
+			'email'   => $settings['email'],
+			'phone'   => $settings['phone'],
+			'address' => $settings['address'],
+		);
+		get_template_part( 'template-parts/sections/contact', null, $args );
+	}
+}
+
+class DBCORE_Widget_Featured_Books extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-featured-books'; }
+	public function get_title() { return __( 'Featured Books Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-library-save'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'label', array(
+			'label' => __( 'Section Label', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Media Catalog', 'digitalbridge' ),
+		) );
+		$this->add_control( 'heading', array(
+			'label' => __( 'Heading', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( 'Featured <span class="db-accent">Publications.</span>', 'digitalbridge' ),
+		) );
+		$this->add_control( 'browse_text', array(
+			'label' => __( 'Browse Text', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Browse All Media', 'digitalbridge' ),
+		) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'section_label'   => $settings['label'],
+			'section_heading' => $settings['heading'],
+			'browse_text'     => $settings['browse_text'],
+		);
+		get_template_part( 'template-parts/sections/featured-books', null, $args );
+	}
+}
+
+class DBCORE_Widget_Impact extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-impact'; }
+	public function get_title() { return __( 'Impact Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-counter'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'stat_1_val', array( 'label' => __( 'Stat 1 Value', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '500' ) );
+		$this->add_control( 'stat_1_label', array( 'label' => __( 'Stat 1 Label', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Institutions Partnered', 'digitalbridge' ) ) );
+		$this->add_control( 'stat_2_val', array( 'label' => __( 'Stat 2 Value', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '1.2' ) );
+		$this->add_control( 'stat_2_label', array( 'label' => __( 'Stat 2 Label', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Million Learners Reached', 'digitalbridge' ) ) );
+		$this->add_control( 'stat_3_val', array( 'label' => __( 'Stat 3 Value', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '24' ) );
+		$this->add_control( 'stat_3_label', array( 'label' => __( 'Stat 3 Label', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Regional Hubs Globally', 'digitalbridge' ) ) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		// The original template uses hardcoded data-target, but we can pass these as args if we modify template or just use them here.
+		// For now, we'll assume the template is updated or we just use default if no args passed.
+		get_template_part( 'template-parts/sections/impact' );
+	}
+}
+
+class DBCORE_Widget_Newsletter extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-newsletter'; }
+	public function get_title() { return __( 'Newsletter Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-email-field'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'heading', array(
+			'label' => __( 'Heading', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Stay at the Forefront of Education', 'digitalbridge' ),
+		) );
+		$this->add_control( 'description', array(
+			'label' => __( 'Description', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( 'Weekly insights delivered directly to your inbox. No fluff, just results of our ongoing research.', 'digitalbridge' ),
+		) );
+		$this->add_control( 'subtext', array(
+			'label' => __( 'Subtext', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Join 12,000+ educational leaders worldwide.', 'digitalbridge' ),
+		) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'heading' => $settings['heading'],
+			'desc'    => $settings['description'],
+			'subtext' => $settings['subtext'],
+		);
+		get_template_part( 'template-parts/sections/newsletter', null, $args );
+	}
+}
+
+class DBCORE_Widget_Partnership extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-partnership'; }
+	public function get_title() { return __( 'Partnership Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-nerd-chapeau'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'heading', array(
+			'label' => __( 'Heading', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( 'Connected for <br />Empowerment', 'digitalbridge' ),
+		) );
+		$this->add_control( 'description', array(
+			'label' => __( 'Description', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( 'Digital Bridge doesn\'t work in isolation. We are a specialized hub within the Afrinoverse ecosystem, focused on bridging the skills gap through tech-driven education.', 'digitalbridge' ),
+		) );
+		$this->add_control( 'cta_text', array(
+			'label' => __( 'Cta Text', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Join the Network', 'digitalbridge' ),
+		) );
+		$this->add_control( 'partners_raw', array(
+			'label' => __( 'Partners (one per line)', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => "EduBoard\nLogisticsSync\nAfrinoPay\nEduTech Africa",
+		) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'heading'      => $settings['heading'],
+			'desc'         => $settings['description'],
+			'cta_text'     => $settings['cta_text'],
+			'partners_raw' => $settings['partners_raw'],
+		);
+		get_template_part( 'template-parts/sections/partnership', null, $args );
+	}
+}
+
+class DBCORE_Widget_Resources_CTA extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-resources-cta'; }
+	public function get_title() { return __( 'Resources CTA', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-call-to-action'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'label', array(
+			'label' => __( 'Label', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Knowledge Share', 'digitalbridge' ),
+		) );
+		$this->add_control( 'heading', array(
+			'label' => __( 'Heading', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( 'Access our institutional <br />resource library.', 'digitalbridge' ),
+		) );
+		$this->add_control( 'btn_text', array(
+			'label' => __( 'Btn Text', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Browse All Resources', 'digitalbridge' ),
+		) );
+		$this->add_control( 'btn_link', array(
+			'label' => __( 'Btn Link', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::URL,
+			'default' => array( 'url' => home_url( '/resources' ) ),
+		) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'label'    => $settings['label'],
+			'heading'  => $settings['heading'],
+			'btn_text' => $settings['btn_text'],
+			'btn_link' => isset($settings['btn_link']['url']) ? $settings['btn_link']['url'] : '',
+		);
+		get_template_part( 'template-parts/sections/resources-cta', null, $args );
+	}
+}
+
+class DBCORE_Widget_Spotlight extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-spotlight'; }
+	public function get_title() { return __( 'Spotlight Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-device-desktop'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'label', array(
+			'label' => __( 'Label', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'Innovation Spotlight', 'digitalbridge' ),
+		) );
+		$this->add_control( 'title', array(
+			'label' => __( 'Title', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => 'Where Content Meets <span class="db-accent">Next-Gen Tech.</span>',
+		) );
+		$this->add_control( 'description', array(
+			'label' => __( 'Description', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( 'We don\'t just print books; we build immersive learning ecosystems. From Augmented Reality integration to adaptive digital assessments, our studio brings curriculum to life.', 'digitalbridge' ),
+		) );
+		$this->add_control( 'image', array(
+			'label' => __( 'Image', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::MEDIA,
+			'default' => array( 'url' => 'https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?auto=format&fit=crop&q=80&w=800' ),
+		) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		// Add logic to pass args if needed, or update template
+		get_template_part( 'template-parts/sections/spotlight' );
+	}
+}
+
+class DBCORE_Widget_Why_Choose_Us extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-why-choose-us'; }
+	public function get_title() { return __( 'Why Choose Us Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-help-o'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'label', array(
+			'label' => __( 'Label', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXT,
+			'default' => __( 'System Integrity', 'digitalbridge' ),
+		) );
+		$this->add_control( 'heading', array(
+			'label' => __( 'Heading', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( 'Why Partner <span class="db-accent">With Us?</span>', 'digitalbridge' ),
+		) );
+		$this->add_control( 'description', array(
+			'label' => __( 'Description', 'digitalbridge-core' ),
+			'type' => \Elementor\Controls_Manager::TEXTAREA,
+			'default' => __( 'Afrinoverse combines deep pedagogical domain expertise with high-fidelity infrastructure to deliver resources built for 2026 and beyond.', 'digitalbridge' ),
+		) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'section_label'   => $settings['label'],
+			'section_heading' => $settings['heading'],
+			'section_desc'    => $settings['description'],
+		);
+		get_template_part( 'template-parts/sections/why-choose-us', null, $args );
+	}
+}
+
+class DBCORE_Widget_FAQ extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-faq'; }
+	public function get_title() { return __( 'FAQ Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-accordion'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'label', array( 'label' => __( 'Label', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Inquiries', 'digitalbridge' ) ) );
+		$this->add_control( 'title', array( 'label' => __( 'Title', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __( 'Frequently Asked <span class="db-accent">Questions.</span>', 'digitalbridge' ) ) );
+		$this->add_control( 'subtitle', array( 'label' => __( 'Subtitle', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __( 'Quick answers to common inquiries about our services, technology, and collaboration models.', 'digitalbridge' ) ) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'label'    => $settings['label'],
+			'title'    => $settings['title'],
+			'subtitle' => $settings['subtitle'],
+		);
+		get_template_part( 'template-parts/sections/faq', null, $args );
+	}
+}
+
+class DBCORE_Widget_Offices extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-offices'; }
+	public function get_title() { return __( 'Offices Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-google-maps'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'label', array( 'label' => __( 'Label', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Global Reach', 'digitalbridge' ) ) );
+		$this->add_control( 'title', array( 'label' => __( 'Title', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __( 'Regional <span class="db-accent">Hubs.</span>', 'digitalbridge' ) ) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'label' => $settings['label'],
+			'title' => $settings['title'],
+		);
+		get_template_part( 'template-parts/sections/offices', null, $args );
+	}
+}
+
+class DBCORE_Widget_Philosophy extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-philosophy'; }
+	public function get_title() { return __( 'Philosophy Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-info-circle'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'title', array( 'label' => __( 'Title', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Our Core Philosophy', 'digitalbridge' ) ) );
+		$this->add_control( 'description', array( 'label' => __( 'Description', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __( 'We believe that education is the fundamental bridge to the future. In an era of rapid digital transformation, the way we consume, process, and share knowledge must evolve.', 'digitalbridge' ) ) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'title'       => $settings['title'],
+			'description' => $settings['description'],
+		);
+		get_template_part( 'template-parts/sections/philosophy', null, $args );
+	}
+}
+
+class DBCORE_Widget_Roadmap extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-roadmap'; }
+	public function get_title() { return __( 'Roadmap Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-integration'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'label', array( 'label' => __( 'Label', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Strategic Outlook', 'digitalbridge' ) ) );
+		$this->add_control( 'title', array( 'label' => __( 'Title', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __( 'Vision 2030 <span class="db-accent">Roadmap.</span>', 'digitalbridge' ) ) );
+		$this->add_control( 'subtitle', array( 'label' => __( 'Subtitle', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __( 'Our strategic plan to redefine educational access across the continent through high-fidelity digital transformation.', 'digitalbridge' ) ) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'label'    => $settings['label'],
+			'title'    => $settings['title'],
+			'subtitle' => $settings['subtitle'],
+		);
+		get_template_part( 'template-parts/sections/roadmap', null, $args );
+	}
+}
+
+class DBCORE_Widget_Leadership extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-leadership'; }
+	public function get_title() { return __( 'Leadership Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-person'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'title', array( 'label' => __( 'Title', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Our Stewardship', 'digitalbridge' ) ) );
+		$this->add_control( 'subtitle', array( 'label' => __( 'Subtitle', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __( 'Guided by experts in pedagogy, digital transformation, and logistics.', 'digitalbridge' ) ) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'title'    => $settings['title'],
+			'subtitle' => $settings['subtitle'],
+		);
+		get_template_part( 'template-parts/sections/leadership', null, $args );
+	}
+}
+
+class DBCORE_Widget_CTA extends \Elementor\Widget_Base {
+	public function get_name() { return 'db-cta'; }
+	public function get_title() { return __( 'Main CTA Section', 'digitalbridge-core' ); }
+	public function get_icon() { return 'eicon-call-to-action'; }
+	public function get_categories() { return array( 'digitalbridge' ); }
+
+	protected function register_controls() {
+		$this->start_controls_section( 'content_section', array( 'label' => __( 'Content', 'digitalbridge-core' ), 'tab' => \Elementor\Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control( 'title', array( 'label' => __( 'Title', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __( 'Ready to shape the future?', 'digitalbridge' ) ) );
+		$this->add_control( 'description', array( 'label' => __( 'Description', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __( 'We are always looking for visionary partners, authors, and institutions to join our ecosystem.', 'digitalbridge' ) ) );
+		$this->add_control( 'btn_1_text', array( 'label' => __( 'Button 1 Text', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Work With Us', 'digitalbridge' ) ) );
+		$this->add_control( 'btn_1_link', array( 'label' => __( 'Button 1 Link', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::URL, 'default' => array( 'url' => home_url( '/contact' ) ) ) );
+		$this->add_control( 'btn_2_text', array( 'label' => __( 'Button 2 Text', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __( 'Explore Solutions', 'digitalbridge' ) ) );
+		$this->add_control( 'btn_2_link', array( 'label' => __( 'Button 2 Link', 'digitalbridge-core' ), 'type' => \Elementor\Controls_Manager::URL, 'default' => array( 'url' => home_url( '/services' ) ) ) );
+
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$settings = $this->get_settings_for_display();
+		$args = array(
+			'title'       => $settings['title'],
+			'description' => $settings['description'],
+			'btn_1_text'  => $settings['btn_1_text'],
+			'btn_1_link'  => isset($settings['btn_1_link']['url']) ? $settings['btn_1_link']['url'] : '',
+			'btn_2_text'  => $settings['btn_2_text'],
+			'btn_2_link'  => isset($settings['btn_2_link']['url']) ? $settings['btn_2_link']['url'] : '',
+		);
+		get_template_part( 'template-parts/sections/cta', null, $args );
+	}
+}
+
 
 class DBCORE_Elementor_Widgets {
 
@@ -436,7 +968,10 @@ class DBCORE_Elementor_Widgets {
 	}
 
 	public function __construct() {
+		// Use the new hook (Elementor 3.5+)
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
+		// Legacy hook support
+		add_action( 'elementor/widgets/widgets_registered', array( $this, 'register_widgets' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_categories' ) );
 	}
 
@@ -451,14 +986,40 @@ class DBCORE_Elementor_Widgets {
 	}
 
 	public function register_widgets( $widgets_manager ) {
-		// Bulletproof instantiation
-		if ( class_exists( 'DBCORE_Widget_About' ) ) { $widgets_manager->register( new DBCORE_Widget_About() ); }
-		if ( class_exists( 'DBCORE_Widget_Case_Studies' ) ) { $widgets_manager->register( new DBCORE_Widget_Case_Studies() ); }
-		if ( class_exists( 'DBCORE_Widget_Ecosystem' ) ) { $widgets_manager->register( new DBCORE_Widget_Ecosystem() ); }
-		if ( class_exists( 'DBCORE_Widget_Hero' ) ) { $widgets_manager->register( new DBCORE_Widget_Hero() ); }
-		if ( class_exists( 'DBCORE_Widget_Process' ) ) { $widgets_manager->register( new DBCORE_Widget_Process() ); }
-		if ( class_exists( 'DBCORE_Widget_Services' ) ) { $widgets_manager->register( new DBCORE_Widget_Services() ); }
-		if ( class_exists( 'DBCORE_Widget_Stats' ) ) { $widgets_manager->register( new DBCORE_Widget_Stats() ); }
-		if ( class_exists( 'DBCORE_Widget_Testimonials' ) ) { $widgets_manager->register( new DBCORE_Widget_Testimonials() ); }
+		$widgets = array(
+			'DBCORE_Widget_About',
+			'DBCORE_Widget_Case_Studies',
+			'DBCORE_Widget_Ecosystem',
+			'DBCORE_Widget_Hero',
+			'DBCORE_Widget_Process',
+			'DBCORE_Widget_Services',
+			'DBCORE_Widget_Stats',
+			'DBCORE_Widget_Testimonials',
+			'DBCORE_Widget_Blog_Preview',
+			'DBCORE_Widget_Contact',
+			'DBCORE_Widget_Featured_Books',
+			'DBCORE_Widget_Impact',
+			'DBCORE_Widget_Newsletter',
+			'DBCORE_Widget_Partnership',
+			'DBCORE_Widget_Resources_CTA',
+			'DBCORE_Widget_Spotlight',
+			'DBCORE_Widget_Why_Choose_Us',
+			'DBCORE_Widget_FAQ',
+			'DBCORE_Widget_Offices',
+			'DBCORE_Widget_Philosophy',
+			'DBCORE_Widget_Roadmap',
+			'DBCORE_Widget_Leadership',
+			'DBCORE_Widget_CTA',
+		);
+
+		foreach ( $widgets as $widget_class ) {
+			if ( class_exists( $widget_class ) ) {
+				if ( method_exists( $widgets_manager, 'register' ) ) {
+					$widgets_manager->register( new $widget_class() );
+				} else {
+					$widgets_manager->register_widget_type( new $widget_class() );
+				}
+			}
+		}
 	}
 }
