@@ -62,7 +62,9 @@ if ( isset( $args['products'] ) && is_array( $args['products'] ) ) {
 			<?php foreach ( $products as $i => $product ) : ?>
 				<div class="db-products__card glass-card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 					<div class="db-products__card-image">
-						<img src="<?php echo esc_url( $product['image'] ); ?>" alt="<?php echo esc_attr( $product['title'] ); ?>">
+						<img src="<?php echo esc_url( $product['image'] ); ?>" 
+							 alt="<?php echo esc_attr( $product['title'] ); ?>"
+							 onerror="this.src='https://images.unsplash.com/photo-1497633762265-9a177c809852?auto=format&fit=crop&q=80&w=800';">
 					</div>
 					<div class="db-products__card-icon">
 						<?php echo wp_kses( $product['icon'], digitalbridge_kses_svg() ); ?>

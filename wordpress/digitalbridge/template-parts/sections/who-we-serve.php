@@ -5,7 +5,7 @@
  * @package DigitalBridge
  */
 
-$caption = ( isset( $args['caption'] ) && $args['caption'] !== '' ) ? $args['caption'] : __( 'Who We Serve', 'digitalbridge' );
+$caption = ( isset( $args['caption'] ) && $args['caption'] !== '' ) ? $args['caption'] : __( 'Target Ecosystem', 'digitalbridge' );
 $heading = ( isset( $args['heading'] ) && $args['heading'] !== '' ) ? $args['heading'] : __( 'Who We <span class="db-accent">Serve.</span>', 'digitalbridge' );
 
 $audiences = array(

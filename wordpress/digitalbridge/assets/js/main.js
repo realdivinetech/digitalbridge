@@ -10,4 +10,39 @@ document.addEventListener('DOMContentLoaded', function() {
     try { if (typeof DBFAQ !== 'undefined') DBFAQ.init(); } catch(e) { console && console.warn('DBFAQ init failed:', e); }
     try { if (typeof DBNewsletter !== 'undefined') DBNewsletter.init(); } catch(e) { console && console.warn('DBNewsletter init failed:', e); }
     try { if (typeof DBScroll !== 'undefined') DBScroll.init(); } catch(e) { console && console.warn('DBScroll init failed:', e); }
+
+    // Audit Fix: Dynamic Navbar Active State
+    initActiveNavLinks();
 });
+
+/**
+ * Audit Fix: Intersection Observer for Navbar Highlighting
+ */
+function initActiveNavLinks() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.db-navbar__link');
+    
+    if (!sections.length || !navLinks.length) return;
+
+    const observerOptions = {
+        root: null,
+        rootMargin: '-20% 0px -70% 0px',
+        threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+}

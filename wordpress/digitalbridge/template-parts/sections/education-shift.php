@@ -5,7 +5,7 @@
  * @package DigitalBridge
  */
 
-$caption  = ( isset( $args['caption'] ) && $args['caption'] !== '' )  ? $args['caption']  : __( 'THE SHIFT IN EDUCATION (WHY WE EXIST)', 'digitalbridge' );
+$caption  = ( isset( $args['caption'] ) && $args['caption'] !== '' )  ? $args['caption']  : __( 'OUR MISSION', 'digitalbridge' );
 $heading  = ( isset( $args['heading'] ) && $args['heading'] !== '' )  ? $args['heading']  : __( 'Nigeria’s New Curriculum <span class="db-accent">Requires a New Approach.</span>', 'digitalbridge' );
 
 $curriculum_data = array(

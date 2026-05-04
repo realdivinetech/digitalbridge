@@ -62,7 +62,7 @@ if ( isset( $args['steps'] ) && is_array( $args['steps'] ) ) {
 		</div>
 
 		<div class="db-how-learning__closing animate-on-scroll animate-fade-in-up animate-delay-500">
-			<p class="db-how-learning__closing-text"><?php esc_html_e( 'Students don\'t just learn — they create, build, and earn.', 'digitalbridge' ); ?></p>
+			<p class="db-how-learning__closing-text"><?php esc_html_e( 'Bridging the gap between theory and real-world impact — where learners become creators.', 'digitalbridge' ); ?></p>
 		</div>
 	</div>
 </section>

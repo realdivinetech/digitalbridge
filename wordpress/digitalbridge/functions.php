@@ -275,6 +275,18 @@ function digitalbridge_add_image_sizes() {
 add_action( 'after_setup_theme', 'digitalbridge_add_image_sizes' );
 
 /* ============================================================
+   Filter Content — Remove unwanted sections from Front Page
+   ============================================================ */
+function digitalbridge_filter_homepage_content( $content ) {
+	if ( is_front_page() ) {
+		// Remove testimonial shortcode
+		$content = str_replace( '[digitalbridge_testimonials]', '', $content );
+	}
+	return $content;
+}
+add_filter( 'the_content', 'digitalbridge_filter_homepage_content', 9 );
+
+/* ============================================================
    Widget Areas
    ============================================================ */
 function digitalbridge_widgets_init() {

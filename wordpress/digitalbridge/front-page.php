@@ -71,8 +71,8 @@ if ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_loca
 		// About DigitalBridge
 		get_template_part( 'template-parts/sections/about' );
 
-		// Testimonials (optional — kept for social proof)
-		get_template_part( 'template-parts/sections/testimonials' );
+		// Testimonials (optional — temporarily removed)
+		// get_template_part( 'template-parts/sections/testimonials' );
 
 		// Contact
 		get_template_part( 'template-parts/sections/contact' );
