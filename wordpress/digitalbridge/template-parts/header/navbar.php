@@ -36,7 +36,7 @@ $is_front     = is_front_page();
 					<?php foreach ( $one_page_nav as $item ) :
 						$is_active = $is_front && ( '#' . sanitize_title( $item['name'] ) === $item['url'] || ( $item['name'] === 'Home' && $is_front ) );
 						?>
-						<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__link<?php echo $is_active ? ' active' : ''; ?>">
+						<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__link<?php echo $is_active ? esc_attr( ' active' ) : ''; ?>">
 							<?php echo esc_html( $item['name'] ); ?>
 						</a>
 					<?php endforeach; ?>
@@ -69,7 +69,7 @@ $is_front     = is_front_page();
 			<?php foreach ( $one_page_nav as $item ) :
 				$is_active = $is_front && ( $item['name'] === 'Home' );
 				?>
-				<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__mobile-link<?php echo $is_active ? ' active' : ''; ?>">
+				<a href="<?php echo esc_url( $item['url'] ); ?>" class="db-navbar__mobile-link<?php echo $is_active ? esc_attr( ' active' ) : ''; ?>">
 					<?php echo esc_html( $item['name'] ); ?>
 				</a>
 			<?php endforeach; ?>

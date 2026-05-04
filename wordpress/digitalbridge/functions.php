@@ -488,6 +488,24 @@ function digitalbridge_who_we_serve_shortcode() {
 add_shortcode( 'digitalbridge_who_we_serve', 'digitalbridge_who_we_serve_shortcode' );
 
 
+/**
+ * Helper: Check if current page is being edited or rendered by Elementor.
+ */
+function digitalbridge_is_elementor_page() {
+	if ( ! did_action( 'elementor/loaded' ) ) {
+		return false;
+	}
+
+	$post_id = get_the_ID();
+	if ( ! $post_id ) {
+		return false;
+	}
+
+	// Check if Elementor is actually enabled for this post
+	return \Elementor\Plugin::$instance->db->is_built_with_elementor( $post_id );
+}
+
+
 
 /**
  * Add theme support for Elementor features.

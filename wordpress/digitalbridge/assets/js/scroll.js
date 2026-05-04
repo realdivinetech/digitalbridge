@@ -4,15 +4,34 @@ var DBScroll = (function() {
 	var NAVBAR_OFFSET = 100; // px offset for fixed navbar
 
 	function init() {
-		/* Fix Header on Scroll */
+		/* Fix Header on Scroll & Hide/Show Logic */
 		var navbar = document.querySelector('.db-navbar');
 		if (navbar) {
+			var lastScrollTop = 0;
+			var delta = 10;
+			var navbarHeight = 100; // estimated
+
 			var handleScroll = function() {
-				if (window.scrollY > 50) {
+				var st = window.pageYOffset;
+
+				// Scrolled class for glass effect
+				if (st > 50) {
 					navbar.classList.add('scrolled');
 				} else {
 					navbar.classList.remove('scrolled');
 				}
+
+				// Hide/Show on scroll
+				if (Math.abs(lastScrollTop - st) <= delta) return;
+
+				if (st > lastScrollTop && st > navbarHeight) {
+					// Scrolling Down
+					navbar.classList.add('nav-hidden');
+				} else {
+					// Scrolling Up
+					navbar.classList.remove('nav-hidden');
+				}
+				lastScrollTop = st;
 			};
 			window.addEventListener('scroll', handleScroll, { passive: true });
 			handleScroll(); /* Initial check */

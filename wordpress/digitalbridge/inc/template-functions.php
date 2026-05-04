@@ -6,6 +6,35 @@
  */
 
 /**
+ * Allowed HTML tags for inline SVG icons.
+ */
+function digitalbridge_kses_svg() {
+	return array(
+		'svg'      => array(
+			'width'            => true,
+			'height'           => true,
+			'viewBox'          => true,
+			'fill'             => true,
+			'stroke'           => true,
+			'stroke-width'     => true,
+			'stroke-linecap'   => true,
+			'stroke-linejoin'  => true,
+			'xmlns'            => true,
+			'aria-hidden'      => true,
+			'role'             => true,
+			'class'            => true,
+			'style'            => true,
+		),
+		'path'     => array( 'd' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true ),
+		'circle'   => array( 'cx' => true, 'cy' => true, 'r' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true ),
+		'rect'     => array( 'x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true, 'ry' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true ),
+		'line'     => array( 'x1' => true, 'y1' => true, 'x2' => true, 'y2' => true, 'stroke' => true, 'stroke-width' => true ),
+		'polyline' => array( 'points' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true ),
+		'polygon'  => array( 'points' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true ),
+	);
+}
+
+/**
  * Get service icon SVG by index
  */
 function digitalbridge_get_service_icon( $index ) {
@@ -35,7 +64,7 @@ function digitalbridge_render_resource_card( $title, $desc, $type, $category, $f
 	<article class="db-resource-card" data-search="<?php echo esc_attr( strtolower( $title . ' ' . $desc . ' ' . $type . ' ' . $category ) ); ?>">
 		<div class="db-resource-card__image">
 			<?php if ( $image ) : ?><img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $title ); ?>"><?php endif; ?>
-			<div class="db-resource-card__icon"><?php echo $icon; ?></div>
+			<div class="db-resource-card__icon"><?php echo wp_kses( $icon, digitalbridge_kses_svg() ); ?></div>
 			<div class="db-resource-card__category"><?php echo esc_html( $category ); ?></div>
 		</div>
 		<div class="db-resource-card__body">

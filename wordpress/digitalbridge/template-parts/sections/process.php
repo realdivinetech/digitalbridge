@@ -54,7 +54,7 @@ $steps = array(
 					<div class="db-process__step-line"></div>
 					<div class="db-process__step-content">
 						<div class="db-process__step-num"><?php echo esc_html( $step['num'] ); ?></div>
-						<div class="db-process__step-icon"><?php echo $step['icon']; ?></div>
+						<div class="db-process__step-icon"><?php echo wp_kses( $step['icon'], digitalbridge_kses_svg() ); ?></div>
 						<h3 class="db-process__step-title"><?php echo esc_html( $step['title'] ); ?></h3>
 						<p class="db-process__step-desc"><?php echo esc_html( $step['desc'] ); ?></p>
 					</div>

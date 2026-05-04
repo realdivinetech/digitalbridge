@@ -45,7 +45,7 @@ if ( isset( $args['services'] ) && is_array( $args['services'] ) ) {
 			<?php foreach ( $what_we_do as $i => $item ) : ?>
 				<div class="db-services__whatwedo-card glass-card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 					<div class="db-services__whatwedo-icon">
-						<?php echo $item['icon']; ?>
+						<?php echo wp_kses( $item['icon'], digitalbridge_kses_svg() ); ?>
 					</div>
 					<h3 class="db-services__whatwedo-title"><?php echo esc_html( $item['title'] ); ?></h3>
 					<p class="db-services__whatwedo-desc"><?php echo esc_html( $item['desc'] ); ?></p>

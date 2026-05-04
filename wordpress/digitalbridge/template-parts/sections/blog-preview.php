@@ -35,7 +35,7 @@ $view_all_text = get_theme_mod( 'digitalbridge_blog_link', __( 'View All Article
 						<div class="db-blog-preview__card-image">
 							<?php 
 							if ( ! empty( $post_data['thumbnail'] ) ) {
-								echo $post_data['thumbnail'];
+								echo wp_kses_post( $post_data['thumbnail'] );
 							} else {
 								$fallback_images = array(
 									'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=400',

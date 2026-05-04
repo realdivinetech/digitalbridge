@@ -60,7 +60,7 @@ if ( isset( $args['pillars'] ) && is_array( $args['pillars'] ) ) {
 			<?php foreach ( $pillars as $i => $pillar ) : ?>
 				<div class="db-pillars__card glass-card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 					<div class="db-pillars__card-icon">
-						<?php echo $pillar['icon']; ?>
+						<?php echo wp_kses( $pillar['icon'], digitalbridge_kses_svg() ); ?>
 					</div>
 					<h3 class="db-pillars__card-title"><?php echo esc_html( $pillar['title'] ); ?></h3>
 					<p class="db-pillars__card-desc"><?php echo esc_html( $pillar['desc'] ); ?></p>

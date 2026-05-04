@@ -59,7 +59,7 @@ if ( isset( $args['products'] ) && is_array( $args['products'] ) ) {
 			<?php foreach ( $products as $i => $product ) : ?>
 				<div class="db-products__card glass-card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 					<div class="db-products__card-icon">
-						<?php echo $product['icon']; ?>
+						<?php echo wp_kses( $product['icon'], digitalbridge_kses_svg() ); ?>
 					</div>
 					<h3 class="db-products__card-title"><?php echo esc_html( $product['title'] ); ?></h3>
 					<p class="db-products__card-desc"><?php echo esc_html( $product['desc'] ); ?></p>

@@ -46,7 +46,7 @@ if ( isset( $args['audiences'] ) && is_array( $args['audiences'] ) ) {
 			<?php foreach ( $audiences as $i => $audience ) : ?>
 				<div class="db-audience__card animate-on-scroll animate-fade-in-up animate-delay-<?php echo esc_attr( ( $i + 1 ) * 100 ); ?>">
 					<div class="db-audience__card-icon">
-						<?php echo $audience['icon']; ?>
+						<?php echo wp_kses( $audience['icon'], digitalbridge_kses_svg() ); ?>
 					</div>
 					<h3 class="db-audience__card-title"><?php echo esc_html( $audience['title'] ); ?></h3>
 				</div>
