@@ -48,21 +48,40 @@
 
 /* Navbar Fixes */
 .db-navbar {
+    z-index: 99999 !important;
     background: transparent !important;
     box-shadow: none !important;
 }
 
 .db-navbar__container {
-    background: transparent !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-    border: none !important;
+    position: relative !important;
+    z-index: 1 !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(24px) saturate(170%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.08) !important;
+}
+
+.db-navbar:not(.scrolled) .db-navbar__container {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(24px) saturate(170%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
 }
 
 .dark .db-navbar__container {
-    background: transparent !important;
-    backdrop-filter: none !important;
-    border-color: transparent !important;
+    background: rgba(8, 12, 24, 0.86) !important;
+    backdrop-filter: blur(24px) saturate(170%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 24px 90px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Anchor scroll offset to prevent content from landing behind the fixed navbar */
+[id] {
+    scroll-margin-top: 120px;
 }
 
 .db-container {

@@ -1,7 +1,7 @@
 var DBScroll = (function() {
 	'use strict';
 
-	var NAVBAR_OFFSET = 100; // px offset for fixed navbar
+	var NAVBAR_OFFSET = 120; // px offset for fixed navbar
 
 	function init() {
 		/* Fix Header on Scroll & Hide/Show Logic */
@@ -52,7 +52,13 @@ var DBScroll = (function() {
 
 			// Check if this is a same-page anchor or a cross-page anchor
 			var pathPart = href.substring(0, hashIndex);
-			var isSamePage = !pathPart || pathPart === '/' || pathPart === window.location.pathname || pathPart === window.location.origin + '/';
+			var isSamePage = false;
+			try {
+				var targetUrl = new URL(href, window.location.href);
+				isSamePage = targetUrl.origin === window.location.origin && targetUrl.pathname === window.location.pathname;
+			} catch (e) {
+				isSamePage = !pathPart || pathPart === '/' || pathPart === window.location.pathname || pathPart === window.location.origin + '/';
+			}
 
 			if (isSamePage) {
 				var target = document.querySelector(hash);
