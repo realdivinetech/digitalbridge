@@ -13713,3 +13713,114 @@ body.admin-bar .db-navbar { top: 32px !important; }
 .dark .db-education-shift__badge-text { color: #fff; }
 
 $css
+
+/* ================================================================
+   DARK MODE TEXT READABILITY — FINAL OVERRIDE
+   Ensures ALL text is visible against dark backgrounds.
+   High specificity to beat hardcoded color values.
+   ================================================================ */
+
+/* Core body text */
+.dark body,
+.dark p,
+.dark li,
+.dark span:not([class*="__icon"]):not([class*="caption"]),
+.dark td, .dark th,
+.dark label { 
+	color: rgba(255, 255, 255, 0.75) !important; 
+}
+
+/* All headings */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
+.dark .heading-xl,
+.dark .heading-lg,
+.dark .heading-md,
+.dark .heading-sm { 
+	color: #f8fafc !important; 
+}
+
+/* Caption/mono labels stay orange */
+.dark .caption-mono,
+.dark [class*="caption"] { 
+	color: var(--color-primary) !important; 
+}
+
+/* Strong/bold emphasis should be pure white */
+.dark strong, .dark b { color: #ffffff !important; }
+
+/* Italic text (serif accents) */
+.dark em, .dark i { color: rgba(255, 255, 255, 0.9) !important; }
+
+/* Education Shift Section text specifically */
+.dark .db-education-shift__header .heading-lg { color: #f8fafc !important; }
+.dark .db-education-shift__curriculum-intro { color: rgba(255, 255, 255, 0.6) !important; }
+.dark .db-education-shift__curriculum-text { color: #f8fafc !important; }
+.dark .db-education-shift__challenges-title { color: #f8fafc !important; }
+.dark .db-education-shift__challenge-text { color: rgba(255, 255, 255, 0.8) !important; }
+.dark .db-education-shift__closing-text { color: rgba(255, 255, 255, 0.9) !important; }
+
+/* About section */
+.dark .db-about__text-title { color: #f8fafc !important; }
+.dark .db-about__text-desc { color: rgba(255, 255, 255, 0.7) !important; }
+.dark .db-about__identity-name { color: #f8fafc !important; }
+.dark .db-about__identity-desc { color: rgba(255, 255, 255, 0.65) !important; }
+.dark .db-about__identity-label { color: var(--color-primary) !important; }
+.dark .db-about__identity-link { color: var(--color-primary) !important; }
+
+/* Products section */
+.dark .db-products__header .heading-lg { color: #f8fafc !important; }
+.dark .db-products__card-title { color: #f8fafc !important; }
+.dark .db-products__card-desc { color: rgba(255, 255, 255, 0.65) !important; }
+.dark .db-products__card-list-item { color: rgba(255, 255, 255, 0.6) !important; }
+
+/* Partnership section */
+.dark .db-partnership__header .heading-lg { color: #f8fafc !important; }
+.dark .db-partnership__intro { color: rgba(255, 255, 255, 0.65) !important; }
+.dark .db-partnership__item-text { color: #f8fafc !important; }
+
+/* Hero section */
+.dark .db-hero__title { color: #f8fafc !important; }
+.dark .db-hero__description { color: rgba(255, 255, 255, 0.7) !important; }
+.dark .db-hero__sub-desc { color: rgba(255, 255, 255, 0.5) !important; }
+
+/* Contact section */
+.dark .db-contact__title,
+.dark .db-contact__heading { color: #f8fafc !important; }
+.dark .db-contact__desc,
+.dark .db-contact__text { color: rgba(255, 255, 255, 0.7) !important; }
+
+/* Footer */
+.dark .db-footer__name,
+.dark .db-footer__title { color: #ffffff !important; }
+.dark .db-footer__desc,
+.dark .db-footer__tagline,
+.dark .db-footer__text { color: rgba(255, 255, 255, 0.6) !important; }
+.dark .db-footer__link,
+.dark .db-footer__links li a { color: rgba(255, 255, 255, 0.55) !important; }
+.dark .db-footer__link:hover,
+.dark .db-footer__links li a:hover { color: var(--color-primary) !important; }
+.dark .db-footer__bottom-text { color: rgba(255, 255, 255, 0.4) !important; }
+
+/* Stats section */
+.dark .db-stats__number,
+.dark .db-stats__value { color: var(--color-primary) !important; }
+.dark .db-stats__label,
+.dark .db-stats__desc { color: rgba(255, 255, 255, 0.6) !important; }
+.dark .db-stats__title,
+.dark .db-stats__heading { color: #f8fafc !important; }
+
+/* How Learning Works */
+.dark .db-how-learning__step-title { color: #f8fafc !important; }
+.dark .db-how-learning__step-desc { color: rgba(255, 255, 255, 0.65) !important; }
+.dark .db-how-learning__header .heading-lg { color: #f8fafc !important; }
+
+/* Services */
+.dark .db-services__card-title { color: #f8fafc !important; }
+.dark .db-services__card-desc { color: rgba(255, 255, 255, 0.65) !important; }
+.dark .db-services__header .heading-lg { color: #f8fafc !important; }
+
+/* Pillars */
+.dark .db-pillars__title { color: #f8fafc !important; }
+.dark .db-pillars__desc { color: rgba(255, 255, 255, 0.65) !important; }
+.dark .db-pillars__header .heading-lg { color: #f8fafc !important; }
+
