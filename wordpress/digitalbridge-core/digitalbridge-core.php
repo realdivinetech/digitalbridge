@@ -96,16 +96,16 @@ function dbcore_init() {
 	DBCORE_Shortcodes::register_all();
 	DBCORE_REST_API::register_all();
 
+	/* Admin-only initialization */
+	if ( is_admin() ) {
+		DBCORE_Admin_Dashboard::init();
+		DBCORE_Meta_Boxes::init();
+		DBCORE_Ajax_Handlers::register_all();
+	}
+
 	load_plugin_textdomain( 'digitalbridge-core', false, dirname( DBCORE_BASENAME ) . '/languages' );
 }
 add_action( 'init', 'dbcore_init' );
-
-/* Admin-only initialization — don't load on frontend */
-if ( is_admin() ) {
-	DBCORE_Admin_Dashboard::init();
-	DBCORE_Meta_Boxes::init();
-	DBCORE_Ajax_Handlers::register_all();
-}
 
 /* ============================================================
    Enqueue admin styles

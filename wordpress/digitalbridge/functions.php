@@ -66,16 +66,22 @@ function digitalbridge_setup() {
 	add_theme_support( 'block-templates' );
 	add_theme_support( 'block-template-parts' );
 
+	$GLOBALS['content_width'] = apply_filters( 'digitalbridge_content_width', 1200 );
+}
+add_action( 'after_setup_theme', 'digitalbridge_setup' );
+
+/**
+ * Register navigation menus.
+ */
+function digitalbridge_menus() {
 	register_nav_menus( array(
 		'primary'   => esc_html__( 'Primary Menu', 'digitalbridge' ),
 		'footer'    => esc_html__( 'Footer Menu', 'digitalbridge' ),
 		'solutions' => esc_html__( 'Solutions Menu', 'digitalbridge' ),
 		'mobile'    => esc_html__( 'Mobile Menu', 'digitalbridge' ),
 	) );
-
-	$GLOBALS['content_width'] = apply_filters( 'digitalbridge_content_width', 1200 );
 }
-add_action( 'after_setup_theme', 'digitalbridge_setup' );
+add_action( 'init', 'digitalbridge_menus' );
 
 /* ============================================================
    Security Headers & Cache Control
@@ -482,22 +488,6 @@ function digitalbridge_who_we_serve_shortcode() {
 add_shortcode( 'digitalbridge_who_we_serve', 'digitalbridge_who_we_serve_shortcode' );
 
 
-/**
- * Helper: Check if current page is being edited or rendered by Elementor.
- */
-function digitalbridge_is_elementor_page() {
-	if ( ! did_action( 'elementor/loaded' ) ) {
-		return false;
-	}
-
-	$post_id = get_the_ID();
-	if ( ! $post_id ) {
-		return false;
-	}
-
-	// Check if Elementor is actually enabled for this post
-	return \Elementor\Plugin::$instance->db->is_built_with_elementor( $post_id );
-}
 
 /**
  * Add theme support for Elementor features.
