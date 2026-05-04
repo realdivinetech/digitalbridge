@@ -32,7 +32,7 @@ class DBCORE_Manifest {
 				'slug'     => 'home',
 				'template' => 'front-page.php',
 				'is_front_page' => true,
-				'content'  => '[digitalbridge_hero][digitalbridge_ecosystem][digitalbridge_services][digitalbridge_about][digitalbridge_books][digitalbridge_stats][digitalbridge_testimonials][digitalbridge_process][digitalbridge_partnership][digitalbridge_newsletter]',
+				'content'  => '[digitalbridge_hero][digitalbridge_education_shift][digitalbridge_services][digitalbridge_core_pillars][digitalbridge_how_learning][digitalbridge_books][digitalbridge_who_we_serve][digitalbridge_why_choose_us][digitalbridge_stats][digitalbridge_partnership][digitalbridge_about][digitalbridge_testimonials][digitalbridge_contact][digitalbridge_newsletter]',
 				'meta'     => array(),
 			),
 			array(
@@ -133,8 +133,10 @@ class DBCORE_Manifest {
 			'digitalbridge_hero_highlight'    => 'Creativity.',
 			'digitalbridge_hero_heading_2'    => 'Bridging Dreams.',
 			'digitalbridge_hero_desc'        => 'Transforming individual potential through modern digital skills, innovative publishing, and the power of collaborative knowledge sharing.',
-			'digitalbridge_hero_cta_primary' => 'Start Your Journey',
+			'digitalbridge_hero_cta_primary' => 'Explore Solutions',
+			'digitalbridge_hero_cta_primary_link' => '/#solutions',
 			'digitalbridge_hero_cta_secondary' => 'Our Mission',
+			'digitalbridge_hero_cta_secondary_link' => '/#about',
 			'digitalbridge_hero_image'       => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200',
 
 			// Ecosystem section
@@ -162,19 +164,20 @@ class DBCORE_Manifest {
 	}
 
 	/**
-	 * Navigation menus.
+	 * Navigation menus — anchor-based for one-page experience.
 	 */
 	private static function get_nav_menus() {
 		return array(
 			'primary' => array(
-				array( 'title' => 'Home', 'url' => '/' ),
-				array( 'title' => 'Services', 'url' => '/services' ),
-				array( 'title' => 'About', 'url' => '/about' ),
-				array( 'title' => 'Resources', 'url' => '/resources' ),
-				array( 'title' => 'Insights', 'url' => '/insights' ),
-				array( 'title' => 'Contact', 'url' => '/contact' ),
+				array( 'title' => 'Home',        'url' => '/#hero' ),
+				array( 'title' => 'Solutions',   'url' => '/#solutions' ),
+				array( 'title' => 'Products',    'url' => '/#products' ),
+				array( 'title' => 'Partnership', 'url' => '/#partnership' ),
+				array( 'title' => 'About',       'url' => '/#about' ),
+				array( 'title' => 'Contact',     'url' => '/#contact' ),
 			),
 		);
+
 	}
 
 	/**

@@ -22,7 +22,7 @@ $orbital_label = (isset($args['orbital_label']) && $args['orbital_label'] !== ''
 
 $side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
 ?>
-<section id="home" class="db-hero">
+<section id="hero" class="db-hero">
 	<div class="db-hero__grid"></div>
 	<div class="db-hero__orbs">
 		<div class="db-hero__orb db-hero__orb--primary"></div>
@@ -38,12 +38,12 @@ $side_indicators = array( 'VISION', 'LEARN', 'HUB', 'GROW' );
 				</div>
 
 				<h1 class="heading-xl db-hero__title">
-					<?php echo esc_html( $heading_1 ); ?><br>
-					<span class="db-hero__title-underline"><?php echo esc_html( $highlight ); ?></span><br>
-					<span class="db-hero__title-accent"><?php echo esc_html( $heading_2 ); ?></span>
+					<?php echo digitalbridge_kses_post( $heading_1 ); ?><br>
+					<span class="db-hero__title-underline"><?php echo digitalbridge_kses_post( $highlight ); ?></span><br>
+					<span class="db-hero__title-accent"><?php echo digitalbridge_kses_post( $heading_2 ); ?></span>
 				</h1>
 
-				<p class="db-hero__description"><?php echo esc_html( $description ); ?></p>
+				<p class="db-hero__description"><?php echo digitalbridge_kses_post( $description ); ?></p>
 
 				<div class="db-hero__ctas">
 					<a href="<?php echo esc_url( $cta_primary_link ); ?>" class="db-hero__cta-primary magnetic-btn">

@@ -1,6 +1,8 @@
 var DBScroll = (function() {
 	'use strict';
 
+	var NAVBAR_OFFSET = 100; // px offset for fixed navbar
+
 	function init() {
 		/* Fix Header on Scroll */
 		var navbar = document.querySelector('.db-navbar');
@@ -17,20 +19,105 @@ var DBScroll = (function() {
 		}
 
 		/* Smooth Scroll for Anchor Links */
-		document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-			anchor.addEventListener('click', function(e) {
-				var href = this.getAttribute('href');
-				if (href === '#') return;
-				
-				var target = document.querySelector(href);
+		document.addEventListener('click', function(e) {
+			var anchor = e.target.closest('a[href*="#"]');
+			if (!anchor) return;
+
+			var href = anchor.getAttribute('href');
+			if (!href || href === '#') return;
+
+			// Extract the hash part
+			var hashIndex = href.indexOf('#');
+			if (hashIndex === -1) return;
+			var hash = href.substring(hashIndex);
+
+			// Check if this is a same-page anchor or a cross-page anchor
+			var pathPart = href.substring(0, hashIndex);
+			var isSamePage = !pathPart || pathPart === '/' || pathPart === window.location.pathname || pathPart === window.location.origin + '/';
+
+			if (isSamePage) {
+				var target = document.querySelector(hash);
 				if (target) {
 					e.preventDefault();
-					target.scrollIntoView({
-						behavior: 'smooth',
-						block: 'start'
+					var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - NAVBAR_OFFSET;
+					window.scrollTo({
+						top: targetPosition,
+						behavior: 'smooth'
 					});
+
+					// Update URL hash without jumping
+					if (history.pushState) {
+						history.pushState(null, null, hash);
+					}
+
+					// Close mobile menu if open
+					var mobileMenu = document.getElementById('mobile-menu');
+					var hamburger = document.querySelector('.db-navbar__hamburger');
+					if (mobileMenu && mobileMenu.classList.contains('active')) {
+						mobileMenu.classList.remove('active');
+						if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+						// Toggle icons
+						var openIcon = hamburger ? hamburger.querySelector('.menu-icon-open') : null;
+						var closeIcon = hamburger ? hamburger.querySelector('.menu-icon-close') : null;
+						if (openIcon) openIcon.style.display = '';
+						if (closeIcon) closeIcon.style.display = 'none';
+					}
+
+					// Update active state
+					updateActiveNav(hash);
 				}
+			}
+		});
+
+		/* Handle initial hash on page load */
+		if (window.location.hash) {
+			setTimeout(function() {
+				var target = document.querySelector(window.location.hash);
+				if (target) {
+					var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - NAVBAR_OFFSET;
+					window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+				}
+			}, 300);
+		}
+
+		/* Active nav state on scroll (IntersectionObserver) */
+		var sections = document.querySelectorAll('section[id]');
+		if (sections.length > 0 && 'IntersectionObserver' in window) {
+			var observer = new IntersectionObserver(function(entries) {
+				entries.forEach(function(entry) {
+					if (entry.isIntersecting) {
+						updateActiveNav('#' + entry.target.id);
+					}
+				});
+			}, {
+				rootMargin: '-20% 0px -60% 0px',
+				threshold: 0
 			});
+
+			sections.forEach(function(section) {
+				observer.observe(section);
+			});
+		}
+	}
+
+	function updateActiveNav(hash) {
+		// Desktop links
+		document.querySelectorAll('.db-navbar__link, .db-navbar__links a').forEach(function(link) {
+			var linkHref = link.getAttribute('href');
+			if (linkHref === hash || (linkHref && linkHref.endsWith(hash))) {
+				link.classList.add('active');
+			} else {
+				link.classList.remove('active');
+			}
+		});
+		// Mobile links
+		document.querySelectorAll('.db-navbar__mobile-link, .db-navbar__mobile-menu a').forEach(function(link) {
+			var linkHref = link.getAttribute('href');
+			if (linkHref === hash || (linkHref && linkHref.endsWith(hash))) {
+				link.classList.add('active');
+			} else {
+				link.classList.remove('active');
+			}
 		});
 	}
 

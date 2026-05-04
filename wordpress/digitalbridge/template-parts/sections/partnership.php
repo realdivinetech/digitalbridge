@@ -17,7 +17,7 @@ $stat_1_label = get_theme_mod( 'digitalbridge_partnership_stat_1_label', __( 'Sc
 $stat_2_value = get_theme_mod( 'digitalbridge_partnership_stat_2', '400+' );
 $stat_2_label = get_theme_mod( 'digitalbridge_partnership_stat_2_label', __( 'Eco-Resources', 'digitalbridge' ) );
 ?>
-<section class="db-partnership">
+<section id="partnership" class="db-partnership">
 	<div class="db-container">
 		<div class="db-partnership__card animate-on-scroll animate-fade-in-scale">
 			<div class="db-partnership__grid">

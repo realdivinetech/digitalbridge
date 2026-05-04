@@ -25,7 +25,7 @@ $highlights = array_filter( array_map( 'trim', explode( "\n", $highlights_raw ) 
 					<div class="db-about__image-tint"></div>
 				</div>
 				<div class="db-about__quote-card animate-on-scroll animate-fade-in-up animate-delay-300">
-					<p class="db-about__quote-text">"<?php echo esc_html( $quote_text ); ?>"</p>
+					<p class="db-about__quote-text">"<?php echo wp_kses_post( $quote_text ); ?>"</p>
 					<div class="db-about__quote-author">
 						<div class="db-about__quote-avatar"></div>
 						<div>
@@ -37,8 +37,8 @@ $highlights = array_filter( array_map( 'trim', explode( "\n", $highlights_raw ) 
 			</div>
 
 			<div class="animate-on-scroll animate-fade-in-up">
-				<h2 class="db-about__text-title"><?php echo wp_kses_post( $heading ); ?></h2>
-				<p class="db-about__text-desc"><?php echo wp_kses_post( $description ); ?></p>
+				<h2 class="db-about__text-title"><?php echo digitalbridge_kses_post( $heading ); ?></h2>
+				<p class="db-about__text-desc"><?php echo digitalbridge_kses_post( $description ); ?></p>
 
 				<?php if ( ! empty( $highlights ) ) : ?>
 					<div class="db-about__highlights">

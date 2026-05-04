@@ -23,7 +23,7 @@ $default_images = array(
 	'https://images.unsplash.com/photo-1566121316354-91b3563a2fa8?auto=format&fit=crop&q=80&w=600',
 );
 ?>
-<section class="db-books">
+<section id="products" class="db-books">
 	<div class="db-container">
 		<div class="db-books__header">
 			<div>

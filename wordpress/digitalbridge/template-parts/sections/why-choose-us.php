@@ -28,7 +28,7 @@ $default_features = array(
 	array( 'title' => __( 'Ecosystem Support', 'digitalbridge' ), 'desc' => __( 'Deep integration with the Afrinoverse network.', 'digitalbridge' ) ),
 );
 ?>
-<section class="db-why-choose-us">
+<section id="why-us" class="db-why-choose-us">
 	<div class="db-container">
 		<div class="db-why-choose-us__grid">
 			<div class="db-why-choose-us__text animate-on-scroll animate-fade-in-left">

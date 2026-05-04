@@ -2,7 +2,8 @@
 /**
  * Template Name: Front Page
  *
- * Renders the homepage. Works in 3 modes:
+ * One-page homepage experience. Renders all sections with anchor IDs
+ * for smooth scroll navigation. Works in 3 modes:
  * 1. Elementor-edited → renders Elementor content
  * 2. Page has shortcode content (post-import) → renders via the_content()
  * 3. Fresh install (no import) → renders hardcoded template parts as fallback
@@ -11,6 +12,12 @@
  */
 
 get_header();
+
+// Allow Elementor Theme Builder to take over the front page if a template is assigned
+if ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_location( 'single' ) ) {
+	get_footer();
+	exit;
+}
 ?>
 <main id="primary" class="site-main" tabindex="-1">
 	<?php
@@ -23,15 +30,49 @@ get_header();
 			the_content();
 		endwhile;
 	} else {
-		/* Mode 3: Pre-import or blank page — render hardcoded template parts as fallback */
+		/* Mode 3: One-page layout — all sections with anchor IDs */
+
+		// Hero
 		get_template_part( 'template-parts/sections/hero' );
-		get_template_part( 'template-parts/sections/ecosystem' );
+
+		// Why / Education Shift
+		get_template_part( 'template-parts/sections/education-shift' );
+
+		// What We Do (Solutions)
 		get_template_part( 'template-parts/sections/services' );
-		get_template_part( 'template-parts/sections/about' );
+
+		// Core Pillars
+		get_template_part( 'template-parts/sections/core-pillars' );
+
+		// How Learning Works
+		get_template_part( 'template-parts/sections/how-learning-works' );
+
+		// Products & Solutions
+		get_template_part( 'template-parts/sections/featured-books' );
+
+		// Who We Serve
+		get_template_part( 'template-parts/sections/who-we-serve' );
+
+		// Why DigitalBridge
+		get_template_part( 'template-parts/sections/why-choose-us' );
+
+		// Impact Vision
 		get_template_part( 'template-parts/sections/stats' );
+
+		// Partnership CTA
+		get_template_part( 'template-parts/sections/partnership' );
+
+		// About
+		get_template_part( 'template-parts/sections/about' );
+
+		// Testimonials
 		get_template_part( 'template-parts/sections/testimonials' );
-		get_template_part( 'template-parts/sections/process' );
-		get_template_part( 'template-parts/sections/case-studies' );
+
+		// Contact
+		get_template_part( 'template-parts/sections/contact' );
+
+		// Newsletter
+		get_template_part( 'template-parts/sections/newsletter' );
 	}
 	?>
 </main>

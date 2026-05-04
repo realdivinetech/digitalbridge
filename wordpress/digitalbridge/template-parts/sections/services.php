@@ -39,7 +39,7 @@ $default_images = array(
 	'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=600',
 );
 ?>
-<section id="services" class="db-services">
+<section id="solutions" class="db-services">
 	<div class="db-container">
 		<div class="db-services__header">
 			<div class="db-services__header-text">
