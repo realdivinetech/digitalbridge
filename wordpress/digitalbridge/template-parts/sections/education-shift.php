@@ -6,7 +6,7 @@
  */
 
 $caption  = ( isset( $args['caption'] ) && $args['caption'] !== '' )  ? $args['caption']  : __( 'OUR MISSION', 'digitalbridge' );
-$heading  = ( isset( $args['heading'] ) && $args['heading'] !== '' )  ? $args['heading']  : __( 'Nigeria’s New Curriculum <span class="db-accent">Requires a New Approach.</span>', 'digitalbridge' );
+$heading  = ( isset( $args['heading'] ) && $args['heading'] !== '' )  ? $args['heading']  : __( 'Empowering Nigeria\'s Future Through <span class="db-accent">Digital & Vocational Education.</span>', 'digitalbridge' );
 
 $curriculum_data = (isset($args['curriculum_data']) && is_array($args['curriculum_data'])) ? $args['curriculum_data'] : array(
 	array(
@@ -23,12 +23,12 @@ $curriculum_data = (isset($args['curriculum_data']) && is_array($args['curriculu
 	),
 );
 
-$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800';
+$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800';
 
 $challenges_raw = ( isset( $args['challenges_raw'] ) && $args['challenges_raw'] !== '' ) ? $args['challenges_raw'] : get_theme_mod( 'digitalbridge_shift_challenges', "Limited practical teaching resources\nLack of structured digital and trade content\nInsufficient teacher capacity for skill-based learning" );
 $challenges = array_filter( array_map( 'trim', explode( "\n", $challenges_raw ) ) );
 
-$closing  = ( isset( $args['closing'] ) && $args['closing'] !== '' ) ? $args['closing'] : get_theme_mod( 'digitalbridge_shift_closing', __( 'This is where DigitalBridge comes in.<br>We don’t just provide books. We enable schools to deliver the skills layer of the curriculum effectively.', 'digitalbridge' ) );
+$closing  = ( isset( $args['closing'] ) && $args['closing'] !== '' ) ? $args['closing'] : get_theme_mod( 'digitalbridge_shift_closing', __( 'DigitalBridge is here to bridge the gap.<br>We provide comprehensive learning systems that transform traditional classrooms into dynamic skill-building hubs, equipping students with the tools they need to thrive in Nigeria\'s evolving economy.', 'digitalbridge' ) );
 ?>
 <section id="shift" class="db-education-shift">
 	<div class="db-container">

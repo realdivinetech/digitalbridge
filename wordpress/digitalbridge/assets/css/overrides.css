@@ -146,8 +146,61 @@
 }
 
 /* ==========================================================================
-   2. NAVBAR MOBILE FIXES
+   3. GENERAL MOBILE IMPROVEMENTS
    ========================================================================== */
+
+@media (max-width: 768px) {
+    /* Prevent horizontal scroll */
+    body {
+        overflow-x: hidden !important;
+    }
+
+    /* Improve touch targets */
+    button, .btn, a {
+        min-height: 44px !important;
+        min-width: 44px !important;
+    }
+
+    /* Footer mobile fixes */
+    .db-footer {
+        padding: 2rem 1rem !important;
+    }
+
+    .db-footer__grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+
+    .db-footer__column {
+        text-align: center !important;
+    }
+
+    /* Section spacing */
+    .db-section {
+        padding: 4rem 1rem !important;
+    }
+
+    /* Cards in sections */
+    .glass-card {
+        padding: 1.5rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Extra small screens */
+    .db-hero__title {
+        font-size: 32px !important;
+    }
+
+    .db-hero__description {
+        font-size: 16px !important;
+    }
+
+    .db-navbar__title {
+        font-size: 0.875rem !important;
+    }
+}
 
 @media (max-width: 1024px) {
     .db-navbar__desktop {
@@ -332,6 +385,46 @@
     }
 }
 
+/* Prevent image overflow and section overlap */
+.db-section,
+.db-hero,
+.db-footer,
+.db-navbar,
+main,
+footer,
+header {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.db-section img,
+.db-hero img,
+.db-footer img,
+.template-parts img,
+img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    object-fit: cover !important;
+}
+
+.db-hero__image,
+.db-hero__image-card,
+.db-hero__image-wrapper,
+.db-services__integrated-img-wrapper img,
+.db-products__card-image img,
+.db-about__image-container img {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.db-hero__image-card,
+.db-services__integrated-img-wrapper,
+.db-products__card-image,
+.db-about__image-container {
+    overflow: hidden !important;
+}
+
 /* Mobile Menu Animation Fix */
 .db-navbar__mobile-menu {
         position: absolute !important;
@@ -435,6 +528,17 @@ article,
 .db-footer__logo {
     min-width: 2.5rem !important;
     min-height: 2.5rem !important;
+}
+
+.db-navbar__logo-img img,
+.db-footer__logo-img img,
+.custom-logo-link img {
+    max-width: 100% !important;
+    max-height: 2.5rem !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
 }
 
 .db-navbar__title {

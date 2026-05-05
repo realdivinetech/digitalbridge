@@ -13,22 +13,31 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Theme setup.
  */
 function digitalbridge_setup() {
+    load_theme_textdomain( 'digitalbridge', DIGITALBRIDGE_DIR . '/languages' );
+
+    add_theme_support( 'automatic-feed-links' );
     add_theme_support( 'title-tag' );
     add_theme_support( 'post-thumbnails' );
-    add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption' ) );
-    add_theme_support( 'align-wide' );
     add_theme_support( 'responsive-embeds' );
+    add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
+    add_theme_support( 'customize-selective-refresh-widgets' );
+    add_theme_support( 'align-wide' );
+    add_theme_support( 'wp-block-styles' );
+    add_theme_support( 'elementor' );
+    add_theme_support( 'block-templates' );
+    add_theme_support( 'block-template-parts' );
+    add_theme_support( 'custom-background', array(
+        'default-color' => '#F8F9FA',
+    ) );
+
     add_theme_support( 'custom-logo', array(
         'height'      => 80,
-        'width'       => 320,
-        'flex-height' => true,
+        'width'       => 240,
         'flex-width'  => true,
+        'flex-height' => true,
     ) );
-    add_theme_support( 'automatic-feed-links' );
-    add_theme_support( 'editor-styles' );
-    add_editor_style( 'assets/css/editor-style.css' );
-    add_theme_support( 'wp-block-styles' );
-    add_theme_support( 'customize-selective-refresh-widgets' );
+
+    $GLOBALS['content_width'] = apply_filters( 'digitalbridge_content_width', 1200 );
 }
 add_action( 'after_setup_theme', 'digitalbridge_setup' );
 
@@ -39,6 +48,7 @@ function digitalbridge_menus() {
     register_nav_menus( array(
         'primary'   => __( 'Primary Menu', 'digitalbridge' ),
         'footer'    => __( 'Footer Menu', 'digitalbridge' ),
+        'solutions' => __( 'Solutions Menu', 'digitalbridge' ),
         'social'    => __( 'Social Menu', 'digitalbridge' ),
         'mobile'    => __( 'Mobile Menu', 'digitalbridge' ),
     ) );

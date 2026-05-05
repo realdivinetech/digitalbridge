@@ -12,7 +12,7 @@ $sub_description = (isset($args['sub_description']) && $args['sub_description'] 
 $parent_logo = (isset($args['parent_logo']) && $args['parent_logo'] !== '') ? $args['parent_logo'] : 'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&q=80&w=200';
 $parent_name = (isset($args['parent_name']) && $args['parent_name'] !== '') ? $args['parent_name'] : __( 'Ibadan Digital Academy', 'digitalbridge' );
 $parent_desc = (isset($args['parent_desc']) && $args['parent_desc'] !== '') ? $args['parent_desc'] : __( 'A forward-thinking education technology organization focused on digital literacy, skills training, and educational innovation.', 'digitalbridge' );
-$about_image = (isset($args['about_image']) && $args['about_image'] !== '') ? $args['about_image'] : 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800';
+$about_image = (isset($args['about_image']) && $args['about_image'] !== '') ? $args['about_image'] : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800';
 $badge_num = (isset($args['badge_num']) && $args['badge_num'] !== '') ? $args['badge_num'] : '10+';
 $badge_text = (isset($args['badge_text']) && $args['badge_text'] !== '') ? $args['badge_text'] : __( 'Years of Innovation', 'digitalbridge' );
 ?>

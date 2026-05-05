@@ -44,9 +44,6 @@ if ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_loca
 		// Core Pillars (Digital Skills, Trade, Entrepreneurship)
 		get_template_part( 'template-parts/sections/core-pillars' );
 
-		// How Learning Works (Learn, Practice, Build, Apply)
-		get_template_part( 'template-parts/sections/how-learning-works' );
-
 		// Products & Solutions
 		get_template_part( 'template-parts/sections/featured-books' );
 
