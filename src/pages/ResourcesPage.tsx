@@ -34,7 +34,7 @@ const resources = [
   },
   {
     title: "Institutional Partnership Guide",
-    description: "A step-by-step framework for schools and ministries exploring digital integration with Digital Bridge.",
+    description: "A step-by-step framework for schools and ministries exploring digital integration with DigitalBridge.",
     type: "Guide",
     icon: FileText,
     fileSize: "1.8 MB",

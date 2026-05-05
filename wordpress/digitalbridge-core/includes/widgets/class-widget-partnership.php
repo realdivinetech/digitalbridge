@@ -25,7 +25,7 @@ class DBCORE_Widget_Partnership extends \Elementor\Widget_Base {
 		$this->add_control( 'description', array(
 			'label' => __( 'Description', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::TEXTAREA,
-			'default' => __( 'Digital Bridge doesn\'t work in isolation. We are a specialized hub within the Afrinoverse ecosystem, focused on bridging the skills gap through tech-driven education.', 'digitalbridge' ),
+			'default' => __( 'DigitalBridge doesn\'t work in isolation. We are a specialized hub within the Afrinoverse ecosystem, focused on bridging the skills gap through tech-driven education.', 'digitalbridge' ),
 		) );
 		$this->add_control( 'cta_text', array(
 			'label' => __( 'Cta Text', 'digitalbridge-core' ),

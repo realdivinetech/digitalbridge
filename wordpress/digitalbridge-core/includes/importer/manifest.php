@@ -39,7 +39,7 @@ class DBCORE_Manifest {
 				'title'    => 'About',
 				'slug'     => 'about',
 				'template' => 'page-about.php',
-				'content'  => '[digitalbridge_page_header caption="Our Identity" title="Pioneering the Future of Literacy." subtitle="DigitalBridge Publishing Studio is the architectural engine for the next generation of global education."][digitalbridge_about][digitalbridge_stats]',
+				'content'  => '[digitalbridge_page_header caption="Our Identity" title="Pioneering the Future of Literacy." subtitle="DigitalBridge Publishing is the architectural engine for the next generation of global education."][digitalbridge_about][digitalbridge_stats]',
 				'meta'     => array(),
 			),
 			array(
@@ -128,12 +128,12 @@ class DBCORE_Manifest {
 			'digitalbridge_typo_letter_spacing' => -0.02,
 
 			// Hero section
-			'digitalbridge_hero_badge'        => 'DigitalBridgeEdu',
+			'digitalbridge_hero_badge'        => 'DigitalBridge Publishing',
 			'digitalbridge_hero_heading_1'    => 'Powering Nigeria\'s Digital',
 			'digitalbridge_hero_highlight'    => '& Skills-Based Curriculum.',
 			'digitalbridge_hero_heading_2'    => '',
 			'digitalbridge_hero_desc'        => 'We equip schools to deliver digital, vocational, and entrepreneurship education—preparing students for real-world careers, innovation, and income opportunities.',
-			'digitalbridge_hero_sub_desc'    => 'DigitalBridge Publishing Studio, through DigitalBridgeEdu, provides curriculum-aligned learning systems that transform classrooms into skill-building environments.',
+			'digitalbridge_hero_sub_desc'    => 'DigitalBridge Publishing provides curriculum-aligned learning systems that transform classrooms into skill-building environments.',
 			'digitalbridge_hero_cta_primary' => 'Explore Our Solutions',
 			'digitalbridge_hero_cta_primary_link' => '#solutions',
 			'digitalbridge_hero_cta_secondary' => 'Partner With Us',
@@ -142,8 +142,8 @@ class DBCORE_Manifest {
 
 			// About section
 			'digitalbridge_about_heading' => 'About <span class="db-accent">DigitalBridge.</span>',
-			'digitalbridge_about_desc'    => 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy, focused on developing curriculum-aligned learning resources in digital and vocational education.',
-			'digitalbridge_about_sub_desc' => 'Through DigitalBridgeEdu, we deliver integrated learning solutions that combine publishing, technology, and training to support schools across Nigeria.',
+			'digitalbridge_about_desc'    => 'DigitalBridge Publishing is the educational publishing arm of Ibadan Digital Academy, focused on developing curriculum-aligned learning resources in digital and vocational education.',
+			'digitalbridge_about_sub_desc' => 'Through DigitalBridge Publishing, we deliver integrated learning solutions that combine publishing, technology, and training to support schools across Nigeria.',
 			'digitalbridge_about_highlights'   => "Curriculum-aligned resources\nPrint and digital delivery\nTeacher training programmes\nSchool onboarding and support",
 
 			// Services section
@@ -167,8 +167,8 @@ class DBCORE_Manifest {
 			'digitalbridge_contact_heading' => "Contact <span class=\"db-accent\">Us.</span>",
 
 			// Footer
-			'digitalbridge_footer_description' => 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy.',
-			'digitalbridge_footer_copyright'  => '&copy; 2026 DigitalBridge Publishing Studio. Beyond Books. Into Skills.',
+			'digitalbridge_footer_description' => 'DigitalBridge Publishing is the educational publishing arm of Ibadan Digital Academy.',
+			'digitalbridge_footer_copyright'  => '&copy; 2026 DigitalBridge Publishing. Beyond Books. Into Skills.',
 
 			// Brand
 			'digitalbridge_brand_suffix' => 'Bridge',

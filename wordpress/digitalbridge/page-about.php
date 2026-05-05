@@ -16,7 +16,7 @@ get_header();
 		get_template_part( 'template-parts/global/page-header', null, array(
 			'caption'  => __( 'Our Identity', 'digitalbridge' ),
 			'title'    => 'Pioneering the <br />Future of <span class="db-accent">Literacy.</span>',
-			'subtitle' => __( 'DigitalBridge Publishing Studio is the architectural engine for the next generation of global education, operating at the intersection of media and infrastructure.', 'digitalbridge' ),
+			'subtitle' => __( 'DigitalBridge Publishing is the architectural engine for the next generation of global education, operating at the intersection of media and infrastructure.', 'digitalbridge' ),
 		) );
 		get_template_part( 'template-parts/sections/about' );
 	}

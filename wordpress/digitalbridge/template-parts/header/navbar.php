@@ -47,12 +47,17 @@ $header_logo_url = get_theme_mod( 'digitalbridge_header_logo_image' );
 				<span class="db-navbar__title">
 					<?php 
 					$site_name = get_bloginfo( 'name' );
+					// If name is "DigitalBridge" (no space), split it at the second capital letter
+					if ( strpos( $site_name, ' ' ) === false && preg_match( '/([a-z])([A-Z])/', $site_name ) ) {
+						$site_name = preg_replace( '/([a-z])([A-Z])/', '$1 $2', $site_name );
+					}
+					
 					$name_parts = explode( ' ', $site_name );
 					if ( count( $name_parts ) > 1 ) {
 						$first_word = array_shift( $name_parts );
 						$second_word = array_shift( $name_parts );
 						$remaining = implode( ' ', $name_parts );
-						echo esc_html( $first_word ) . ' <span>' . esc_html( $second_word ) . '</span>';
+						echo esc_html( $first_word ) . '<span>' . esc_html( $second_word ) . '</span>';
 						if ( $remaining ) {
 							echo ' ' . esc_html( $remaining );
 						}

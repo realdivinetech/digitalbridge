@@ -159,7 +159,7 @@ export default function Hero() {
       </div>
 
       <div className="absolute right-10 bottom-20 hidden lg:flex flex-col items-end gap-1 opacity-20">
-        <span className="font-mono text-[9px] text-dark dark:text-white font-black uppercase tracking-[0.4em]">Hub :: Digital Bridge</span>
+        <span className="font-mono text-[9px] text-dark dark:text-white font-black uppercase tracking-[0.4em]">Hub :: DigitalBridge</span>
       </div>
     </section>
   );

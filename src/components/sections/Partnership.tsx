@@ -24,7 +24,7 @@ export default function Partnership() {
                 Connected for <br />Empowerment
               </h2>
               <p className="text-white/80 text-lg mb-8 leading-relaxed max-w-md">
-                Digital Bridge doesn't work in isolation. We are a specialized hub within the Afrinoverse ecosystem, focused on bridging the skills gap through tech-driven education.
+                DigitalBridge doesn't work in isolation. We are a specialized hub within the Afrinoverse ecosystem, focused on bridging the skills gap through tech-driven education.
               </p>
               <div className="flex flex-wrap gap-8 pt-4 opacity-80 hover:opacity-100 transition-all duration-700 text-white mb-10">
                 {["EduBoard", "LogisticsSync", "AfrinoPay", "EduTech Africa"].map(p => (

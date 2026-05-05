@@ -16,7 +16,7 @@ export default function AboutPage() {
       <PageHeader 
         caption="Our Identity"
         title={<>Pioneering the <br />Future of <span className="text-primary italic">Literacy.</span></>}
-        subtitle="DigitalBridge Publishing Studio is the architectural engine for the next generation of global education, operating at the intersection of media and infrastructure."
+        subtitle="DigitalBridge Publishing is the architectural engine for the next generation of global education, operating at the intersection of media and infrastructure."
       />
 
       <About />

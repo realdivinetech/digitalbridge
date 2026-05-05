@@ -1,13 +1,13 @@
 <?php
 /**
- * About Section — DigitalBridge Publishing Studio
+ * About Section — DigitalBridge Publishing
  *
  * @package DigitalBridge
  */
 
 $heading     = (isset($args['heading']) && $args['heading'] !== '') ? $args['heading'] : get_theme_mod( 'digitalbridge_about_heading', __( 'About <span class="db-accent">DigitalBridge.</span>', 'digitalbridge' ) );
-$description = (isset($args['description']) && $args['description'] !== '') ? $args['description'] : get_theme_mod( 'digitalbridge_about_desc', __( 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy, focused on developing curriculum-aligned learning resources in digital and vocational education.', 'digitalbridge' ) );
-$sub_description = (isset($args['sub_description']) && $args['sub_description'] !== '') ? $args['sub_description'] : get_theme_mod( 'digitalbridge_about_sub_desc', __( 'Through DigitalBridgeEdu, we deliver integrated learning solutions that combine publishing, technology, and training to support schools across Nigeria.', 'digitalbridge' ) );
+$description = (isset($args['description']) && $args['description'] !== '') ? $args['description'] : get_theme_mod( 'digitalbridge_about_desc', __( 'DigitalBridge Publishing is the educational publishing arm of Ibadan Digital Academy, focused on developing curriculum-aligned learning resources in digital and vocational education.', 'digitalbridge' ) );
+$sub_description = (isset($args['sub_description']) && $args['sub_description'] !== '') ? $args['sub_description'] : get_theme_mod( 'digitalbridge_about_sub_desc', __( 'Through DigitalBridge Publishing, we deliver integrated learning solutions that combine publishing, technology, and training to support schools across Nigeria.', 'digitalbridge' ) );
 
 $parent_logo = (isset($args['parent_logo']) && $args['parent_logo'] !== '') ? $args['parent_logo'] : get_theme_mod( 'digitalbridge_parent_logo', 'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&q=80&w=200' );
 $parent_name = (isset($args['parent_name']) && $args['parent_name'] !== '') ? $args['parent_name'] : get_theme_mod( 'digitalbridge_parent_name', __( 'Ibadan Digital Academy', 'digitalbridge' ) );
@@ -45,7 +45,7 @@ $badge_text = (isset($args['badge_text']) && $args['badge_text'] !== '') ? $args
 
 			<div class="animate-on-scroll animate-fade-in-right">
 				<div class="db-about__image-container glass-card">
-					<img src="<?php echo esc_url( $about_image ); ?>" alt="<?php esc_attr_e( 'Ibadan Digital Academy Campus', 'digitalbridge' ); ?>">
+					<img src="<?php echo esc_url( $about_image ); ?>" alt="<?php esc_attr_e( 'Ibadan Digital Academy Campus', 'digitalbridge' ); ?>" onerror="this.style.opacity='0';" loading="lazy">
 					<div class="db-about__image-badge">
 						<span class="db-about__badge-num"><?php echo esc_html( $badge_num ); ?></span>
 						<span class="db-about__badge-text"><?php echo esc_html( $badge_text ); ?></span>

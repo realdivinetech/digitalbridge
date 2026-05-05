@@ -43,7 +43,7 @@ export default function About() {
               <div className="mt-6 flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-primary" />
                 <div>
-                  <div className="font-bold text-dark dark:text-white transition-colors">Digital Bridge Team</div>
+                  <div className="font-bold text-dark dark:text-white transition-colors">DigitalBridge Team</div>
                   <div className="text-sm text-dark/50 dark:text-white/50 transition-colors">Innovation Hub</div>
                 </div>
               </div>
@@ -60,7 +60,7 @@ export default function About() {
             </h2>
             
             <p className="text-lg text-dark/70 dark:text-white/70 mb-10 leading-relaxed font-medium transition-colors">
-              Digital Bridge is a specialized innovation hub within the Afrinoverse Ecosystem. We are focused on delivering impactful educational media, master digital literacies, and scalable knowledge-sharing solutions for the modern age.
+              DigitalBridge is a specialized innovation hub within the Afrinoverse Ecosystem. We are focused on delivering impactful educational media, master digital literacies, and scalable knowledge-sharing solutions for the modern age.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-8 mb-12">

@@ -23,7 +23,7 @@ $curriculum_data = (isset($args['curriculum_data']) && is_array($args['curriculu
 	),
 );
 
-$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.pexels.com/photos/34162713/pexels-photo-34162713.jpeg';
+$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.pexels.com/photos/30441569/pexels-photo-30441569/free-photo-of-smiling-students-engaged-in-classroom-learning.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1';
 
 $challenges_raw = ( isset( $args['challenges_raw'] ) && $args['challenges_raw'] !== '' ) ? $args['challenges_raw'] : get_theme_mod( 'digitalbridge_shift_challenges', "Limited practical teaching resources\nLack of structured digital and trade content\nInsufficient teacher capacity for skill-based learning" );
 $challenges = array_filter( array_map( 'trim', explode( "\n", $challenges_raw ) ) );
@@ -75,7 +75,7 @@ $closing  = ( isset( $args['closing'] ) && $args['closing'] !== '' ) ? $args['cl
 			</div>
 			<div class="db-education-shift__image animate-on-scroll animate-fade-in-right">
 				<div class="db-education-shift__img-wrapper glass-card">
-					<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php esc_attr_e( 'Students learning digital skills', 'digitalbridge' ); ?>">
+					<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php esc_attr_e( 'Students learning digital skills', 'digitalbridge' ); ?>" onerror="this.style.opacity='0';" loading="lazy">
 					<div class="db-education-shift__img-overlay"></div>
 					<div class="db-education-shift__img-badge animate-pulse">
 						<span class="db-education-shift__badge-icon">✓</span>

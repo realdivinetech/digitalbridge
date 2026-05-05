@@ -45,7 +45,7 @@ class DBCORE_Widget_Services extends \Elementor\Widget_Base {
 		$this->add_control( 'quote_author', array(
 			'label' => __( 'Quote Author', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::TEXT,
-			'default' => __( 'Digital Bridge Team', 'digitalbridge-core' ),
+			'default' => __( 'DigitalBridge Team', 'digitalbridge-core' ),
 		) );
 
 		$this->add_control( 'quote_role', array(

@@ -453,7 +453,7 @@ function digitalbridge_register_patterns() {
 <h2 class="has-text-align-center">Connected for <span class="db-accent">Empowerment</span></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center">Digital Bridge doesn\'t work in isolation. We are a specialized hub within the Afrinoverse ecosystem.</p>
+<p class="has-text-align-center">DigitalBridge doesn\'t work in isolation. We are a specialized hub within the Afrinoverse ecosystem.</p>
 <!-- /wp:paragraph -->
 <!-- wp:columns -->
 <div class="wp-block-columns">

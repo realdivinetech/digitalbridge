@@ -395,7 +395,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	$hero_fields = array(
-		'digitalbridge_hero_badge'             => array( 'label' => __( 'Badge Text', 'digitalbridge' ), 'default' => 'DigitalBridgeEdu', 'type' => 'text' ),
+		'digitalbridge_hero_badge'             => array( 'label' => __( 'Badge Text', 'digitalbridge' ), 'default' => 'DigitalBridge Publishing', 'type' => 'text' ),
 		'digitalbridge_hero_heading_1'         => array( 'label' => __( 'Heading Line 1', 'digitalbridge' ), 'default' => 'Powering Nigeria\'s Digital', 'type' => 'text' ),
 		'digitalbridge_hero_highlight'         => array( 'label' => __( 'Highlighted Word', 'digitalbridge' ), 'default' => '& Skills-Based Curriculum.', 'type' => 'text' ),
 		'digitalbridge_hero_heading_2'         => array( 'label' => __( 'Heading Line 2', 'digitalbridge' ), 'default' => '', 'type' => 'text' ),
@@ -455,9 +455,9 @@ function digitalbridge_customizer_register( $wp_customize ) {
 
 	$about_fields = array(
 		'digitalbridge_about_heading'   => array( 'label' => __( 'Heading (HTML allowed)', 'digitalbridge' ), 'default' => 'About <span class="db-accent">DigitalBridge.</span>', 'type' => 'textarea' ),
-		'digitalbridge_about_desc'      => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy, focused on developing curriculum-aligned learning resources in digital and vocational education.', 'type' => 'textarea' ),
+		'digitalbridge_about_desc'      => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'DigitalBridge Publishing is the educational publishing arm of Ibadan Digital Academy, focused on developing curriculum-aligned learning resources in digital and vocational education.', 'type' => 'textarea' ),
 		'digitalbridge_about_quote'     => array( 'label' => __( 'Overlay Quote', 'digitalbridge' ), 'default' => "We don't just publish books; we bridge the gap between static content and dynamic learning futures.", 'type' => 'textarea' ),
-		'digitalbridge_about_quote_author'=> array( 'label' => __( 'Quote Author', 'digitalbridge' ), 'default' => 'Digital Bridge Team', 'type' => 'text' ),
+		'digitalbridge_about_quote_author'=> array( 'label' => __( 'Quote Author', 'digitalbridge' ), 'default' => 'DigitalBridge Team', 'type' => 'text' ),
 		'digitalbridge_about_quote_role'=> array( 'label' => __( 'Quote Role', 'digitalbridge' ), 'default' => 'Innovation Hub', 'type' => 'text' ),
 		'digitalbridge_about_btn'       => array( 'label' => __( 'Button Text', 'digitalbridge' ), 'default' => 'Learn More About Us', 'type' => 'text' ),
 		'digitalbridge_about_highlights'=> array( 'label' => __( 'Highlights (one per line)', 'digitalbridge' ), 'default' => "Curriculum-aligned resources\nPrint and digital delivery\nTeacher training programmes\nSchool onboarding and support", 'type' => 'textarea' ),

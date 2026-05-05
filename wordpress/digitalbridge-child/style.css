@@ -13,3 +13,23 @@ License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: digitalbridge-child
 */
+
+/* Child theme overrides */
+.db-hero__title {
+    font-size: clamp(56px, 9.5vw, 120px) !important;
+    line-height: 0.85 !important;
+    letter-spacing: -0.06em !important;
+    margin-bottom: 3rem !important;
+}
+
+/* Force the stats section dark background even when dark-mode parent styles try to make it transparent */
+.db-stats,
+.elementor-section:has(.db-stats),
+.wp-block-group.db-stats,
+.dark .db-stats,
+.dark .elementor-section:has(.db-stats),
+.dark .wp-block-group.db-stats {
+    background: var(--color-dark) !important;
+    background-color: var(--color-dark) !important;
+    color: #ffffff !important;
+}

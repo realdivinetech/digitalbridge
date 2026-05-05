@@ -46,7 +46,27 @@ $site_icon_url = function_exists( 'has_site_icon' ) && has_site_icon() ? get_sit
 							<div class="db-footer__logo"><?php echo esc_html( substr( get_bloginfo( 'name' ) ?: 'D', 0, 1 ) ); ?></div>
 						<?php endif; ?>
 					</div>
-					<span class="db-footer__name"><?php bloginfo( 'name' ); ?></span>
+					<span class="db-footer__name">
+						<?php 
+						$footer_site_name = get_bloginfo( 'name' );
+						if ( strpos( $footer_site_name, ' ' ) === false && preg_match( '/([a-z])([A-Z])/', $footer_site_name ) ) {
+							$footer_site_name = preg_replace( '/([a-z])([A-Z])/', '$1 $2', $footer_site_name );
+						}
+						
+						$footer_name_parts = explode( ' ', $footer_site_name );
+						if ( count( $footer_name_parts ) > 1 ) {
+							$footer_first = array_shift( $footer_name_parts );
+							$footer_second = array_shift( $footer_name_parts );
+							$footer_rem = implode( ' ', $footer_name_parts );
+							echo esc_html( $footer_first ) . '<span>' . esc_html( $footer_second ) . '</span>';
+							if ( $footer_rem ) {
+								echo ' ' . esc_html( $footer_rem );
+							}
+						} else {
+							echo esc_html( $footer_site_name );
+						}
+						?>
+					</span>
 				</a>
 				<p class="db-footer__tagline"><?php echo esc_html( get_theme_mod( 'digitalbridge_footer_tagline', 'Beyond Books. Into Skills.' ) ); ?></p>
 				<p class="db-footer__desc"><?php echo wp_kses_post( $footer_desc ); ?></p>

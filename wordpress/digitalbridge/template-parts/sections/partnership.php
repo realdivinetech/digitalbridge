@@ -18,7 +18,7 @@ $partnership_items = (isset($args['partnership_items']) && is_array($args['partn
 <section id="partnership" class="db-partnership">
 	<div class="db-container">
 		<div class="db-partnership__header animate-on-scroll animate-fade-in-up">
-			<span class="caption-mono mb-4 block"><?php esc_html_e( '🔷 PARTNERSHIP OPPORTUNITY', 'digitalbridge' ); ?></span>
+			<span class="caption-mono mb-4 block"><?php esc_html_e( 'PARTNERSHIP OPPORTUNITY', 'digitalbridge' ); ?></span>
 			<h2 class="heading-lg"><?php echo wp_kses_post( $heading ); ?></h2>
 			<p class="db-partnership__intro mt-6"><?php echo esc_html( $intro ); ?></p>
 		</div>

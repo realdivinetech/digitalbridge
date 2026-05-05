@@ -27,12 +27,12 @@ class DBCORE_Widget_About extends \Elementor\Widget_Base {
 		$this->add_control( 'description', array(
 			'label' => __( 'Description', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::TEXTAREA,
-			'default' => __( 'Digital Bridge is a specialized innovation hub within the Afrinoverse Ecosystem. We are focused on delivering impactful educational media, master digital literacies, and scalable knowledge-sharing solutions for the modern age.', 'digitalbridge' ),
+			'default' => __( 'DigitalBridge is a specialized innovation hub within the Afrinoverse Ecosystem. We are focused on delivering impactful educational media, master digital literacies, and scalable knowledge-sharing solutions for the modern age.', 'digitalbridge' ),
 		) );
 		$this->add_control( 'sub_description', array(
 			'label' => __( 'Sub Description', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::TEXTAREA,
-			'default' => __( 'Through DigitalBridgeEdu, we deliver integrated learning solutions that combine publishing, technology, and training to support schools across Nigeria.', 'digitalbridge' ),
+			'default' => __( 'Through DigitalBridge Publishing, we deliver integrated learning solutions that combine publishing, technology, and training to support schools across Nigeria.', 'digitalbridge' ),
 		) );
 		$this->add_control( 'parent_logo', array(
 			'label' => __( 'Parent Logo', 'digitalbridge-core' ),

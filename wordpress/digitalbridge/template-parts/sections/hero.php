@@ -24,7 +24,7 @@ $orbital_label = (isset($args['orbital_label']) && $args['orbital_label'] !== ''
 $side_indicators_raw = (isset($args['side_indicators_raw']) && $args['side_indicators_raw'] !== '') ? $args['side_indicators_raw'] : "VISION\nLEARN\nHUB\nGROW";
 $side_indicators = array_filter( array_map( 'trim', explode( "\n", $side_indicators_raw ) ) );
 
-$hero_image = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : 'https://images.pexels.com/photos/34162719/pexels-photo-34162719.jpeg';
+$hero_image = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : 'https://images.pexels.com/photos/10638069/pexels-photo-10638069.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1';
 
 ?>
 <section id="hero" class="db-hero">
@@ -63,7 +63,7 @@ $hero_image = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args
 			<div class="db-hero__visual animate-on-scroll">
 				<div class="db-hero__image-wrapper reveal-image">
 					<div class="db-hero__image-card">
-						<img src="<?php echo esc_url( $hero_image ); ?>" alt="<?php esc_attr_e( 'Digital Skills Education in Nigeria', 'digitalbridge' ); ?>" class="db-hero__image">
+						<img src="<?php echo esc_url( $hero_image ); ?>" alt="<?php esc_attr_e( 'Digital Skills Education in Nigeria', 'digitalbridge' ); ?>" class="db-hero__image" onerror="this.style.opacity='0';" loading="lazy">
 						<div class="db-hero__image-overlay"></div>
 
 						<div class="db-hero__hud">

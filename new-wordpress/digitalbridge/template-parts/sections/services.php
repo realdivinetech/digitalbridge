@@ -6,7 +6,7 @@
  */
 
 $section_caption = (isset($args['section_caption']) && $args['section_caption'] !== '') ? $args['section_caption'] : get_theme_mod( 'digitalbridge_services_caption', __( 'Empowering the Next Generation of Learners.', 'digitalbridge' ) );
-$section_heading = (isset($args['section_heading']) && $args['section_heading'] !== '') ? $args['section_heading'] : get_theme_mod( 'digitalbridge_services_heading', __( 'Digital Bridge is a specialized innovation hub within the Afrinoverse Ecosystem. We are focused on delivering impactful educational media, master digital literacies, and scalable knowledge-sharing solutions for the modern age.', 'digitalbridge' ) );
+$section_heading = (isset($args['section_heading']) && $args['section_heading'] !== '') ? $args['section_heading'] : get_theme_mod( 'digitalbridge_services_heading', __( 'DigitalBridge is a specialized innovation hub within the Afrinoverse Ecosystem. We are focused on delivering impactful educational media, master digital literacies, and scalable knowledge-sharing solutions for the modern age.', 'digitalbridge' ) );
 
 $features = (isset($args['features']) && is_array($args['features'])) ? $args['features'] : array(
 	__( 'Educational publishing excellence', 'digitalbridge' ),
@@ -16,7 +16,7 @@ $features = (isset($args['features']) && is_array($args['features'])) ? $args['f
 );
 
 $quote_text = (isset($args['quote_text']) && $args['quote_text'] !== '') ? $args['quote_text'] : __( '"We don’t just publish books; we bridge the gap between static content and dynamic learning futures."', 'digitalbridge' );
-$quote_author = (isset($args['quote_author']) && $args['quote_author'] !== '') ? $args['quote_author'] : __( 'Digital Bridge Team', 'digitalbridge' );
+$quote_author = (isset($args['quote_author']) && $args['quote_author'] !== '') ? $args['quote_author'] : __( 'DigitalBridge Team', 'digitalbridge' );
 $quote_role = (isset($args['quote_role']) && $args['quote_role'] !== '') ? $args['quote_role'] : __( 'Innovation Hub', 'digitalbridge' );
 
 $image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=1200&q=80';

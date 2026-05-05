@@ -20,7 +20,7 @@ class DBCORE_Widget_Stats extends \Elementor\Widget_Base {
 		$this->add_control( 'caption', array(
 			'label' => __( 'Caption', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::TEXT,
-			'default' => __( 'OUR IMPACT VISION', 'digitalbridge' ),
+			'default' => __( 'OUR VISION', 'digitalbridge' ),
 		) );
 
 		$this->add_control( 'heading', array(
