@@ -13,7 +13,7 @@ $products = array(
 		'icon'  => '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
 		'title' => __( 'Curriculum-Aligned Publications', 'digitalbridge' ),
 		'desc'  => __( 'Comprehensive learning resources mapped to Nigeria\'s new curriculum framework.', 'digitalbridge' ),
-		'image' => 'https://source.unsplash.com/IgUR1iX0mqM/800x600',
+		'image' => 'https://images.unsplash.com/photo-2872651240105-ccb41f34d16c?auto=format&fit=crop&w=1200&q=80',
 		'list'  => array(
 			__( 'Digital Literacy (Primary 4)', 'digitalbridge' ),
 			__( 'Digital Technologies (JSS & SSS)', 'digitalbridge' ),
@@ -25,7 +25,7 @@ $products = array(
 		'icon'  => '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
 		'title' => __( 'E-Learning Platform', 'digitalbridge' ),
 		'desc'  => __( 'Digital access to textbooks, tutorials, and interactive assessments across all devices.', 'digitalbridge' ),
-		'image' => 'https://source.unsplash.com/zXcuKSFjRwE/800x600',
+		'image' => 'https://images.unsplash.com/photo-2901960080632-b4f4b0a4a0a4?auto=format&fit=crop&w=1200&q=80',
 		'list'  => array(
 			__( 'Digital textbook access', 'digitalbridge' ),
 			__( 'Video tutorials and practical demonstrations', 'digitalbridge' ),
@@ -38,7 +38,7 @@ $products = array(
 		'icon'  => '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 4 3 6 3s6-1 6-3v-5"/></svg>',
 		'title' => __( 'Training & Capacity Building', 'digitalbridge' ),
 		'desc'  => __( 'Professional development programmes for educators and school administrators.', 'digitalbridge' ),
-		'image' => 'https://source.unsplash.com/G5usPDdPF1M/800x600',
+		'image' => 'https://images.unsplash.com/photo-2813234414535-123456789abc?auto=format&fit=crop&w=1200&q=80',
 		'list'  => array(
 			__( 'Teacher training for digital and trade subjects', 'digitalbridge' ),
 			__( 'School onboarding and implementation support', 'digitalbridge' ),

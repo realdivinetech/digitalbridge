@@ -13,9 +13,9 @@ $parent_logo = (isset($args['parent_logo']) && $args['parent_logo'] !== '') ? $a
 $parent_name = (isset($args['parent_name']) && $args['parent_name'] !== '') ? $args['parent_name'] : get_theme_mod( 'digitalbridge_parent_name', __( 'Ibadan Digital Academy', 'digitalbridge' ) );
 $parent_desc = (isset($args['parent_desc']) && $args['parent_desc'] !== '') ? $args['parent_desc'] : get_theme_mod( 'digitalbridge_parent_desc', __( 'A forward-thinking education technology organization focused on digital literacy, skills training, and educational innovation.', 'digitalbridge' ) );
 $parent_link = get_theme_mod( 'digitalbridge_parent_link', '#' );
-$about_image = (isset($args['about_image']) && $args['about_image'] !== '') ? $args['about_image'] : 'https://source.unsplash.com/Kzi9Wqdko/1200x800';
-$badge_num = (isset($args['badge_num']) && $args['badge_num'] !== '') ? $args['badge_num'] : '10+';
-$badge_text = (isset($args['badge_text']) && $args['badge_text'] !== '') ? $args['badge_text'] : __( 'Years of Innovation', 'digitalbridge' );
+$about_image = (isset($args['about_image']) && $args['about_image'] !== '') ? $args['about_image'] : 'https://images.unsplash.com/photo-2813234414535-123456789abc?auto=format&fit=crop&w=1200&q=80';
+$badge_num = (isset($args['badge_num']) && $args['badge_num'] !== '') ? $args['badge_num'] : '';
+$badge_text = (isset($args['badge_text']) && $args['badge_text'] !== '') ? $args['badge_text'] : __( 'Innovation Focus', 'digitalbridge' );
 ?>
 <section id="about" class="db-about">
 	<div class="db-container">

@@ -32,7 +32,7 @@ $desc = isset($args['description']) ? $args['description'] : __( 'We believe tha
 			</div>
 			<div class="db-philosophy__image animate-on-scroll animate-fade-in-scale">
 				<div class="db-philosophy__image-wrapper">
-					<img src="<?php echo esc_url( 'https://source.unsplash.com/IgUR1iX0mqM/1000x600' ); ?>" alt="<?php esc_attr_e( 'DigitalBridge team collaborating on educational publishing projects', 'digitalbridge' ); ?>" loading="lazy">
+					<img src="<?php echo esc_url( 'https://images.unsplash.com/photo-2872651240105-ccb41f34d16c?auto=format&fit=crop&w=1000&q=80' ); ?>" alt="<?php esc_attr_e( 'African educators and students collaborating on educational projects', 'digitalbridge' ); ?>" loading="lazy">
 				</div>
 				<div class="db-philosophy__experience-badge">
 					<div class="db-philosophy__experience-value">10+</div>

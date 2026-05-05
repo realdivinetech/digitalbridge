@@ -47,7 +47,7 @@ $subtitle = isset($args['subtitle']) ? $args['subtitle'] : __( 'Quick answers to
 
 			<div class="db-faq__image animate-on-scroll animate-fade-in-scale">
 				<div class="db-faq__image-wrapper">
-					<img src="<?php echo esc_url( 'https://source.unsplash.com/igyaKYzjkHU/1000x600' ); ?>" alt="<?php esc_attr_e( 'Customer Support and Strategy', 'digitalbridge' ); ?>">
+					<img src="<?php echo esc_url( 'https://images.unsplash.com/photo-2901960080632-b4f4b0a4a0a4?auto=format&fit=crop&w=1000&q=80' ); ?>" alt="<?php esc_attr_e( 'African students learning together', 'digitalbridge' ); ?>">
 					<div class="db-faq__image-tint"></div>
 				</div>
 				<div class="db-faq__image-hud">

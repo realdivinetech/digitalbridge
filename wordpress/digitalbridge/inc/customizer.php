@@ -424,7 +424,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	db_customizer_field( $wp_customize, 'digitalbridge_hero_image', array(
 		'label'             => __( 'Hero Image', 'digitalbridge' ),
 		'section'           => 'digitalbridge_hero',
-		'default'           => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200',
+		'default'           => 'https://images.unsplash.com/photo-2872651240105-ccb41f34d16c?auto=format&fit=crop&q=80&w=1200',
 		'sanitize_callback' => 'esc_url_raw',
 		'control_type'      => 'image',
 	) );

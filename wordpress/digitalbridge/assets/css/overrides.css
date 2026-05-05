@@ -3,6 +3,15 @@
     HOMEPAGE RESPONSIVE FIXES & AUDIT
     ========================================================================== */
 
+/* Make stats heading white with accent color */
+.db-stats__header .heading-lg {
+    color: #ffffff !important;
+}
+
+.db-stats__header .heading-lg .db-accent {
+    color: var(--color-primary) !important;
+}
+
 /* ==========================================================================
    0. NAVBAR VISIBILITY & DARK MODE FIXES
    ========================================================================== */
@@ -277,6 +286,10 @@
 
     .db-stats__commitment-text {
         line-height: 1.75 !important;
+    }
+
+    .db-stats__header .heading-lg {
+        margin-bottom: 5rem !important;
     }
 
     .db-about__identity-logo img {

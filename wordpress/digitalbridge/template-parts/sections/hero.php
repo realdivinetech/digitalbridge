@@ -24,7 +24,7 @@ $orbital_label = (isset($args['orbital_label']) && $args['orbital_label'] !== ''
 $side_indicators_raw = (isset($args['side_indicators_raw']) && $args['side_indicators_raw'] !== '') ? $args['side_indicators_raw'] : "VISION\nLEARN\nHUB\nGROW";
 $side_indicators = array_filter( array_map( 'trim', explode( "\n", $side_indicators_raw ) ) );
 
-$hero_image = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : 'https://source.unsplash.com/y842V6cRTKM/1200x800';
+$hero_image = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : 'https://images.unsplash.com/photo-2872651240105-ccb41f34d16c?auto=format&fit=crop&w=1200&q=80';
 
 ?>
 <section id="hero" class="db-hero">
