@@ -16,6 +16,7 @@ class DBCORE_Admin_Dashboard {
 		add_action( 'admin_post_dbcore_export_settings', array( __CLASS__, 'export_settings' ) );
 		add_action( 'admin_post_dbcore_import_settings', array( __CLASS__, 'import_settings' ) );
 		add_action( 'admin_post_dbcore_reset_settings', array( __CLASS__, 'reset_settings' ) );
+		add_action( 'admin_post_dbcore_save_theme_options', array( __CLASS__, 'save_theme_options' ) );
 		add_action( 'wp_ajax_dbcore_load_dashboard_panel', array( __CLASS__, 'load_panel' ) );
 		add_action( 'wp_ajax_dbcore_run_import', array( __CLASS__, 'ajax_run_import' ) );
 	}
@@ -574,8 +575,14 @@ class DBCORE_Admin_Dashboard {
 		?>
 		<div class="dbcore-panel">
 			<h2 class="dbcore-panel__title"><?php esc_html_e( 'Theme Options', 'digitalbridge-core' ); ?></h2>
-			<form method="post" action="options.php" class="dbcore-form">
-				<?php settings_fields( 'dbcore_theme_options' ); ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="dbcore-form">
+				<input type="hidden" name="action" value="dbcore_save_theme_options">
+				<?php wp_nonce_field( 'dbcore_save_theme_options', 'dbcore_theme_options_nonce' ); ?>
+				<?php if ( isset( $_GET['settings-updated'] ) && '1' === $_GET['settings-updated'] ) : ?>
+					<div class="notice notice-success inline">
+						<p><?php esc_html_e( 'Theme options saved successfully.', 'digitalbridge-core' ); ?></p>
+					</div>
+				<?php endif; ?>
 				<div class="dbcore-form__group">
 					<label>
 						<input type="checkbox" 
@@ -908,6 +915,25 @@ class DBCORE_Admin_Dashboard {
 		}
 
 		wp_safe_redirect( admin_url( 'admin.php?page=digitalbridge&tab=presets&preset-applied=1' ) );
+		exit;
+	}
+
+	public static function save_theme_options() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Permission denied.', 'digitalbridge-core' ) );
+		}
+
+		if ( ! isset( $_POST['dbcore_theme_options_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dbcore_theme_options_nonce'] ) ), 'dbcore_save_theme_options' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'digitalbridge-core' ) );
+		}
+
+		$theme_options = isset( $_POST['dbcore_theme_options'] ) && is_array( $_POST['dbcore_theme_options'] )
+			? self::sanitize_theme_options( wp_unslash( $_POST['dbcore_theme_options'] ) )
+			: get_option( 'dbcore_theme_options', array() );
+
+		update_option( 'dbcore_theme_options', $theme_options );
+
+		wp_safe_redirect( admin_url( 'admin.php?page=digitalbridge&tab=theme-options&settings-updated=1' ) );
 		exit;
 	}
 

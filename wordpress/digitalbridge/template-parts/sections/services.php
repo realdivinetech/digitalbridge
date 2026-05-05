@@ -19,7 +19,7 @@ $quote_text = (isset($args['quote_text']) && $args['quote_text'] !== '') ? $args
 $quote_author = (isset($args['quote_author']) && $args['quote_author'] !== '') ? $args['quote_author'] : __( 'Digital Bridge Team', 'digitalbridge' );
 $quote_role = (isset($args['quote_role']) && $args['quote_role'] !== '') ? $args['quote_role'] : __( 'Innovation Hub', 'digitalbridge' );
 
-$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.unsplash.com/photo-DeqswsZEO3Y?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://source.unsplash.com/DeqswsZEO3Y/1200x800';
 
 ?>
 <section id="solutions" class="db-services db-services--integrated">

@@ -24,7 +24,7 @@ $orbital_label = (isset($args['orbital_label']) && $args['orbital_label'] !== ''
 $side_indicators_raw = (isset($args['side_indicators_raw']) && $args['side_indicators_raw'] !== '') ? $args['side_indicators_raw'] : "VISION\nLEARN\nHUB\nGROW";
 $side_indicators = array_filter( array_map( 'trim', explode( "\n", $side_indicators_raw ) ) );
 
-$hero_image = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : 'https://images.unsplash.com/photo-y842V6cRTKM?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+$hero_image = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : 'https://source.unsplash.com/y842V6cRTKM/1200x800';
 
 ?>
 <section id="hero" class="db-hero">
@@ -88,9 +88,9 @@ $hero_image = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args
 									<span class="db-hero__creators-label"><?php echo esc_html( $creators_label ); ?></span>
 								</div>
 							</div>
-							<div class="db-hero__arrow-btn">
+							<a href="#solutions" class="db-hero__arrow-btn" aria-label="Scroll to next section">
 								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-							</div>
+							</a>
 						</div>
 					</div>
 				</div>
