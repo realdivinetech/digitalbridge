@@ -65,7 +65,7 @@ class DBCORE_Widget_Hero extends \Elementor\Widget_Base {
 		$this->add_control( 'hero_image', array(
 			'label' => __( 'Hero Image', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::MEDIA,
-			'default' => array( 'url' => 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200' ),
+			'default' => array( 'url' => 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=1200' ),
 		) );
 		$this->add_control( 'hud_text', array(
 			'label' => __( 'Hud Text', 'digitalbridge-core' ),

@@ -38,11 +38,7 @@ class DBCORE_Widget_Education_Shift extends \Elementor\Widget_Base {
 			'default' => __( 'The traditional education model was built for a different era.', 'digitalbridge-core' ),
 		) );
 
-		$this->add_control( 'image', array(
-			'label' => __( 'Image', 'digitalbridge-core' ),
-			'type' => \Elementor\Controls_Manager::MEDIA,
-			'default' => array( 'url' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800' ),
-		) );
+
 
 		$repeater = new \Elementor\Repeater();
 		$repeater->add_control( 'text', array(

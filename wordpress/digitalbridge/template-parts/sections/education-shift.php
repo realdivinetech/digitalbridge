@@ -23,7 +23,7 @@ $curriculum_data = (isset($args['curriculum_data']) && is_array($args['curriculu
 	),
 );
 
-$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800';
+$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.unsplash.com/photo-MnvEpiJEgdg?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
 
 $challenges_raw = ( isset( $args['challenges_raw'] ) && $args['challenges_raw'] !== '' ) ? $args['challenges_raw'] : get_theme_mod( 'digitalbridge_shift_challenges', "Limited practical teaching resources\nLack of structured digital and trade content\nInsufficient teacher capacity for skill-based learning" );
 $challenges = array_filter( array_map( 'trim', explode( "\n", $challenges_raw ) ) );

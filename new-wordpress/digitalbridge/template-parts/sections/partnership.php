@@ -42,7 +42,10 @@ $partnership_items = (isset($args['partnership_items']) && is_array($args['partn
 			<a href="#catalogue" class="db-btn db-btn--secondary">
 				<?php esc_html_e( 'Download Catalogue', 'digitalbridge' ); ?>
 			</a>
-
+			<a href="#contact" class="db-btn db-btn--primary">
+				<?php esc_html_e( 'Schedule Demo', 'digitalbridge' ); ?>
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+			</a>
 		</div>
 	</div>
 </section>

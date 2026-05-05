@@ -34,11 +34,7 @@ class DBCORE_Widget_Services extends \Elementor\Widget_Base {
 			'default' => __( 'DigitalBridge infrastructure enables high-fidelity educational media distribution at scale.', 'digitalbridge' ),
 		) );
 
-		$this->add_control( 'image', array(
-			'label' => __( 'Image', 'digitalbridge-core' ),
-			'type' => \Elementor\Controls_Manager::MEDIA,
-			'default' => array( 'url' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800' ),
-		) );
+
 
 		$this->add_control( 'quote_text', array(
 			'label' => __( 'Quote Text', 'digitalbridge-core' ),

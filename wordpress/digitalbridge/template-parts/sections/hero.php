@@ -14,7 +14,7 @@ $cta_primary  = (isset($args['cta_primary']) && $args['cta_primary'] !== '') ? $
 $cta_primary_link = (isset($args['cta_primary_link']) && $args['cta_primary_link'] !== '') ? $args['cta_primary_link'] : get_theme_mod( 'digitalbridge_hero_cta_primary_link', '#solutions' );
 $cta_secondary = (isset($args['cta_secondary']) && $args['cta_secondary'] !== '') ? $args['cta_secondary'] : get_theme_mod( 'digitalbridge_hero_cta_secondary', __( 'Partner With Us', 'digitalbridge' ) );
 $cta_secondary_link = (isset($args['cta_secondary_link']) && $args['cta_secondary_link'] !== '') ? $args['cta_secondary_link'] : get_theme_mod( 'digitalbridge_hero_cta_secondary_link', '#partnership' );
-$hero_image   = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : get_theme_mod( 'digitalbridge_hero_image', 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1200' );
+
 $sub_description = (isset($args['sub_description']) && $args['sub_description'] !== '') ? $args['sub_description'] : get_theme_mod( 'digitalbridge_hero_sub_desc', __( 'DigitalBridge Publishing Studio, through DigitalBridgeEdu, provides curriculum-aligned learning systems that transform classrooms into skill-building environments.', 'digitalbridge' ) );
 $creators_count = (isset($args['creators_count']) && $args['creators_count'] !== '') ? $args['creators_count'] : __( 'Nigeria\'s Schools', 'digitalbridge' );
 $creators_label = (isset($args['creators_label']) && $args['creators_label'] !== '') ? $args['creators_label'] : __( 'Skill-Building Environments', 'digitalbridge' );
@@ -23,6 +23,8 @@ $orbital_label = (isset($args['orbital_label']) && $args['orbital_label'] !== ''
 
 $side_indicators_raw = (isset($args['side_indicators_raw']) && $args['side_indicators_raw'] !== '') ? $args['side_indicators_raw'] : "VISION\nLEARN\nHUB\nGROW";
 $side_indicators = array_filter( array_map( 'trim', explode( "\n", $side_indicators_raw ) ) );
+
+$hero_image = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args['hero_image'] : 'https://images.unsplash.com/photo-y842V6cRTKM?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
 
 ?>
 <section id="hero" class="db-hero">
@@ -65,7 +67,7 @@ $side_indicators = array_filter( array_map( 'trim', explode( "\n", $side_indicat
 						<div class="db-hero__image-overlay"></div>
 
 						<div class="db-hero__hud">
-							<div class="db-hero__hud-caption"><?php esc_html_e( 'Hub 01 :: DigitalBridgeEdu', 'digitalbridge' ); ?></div>
+							<div class="db-hero__hud-caption"><?php esc_html_e( 'Edu Hub :: DigitalBridgeEdu', 'digitalbridge' ); ?></div>
 							<div class="db-hero__hud-dots">
 								<span class="db-hero__hud-dot db-hero__hud-dot--active"></span>
 								<span class="db-hero__hud-dot db-hero__hud-dot--inactive"></span>

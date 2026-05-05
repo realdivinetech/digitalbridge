@@ -2280,14 +2280,14 @@ body {
 	position: absolute;
 	top: 28px;
 	right: 28px;
-	background: rgba(255, 255, 255, 0.86);
+	background: rgba(15, 23, 42, 0.8); /* Darker for better contrast with white text */
 	backdrop-filter: blur(18px);
 	-webkit-backdrop-filter: blur(18px);
-	border: 1px solid rgba(255, 255, 255, 0.55);
+	border: 1px solid rgba(255, 255, 255, 0.15);
 	padding: 18px;
 	border-radius: calc(var(--radius-xl) / 1.2);
 	width: min(240px, 100%);
-	color: #111;
+	color: #fff;
 	box-shadow: 0 28px 60px rgba(15, 23, 42, 0.12);
 }
 
@@ -2302,6 +2302,7 @@ body {
 	font-size: 10px;
 	text-transform: uppercase;
 	letter-spacing: 1.8px;
+	color: rgba(255, 255, 255, 0.9); /* Milk white */
 	opacity: 0.85;
 	margin-bottom: 10px;
 }
@@ -2327,6 +2328,7 @@ body {
 .db-hero__hud-text {
 	font-size: 12px;
 	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.95); /* Milk white */
 	margin: 0;
 }
 
@@ -4187,14 +4189,7 @@ body {
 /* ==========================================================================
     19. Stats Section
     ========================================================================== */
-.db-stats {
-	padding: 6rem 0;
-	background: var(--color-dark);
-	color: var(--color-white);
-	position: relative;
-	overflow: hidden;
-	transition: background-color var(--transition-normal);
-}
+
 
 :where(.dark) .db-stats {
 	background: rgba(13, 13, 13, 0.8);

@@ -18,7 +18,8 @@ $features = (isset($args['features']) && is_array($args['features'])) ? $args['f
 $quote_text = (isset($args['quote_text']) && $args['quote_text'] !== '') ? $args['quote_text'] : __( '"We don’t just publish books; we bridge the gap between static content and dynamic learning futures."', 'digitalbridge' );
 $quote_author = (isset($args['quote_author']) && $args['quote_author'] !== '') ? $args['quote_author'] : __( 'Digital Bridge Team', 'digitalbridge' );
 $quote_role = (isset($args['quote_role']) && $args['quote_role'] !== '') ? $args['quote_role'] : __( 'Innovation Hub', 'digitalbridge' );
-$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800';
+
+$image_url = (isset($args['image_url']) && $args['image_url'] !== '') ? $args['image_url'] : 'https://images.unsplash.com/photo-DeqswsZEO3Y?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
 
 ?>
 <section id="solutions" class="db-services db-services--integrated">

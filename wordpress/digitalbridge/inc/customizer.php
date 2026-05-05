@@ -482,6 +482,46 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	) );
 
 	/* ============================================================
+	   7.1 PARENT ORGANIZATION
+	   ============================================================ */
+	$wp_customize->add_section( 'digitalbridge_parent_org', array(
+		'title'    => __( '🏢 Parent Organization', 'digitalbridge' ),
+		'priority' => 31.5,
+	) );
+
+	db_customizer_field( $wp_customize, 'digitalbridge_parent_logo', array(
+		'label'             => __( 'Parent Logo', 'digitalbridge' ),
+		'section'           => 'digitalbridge_parent_org',
+		'default'           => 'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&q=80&w=200',
+		'sanitize_callback' => 'esc_url_raw',
+		'control_type'      => 'image',
+	) );
+
+	db_customizer_field( $wp_customize, 'digitalbridge_parent_name', array(
+		'label'             => __( 'Parent Name', 'digitalbridge' ),
+		'section'           => 'digitalbridge_parent_org',
+		'default'           => __( 'Ibadan Digital Academy', 'digitalbridge' ),
+		'sanitize_callback' => 'sanitize_text_field',
+		'control_type'      => 'text',
+	) );
+
+	db_customizer_field( $wp_customize, 'digitalbridge_parent_desc', array(
+		'label'             => __( 'Parent Description', 'digitalbridge' ),
+		'section'           => 'digitalbridge_parent_org',
+		'default'           => __( 'A forward-thinking education technology organization focused on digital literacy, skills training, and educational innovation.', 'digitalbridge' ),
+		'sanitize_callback' => 'sanitize_textarea_field',
+		'control_type'      => 'textarea',
+	) );
+
+	db_customizer_field( $wp_customize, 'digitalbridge_parent_link', array(
+		'label'             => __( 'Parent Website Link', 'digitalbridge' ),
+		'section'           => 'digitalbridge_parent_org',
+		'default'           => '#',
+		'sanitize_callback' => 'esc_url_raw',
+		'control_type'      => 'text',
+	) );
+
+	/* ============================================================
 	   8. SERVICES SECTION
 	   ============================================================ */
 	$wp_customize->add_section( 'digitalbridge_services_section', array(
@@ -668,6 +708,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 	$contact_fields = array(
 		'digitalbridge_contact_email'    => array( 'label' => __( 'Email', 'digitalbridge' ), 'default' => 'digitalbridgepublishing@gmail.com', 'type' => 'text' ),
 		'digitalbridge_contact_phone'    => array( 'label' => __( 'Phone', 'digitalbridge' ), 'default' => '+234 [Insert Number]', 'type' => 'text' ),
+		'digitalbridge_contact_whatsapp' => array( 'label' => __( 'WhatsApp Number', 'digitalbridge' ), 'default' => '', 'type' => 'text' ),
 		'digitalbridge_contact_address'  => array( 'label' => __( 'Studio Address', 'digitalbridge' ), 'default' => 'Ibadan Digital Academy, Oyo State', 'type' => 'text' ),
 		'digitalbridge_contact_heading'  => array( 'label' => __( 'Heading', 'digitalbridge' ), 'default' => "Contact <span class=\"db-accent\">Us.</span>", 'type' => 'textarea' ),
 		'digitalbridge_contact_desc'     => array( 'label' => __( 'Description', 'digitalbridge' ), 'default' => 'Need curriculum resources, teacher training, or e-learning solutions? Reach out to our team.', 'type' => 'textarea' ),

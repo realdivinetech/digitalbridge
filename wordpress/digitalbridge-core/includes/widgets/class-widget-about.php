@@ -49,11 +49,7 @@ class DBCORE_Widget_About extends \Elementor\Widget_Base {
 			'type' => \Elementor\Controls_Manager::TEXTAREA,
 			'default' => __( 'A forward-thinking education technology organization focused on digital literacy, skills training, and educational innovation.', 'digitalbridge' ),
 		) );
-		$this->add_control( 'about_image', array(
-			'label' => __( 'About Image', 'digitalbridge-core' ),
-			'type' => \Elementor\Controls_Manager::MEDIA,
-			'default' => array( 'url' => 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800' ),
-		) );
+
 		$this->add_control( 'badge_num', array(
 			'label' => __( 'Badge Number', 'digitalbridge-core' ),
 			'type' => \Elementor\Controls_Manager::TEXT,
