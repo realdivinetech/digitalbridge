@@ -271,6 +271,17 @@ section:nth-of-type(2) {
         color: white !important;
     }
 
+    /* Hide HUD on small mobile because the contrast can break on some devices */
+    .db-hero__hud {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+
+    .db-hero__orbital {
+        display: none !important;
+    }
+
     .db-hero__orbs,
     .db-hero__orb,
     .db-hero__orb--primary,
@@ -349,18 +360,18 @@ section:nth-of-type(2) {
         margin-bottom: 3rem !important;
     }
 
-    .db-education-shift__curriculum-list {
+    .db-education-shift__curriculum-grid {
         grid-template-columns: 1fr 1fr !important;
         gap: 1.5rem !important;
         margin-bottom: 3rem !important;
     }
 
-    .db-education-shift__curriculum-list .db-education-shift__curriculum-item {
+    .db-education-shift__curriculum-grid .db-education-shift__curriculum-item {
         min-height: 140px !important;
     }
 
     /* Third item spans full width and displays landscape */
-    .db-education-shift__curriculum-list .db-education-shift__curriculum-item:nth-child(3) {
+    .db-education-shift__curriculum-grid .db-education-shift__curriculum-item:nth-child(3) {
         grid-column: 1 / -1 !important;
         min-height: 120px !important;
         display: flex !important;
@@ -370,12 +381,12 @@ section:nth-of-type(2) {
         gap: 2rem !important;
     }
 
-    .db-education-shift__curriculum-list .db-education-shift__curriculum-item:nth-child(3) .db-education-shift__curriculum-icon {
+    .db-education-shift__curriculum-grid .db-education-shift__curriculum-item:nth-child(3) .db-education-shift__curriculum-icon {
         flex-shrink: 0 !important;
         margin-bottom: 0 !important;
     }
 
-    .db-education-shift__curriculum-list .db-education-shift__curriculum-item:nth-child(3) span {
+    .db-education-shift__curriculum-grid .db-education-shift__curriculum-item:nth-child(3) span {
         text-align: left !important;
         font-size: 1.125rem !important;
     }

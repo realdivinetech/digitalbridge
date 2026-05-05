@@ -5,7 +5,7 @@
  * @package DigitalBridge
  */
 
-$badge_text   = (isset($args['badge_text']) && $args['badge_text'] !== '') ? $args['badge_text'] : get_theme_mod( 'digitalbridge_hero_badge', __( 'DigitalBridgeEdu', 'digitalbridge' ) );
+$badge_text   = (isset($args['badge_text']) && $args['badge_text'] !== '') ? $args['badge_text'] : get_theme_mod( 'digitalbridge_hero_badge', __( 'DigitalBridge Publishing', 'digitalbridge' ) );
 $heading_1    = (isset($args['heading_1']) && $args['heading_1'] !== '') ? $args['heading_1'] : get_theme_mod( 'digitalbridge_hero_heading_1', __( 'Powering Nigeria\'s Digital', 'digitalbridge' ) );
 $highlight    = (isset($args['highlight']) && $args['highlight'] !== '') ? $args['highlight'] : get_theme_mod( 'digitalbridge_hero_highlight', __( '& Skills-Based Curriculum.', 'digitalbridge' ) );
 $heading_2    = (isset($args['heading_2']) && $args['heading_2'] !== '') ? $args['heading_2'] : get_theme_mod( 'digitalbridge_hero_heading_2', __( '', 'digitalbridge' ) );
@@ -15,7 +15,7 @@ $cta_primary_link = (isset($args['cta_primary_link']) && $args['cta_primary_link
 $cta_secondary = (isset($args['cta_secondary']) && $args['cta_secondary'] !== '') ? $args['cta_secondary'] : get_theme_mod( 'digitalbridge_hero_cta_secondary', __( 'Partner With Us', 'digitalbridge' ) );
 $cta_secondary_link = (isset($args['cta_secondary_link']) && $args['cta_secondary_link'] !== '') ? $args['cta_secondary_link'] : get_theme_mod( 'digitalbridge_hero_cta_secondary_link', '#partnership' );
 
-$sub_description = (isset($args['sub_description']) && $args['sub_description'] !== '') ? $args['sub_description'] : get_theme_mod( 'digitalbridge_hero_sub_desc', __( 'DigitalBridge Publishing Studio, through DigitalBridgeEdu, provides curriculum-aligned learning systems that transform classrooms into skill-building environments.', 'digitalbridge' ) );
+$sub_description = (isset($args['sub_description']) && $args['sub_description'] !== '') ? $args['sub_description'] : get_theme_mod( 'digitalbridge_hero_sub_desc', get_theme_mod( 'digitalbridge_hero_hud_text', __( 'DigitalBridge Publishing provides curriculum-aligned learning systems that transform classrooms into skill-building environments.', 'digitalbridge' ) ) );
 $creators_count = (isset($args['creators_count']) && $args['creators_count'] !== '') ? $args['creators_count'] : __( 'Nigeria\'s Schools', 'digitalbridge' );
 $creators_label = (isset($args['creators_label']) && $args['creators_label'] !== '') ? $args['creators_label'] : __( 'Skill-Building Environments', 'digitalbridge' );
 $orbital_value = (isset($args['orbital_value']) && $args['orbital_value'] !== '') ? $args['orbital_value'] : __( 'BEYOND', 'digitalbridge' );
@@ -67,7 +67,7 @@ $hero_image = (isset($args['hero_image']) && $args['hero_image'] !== '') ? $args
 						<div class="db-hero__image-overlay"></div>
 
 						<div class="db-hero__hud">
-							<div class="db-hero__hud-caption"><?php esc_html_e( 'Edu Hub :: DigitalBridgeEdu', 'digitalbridge' ); ?></div>
+							<div class="db-hero__hud-caption"><?php esc_html_e( 'Edu Pub :: DigitalBridge Publishing', 'digitalbridge' ); ?></div>
 							<div class="db-hero__hud-dots">
 								<span class="db-hero__hud-dot db-hero__hud-dot--active"></span>
 								<span class="db-hero__hud-dot db-hero__hud-dot--inactive"></span>

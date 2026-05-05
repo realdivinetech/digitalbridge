@@ -404,7 +404,7 @@ function digitalbridge_customizer_register( $wp_customize ) {
 		'digitalbridge_hero_cta_primary_link'  => array( 'label' => __( 'Primary CTA Link', 'digitalbridge' ), 'default' => '#solutions', 'type' => 'text' ),
 		'digitalbridge_hero_cta_secondary'     => array( 'label' => __( 'Secondary CTA Text', 'digitalbridge' ), 'default' => 'Partner With Us', 'type' => 'text' ),
 		'digitalbridge_hero_cta_secondary_link'=> array( 'label' => __( 'Secondary CTA Link', 'digitalbridge' ), 'default' => '#partnership', 'type' => 'text' ),
-		'digitalbridge_hero_hud_text'          => array( 'label' => __( 'HUD Overlay Text', 'digitalbridge' ), 'default' => 'Bridging traditional education with digital transformation paradigms.', 'type' => 'textarea' ),
+		'digitalbridge_hero_sub_desc'          => array( 'label' => __( 'HUD Overlay Text', 'digitalbridge' ), 'default' => 'Bridging traditional education with digital transformation paradigms.', 'type' => 'textarea' ),
 		'digitalbridge_hero_creators'          => array( 'label' => __( 'Creators Count', 'digitalbridge' ), 'default' => '2.5k+ Creators', 'type' => 'text' ),
 		'digitalbridge_hero_orbital_value'     => array( 'label' => __( 'Orbital Value', 'digitalbridge' ), 'default' => '100%', 'type' => 'text' ),
 		'digitalbridge_hero_orbital_label'     => array( 'label' => __( 'Orbital Label', 'digitalbridge' ), 'default' => 'EMPOWERMENT', 'type' => 'text' ),
