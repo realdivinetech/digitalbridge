@@ -6379,8 +6379,8 @@ body, html {
 .db-books__card-gradient {
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(to top, rgba(13, 13, 13, 0.95), rgba(13, 13, 13, 0.1), transparent);
-	opacity: 0.9;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.3), transparent);
+	opacity: 1;
 }
 
 .db-books__card-badge {

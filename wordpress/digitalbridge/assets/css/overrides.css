@@ -261,6 +261,10 @@ section:nth-of-type(2) {
         margin-right: 0 !important;
         padding: 1.5rem !important;
         border-radius: 1.5rem !important;
+        background: rgba(15, 23, 42, 0.9) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
     }
 
     .db-hero__hud-text {
@@ -1140,12 +1144,12 @@ article,
     }
 
     .db-partnership__title {
-        font-size: 2rem !important;
+        font-size: 2.5rem !important;
         margin-bottom: 1.5rem !important;
     }
 
     .db-partnership__desc {
-        font-size: 1rem !important;
+        font-size: 1.125rem !important;
         margin-bottom: 2rem !important;
     }
 
