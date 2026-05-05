@@ -45,9 +45,7 @@ function digitalbridge_core_pillars_shortcode() {
 add_shortcode( 'digitalbridge_core_pillars', 'digitalbridge_core_pillars_shortcode' );
 
 function digitalbridge_how_learning_shortcode() {
-    ob_start();
-    get_template_part( 'template-parts/sections/how-learning-works' );
-    return ob_get_clean();
+    return '';
 }
 add_shortcode( 'digitalbridge_how_learning', 'digitalbridge_how_learning_shortcode' );
 

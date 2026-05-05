@@ -18,16 +18,32 @@ $one_page_nav = array(
 
 $current_path = isset( $wp->request ) ? trailingslashit( home_url( $wp->request ) ) : trailingslashit( home_url() );
 $is_front     = is_front_page();
+
+/* Get customizer logo */
+$header_logo_url = get_theme_mod( 'digitalbridge_header_logo_image' );
 ?>
 <nav class="db-navbar" aria-label="<?php echo esc_attr__( 'Main navigation', 'digitalbridge' ); ?>">
 	<div class="db-navbar__inner">
 		<div class="db-navbar__container">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-navbar__brand" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
-				<?php if ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) : ?>
-					<div class="db-navbar__logo-img"><?php the_custom_logo(); ?></div>
-				<?php else : ?>
-					<div class="db-navbar__logo"><?php echo esc_html( substr( get_bloginfo( 'name' ) ?: 'D', 0, 1 ) ); ?></div>
-				<?php endif; ?>
+				<div class="db-navbar__logo-wrapper">
+					<?php 
+					$site_icon_url = function_exists( 'has_site_icon' ) && has_site_icon() ? get_site_icon_url( 96 ) : '';
+					if ( $header_logo_url ) : ?>
+						<img src="<?php echo esc_url( $header_logo_url ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" class="db-navbar__logo-img">
+					<?php elseif ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) : ?>
+						<?php
+						$custom_logo_id = get_theme_mod( 'custom_logo' );
+						$custom_logo_url = $custom_logo_id ? wp_get_attachment_image_url( $custom_logo_id, 'full' ) : '';
+						if ( $custom_logo_url ) : ?>
+							<img src="<?php echo esc_url( $custom_logo_url ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" class="db-navbar__logo-img">
+						<?php endif; ?>
+					<?php elseif ( $site_icon_url ) : ?>
+						<img src="<?php echo esc_url( $site_icon_url ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" class="db-navbar__logo-img">
+					<?php else : ?>
+						<div class="db-navbar__logo"><?php echo esc_html( substr( get_bloginfo( 'name' ) ?: 'D', 0, 1 ) ); ?></div>
+					<?php endif; ?>
+				</div>
 				<span class="db-navbar__title">
 					<?php 
 					$site_name = get_bloginfo( 'name' );

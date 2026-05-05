@@ -32,7 +32,7 @@ class DBCORE_Manifest {
 				'slug'     => 'home',
 				'template' => 'front-page.php',
 				'is_front_page' => true,
-				'content'  => '[digitalbridge_hero][digitalbridge_education_shift][digitalbridge_services][digitalbridge_core_pillars][digitalbridge_how_learning][digitalbridge_who_we_serve][digitalbridge_why_choose_us][digitalbridge_stats][digitalbridge_partnership][digitalbridge_about][digitalbridge_contact][digitalbridge_newsletter]',
+				'content'  => '[digitalbridge_hero][digitalbridge_education_shift][digitalbridge_services][digitalbridge_core_pillars][digitalbridge_who_we_serve][digitalbridge_why_choose_us][digitalbridge_stats][digitalbridge_partnership][digitalbridge_about][digitalbridge_contact][digitalbridge_newsletter]',
 				'meta'     => array(),
 			),
 			array(

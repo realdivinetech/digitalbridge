@@ -19,19 +19,33 @@ $solutions = explode("\n", get_theme_mod( 'digitalbridge_footer_solutions', "Dig
 $footer_desc = get_theme_mod( 'digitalbridge_footer_description', __( 'The curriculum implementation brand of Ibadan Digital Academy. Making quality skills education accessible to every Nigerian student.', 'digitalbridge' ) );
 $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('Y') . ' DigitalBridge. A brand of Ibadan Digital Academy.' );
 $whatsapp = get_theme_mod( 'digitalbridge_contact_whatsapp', '' );
+
+/* Get logos */
+$footer_logo_url = get_theme_mod( 'digitalbridge_footer_logo' );
+$site_icon_url = function_exists( 'has_site_icon' ) && has_site_icon() ? get_site_icon_url( 96 ) : '';
 ?>
 <footer class="db-footer" role="contentinfo">
 	<div class="db-container">
 		<div class="db-footer__grid">
 			<div>
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="db-footer__brand">
-					<?php 
-					$footer_logo = get_theme_mod( 'digitalbridge_footer_logo' );
-					if ( $footer_logo ) : ?>
-						<img src="<?php echo esc_url( $footer_logo ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="db-footer__logo-img">
-					<?php else : ?>
-						<div class="db-footer__logo"><?php echo esc_html( substr( get_bloginfo( 'name' ) ?: 'D', 0, 1 ) ); ?></div>
-					<?php endif; ?>
+					<div class="db-footer__logo-wrapper">
+						<?php 
+						if ( $footer_logo_url ) : ?>
+							<img src="<?php echo esc_url( $footer_logo_url ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="db-footer__logo-img">
+						<?php elseif ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) : ?>
+							<?php 
+							$custom_logo_id = get_theme_mod( 'custom_logo' );
+						$logo = $custom_logo_id ? wp_get_attachment_image_src( $custom_logo_id , 'full' ) : false;
+						if ( $logo ) : ?>
+							<img src="<?php echo esc_url( $logo[0] ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="db-footer__logo-img">
+						<?php endif; ?>
+					<?php elseif ( $site_icon_url ) : ?>
+						<img src="<?php echo esc_url( $site_icon_url ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="db-footer__logo-img">
+						<?php else : ?>
+							<div class="db-footer__logo"><?php echo esc_html( substr( get_bloginfo( 'name' ) ?: 'D', 0, 1 ) ); ?></div>
+						<?php endif; ?>
+					</div>
 					<span class="db-footer__name"><?php bloginfo( 'name' ); ?></span>
 				</a>
 				<p class="db-footer__tagline"><?php echo esc_html( get_theme_mod( 'digitalbridge_footer_tagline', 'Beyond Books. Into Skills.' ) ); ?></p>

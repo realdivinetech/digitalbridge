@@ -70,16 +70,19 @@
     }
 
     .db-hero__grid-layout {
+        display: grid !important;
         grid-template-columns: 1fr !important;
+        grid-auto-flow: row !important;
         gap: 2.5rem !important;
         text-align: center !important;
-        align-items: center !important;
+        align-items: start !important;
         justify-items: center !important;
     }
 
     .db-hero__text {
         order: 1 !important;
         width: 100% !important;
+        margin-bottom: 0 !important;
     }
 
     .db-hero__visual {
@@ -88,6 +91,22 @@
         margin-bottom: 2rem !important;
         width: 100% !important;
         max-width: 700px !important;
+    }
+
+    .db-hero__orbs,
+    .db-hero__orb {
+        animation: none !important;
+    }
+
+    .db-hero__orb {
+        opacity: 0.12 !important;
+    }
+
+    .db-hero__image-card,
+    .db-hero__hud {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        transition: none !important;
     }
 
     .db-hero__title {
@@ -885,6 +904,81 @@ article,
     .db-testimonials__quote-text {
         font-size: 1.25rem !important;
         margin-bottom: 2rem !important;
+    }
+}
+
+/* Core Pillars + Related Section Mobile Improvements */
+@media (max-width: 768px) {
+    .db-pillars__card {
+        padding: 2.25rem 1.75rem !important;
+    }
+
+    .db-pillars__card-number {
+        font-size: 2.4rem !important;
+        right: 1rem !important;
+        bottom: 1rem !important;
+    }
+
+    .db-pillars__card-desc {
+        font-size: 0.97rem !important;
+    }
+
+    .db-pillars__grid {
+        gap: 1.5rem !important;
+    }
+
+    .db-resources-cta {
+        padding: 4rem 0 !important;
+    }
+
+    .db-resources-cta .db-container {
+        padding: 0 1rem !important;
+    }
+
+    .db-resources-cta__title {
+        font-size: clamp(1.75rem, 6vw, 2.5rem) !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .db-resources-cta__btn {
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    .db-resources-cta__btn .pill-button {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .db-resources-cta__orb {
+        display: none !important;
+    }
+
+    .db-newsletter__form {
+        max-width: 100% !important;
+    }
+
+    .db-newsletter__input {
+        min-width: 0 !important;
+    }
+
+    .db-blog-preview__card-body {
+        padding: 1.5rem !important;
+    }
+
+    .db-blog-preview__card-footer {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.75rem !important;
+    }
+
+    .db-contact__grid {
+        gap: 2rem !important;
+    }
+
+    .db-contact__info,
+    .db-contact__form-card {
+        width: 100% !important;
     }
 }
 
