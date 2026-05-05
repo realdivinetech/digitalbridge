@@ -28,7 +28,23 @@ $is_front     = is_front_page();
 				<?php else : ?>
 					<div class="db-navbar__logo"><?php echo esc_html( substr( get_bloginfo( 'name' ) ?: 'D', 0, 1 ) ); ?></div>
 				<?php endif; ?>
-				<span class="db-navbar__title"><?php bloginfo( 'name' ); ?></span>
+				<span class="db-navbar__title">
+					<?php 
+					$site_name = get_bloginfo( 'name' );
+					$name_parts = explode( ' ', $site_name );
+					if ( count( $name_parts ) > 1 ) {
+						$first_word = array_shift( $name_parts );
+						$second_word = array_shift( $name_parts );
+						$remaining = implode( ' ', $name_parts );
+						echo esc_html( $first_word ) . ' <span>' . esc_html( $second_word ) . '</span>';
+						if ( $remaining ) {
+							echo ' ' . esc_html( $remaining );
+						}
+					} else {
+						echo esc_html( $site_name );
+					}
+					?>
+				</span>
 			</a>
 
 			<div class="db-navbar__desktop">

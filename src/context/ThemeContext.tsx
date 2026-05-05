@@ -12,6 +12,15 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window !== "undefined") {
+      // Check if dark mode is enabled in the plugin settings
+      const darkModeEnabled = document.body.getAttribute('data-dark-mode-enabled') === 'true';
+      
+      // If dark mode is not enabled, always use light mode
+      if (!darkModeEnabled) {
+        return 'light';
+      }
+      
+      // If dark mode is enabled, check saved theme or system preferences
       const savedTheme = localStorage.getItem("theme") as Theme;
       if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
       

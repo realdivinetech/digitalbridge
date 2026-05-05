@@ -14,10 +14,8 @@ $nav_items = array(
 	array( 'name' => __( 'Contact', 'digitalbridge' ),     'path' => '#contact' ),
 );
 
-$solutions_raw = get_theme_mod( 'digitalbridge_footer_solutions', "Digital Skills\nTrade & Vocational\nEntrepreneurship" );
-$solutions = array_filter( array_map( 'trim', explode( "\n", $solutions_raw ) ) );
+$solutions = array( 'Digital Skills', 'Trade & Vocational', 'Entrepreneurship' );
 
-$footer_tagline = get_theme_mod( 'digitalbridge_footer_tagline', __( 'Beyond Books. Into Skills.', 'digitalbridge' ) );
 $footer_desc = get_theme_mod( 'digitalbridge_footer_description', __( 'DigitalBridge Publishing Studio is the educational publishing arm of Ibadan Digital Academy.', 'digitalbridge' ) );
 $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('Y') . ' DigitalBridge Publishing Studio. Beyond Books. Into Skills.' );
 ?>
@@ -33,7 +31,7 @@ $copyright = get_theme_mod( 'digitalbridge_footer_copyright', '&copy; ' . date('
 					<?php endif; ?>
 					<span class="db-footer__name"><?php bloginfo( 'name' ); ?></span>
 				</a>
-				<p class="db-footer__tagline"><?php echo esc_html( $footer_tagline ); ?></p>
+				<p class="db-footer__tagline"><?php esc_html_e( 'Beyond Books. Into Skills.', 'digitalbridge' ); ?></p>
 				<p class="db-footer__desc"><?php echo wp_kses_post( $footer_desc ); ?></p>
 			</div>
 

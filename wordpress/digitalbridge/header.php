@@ -13,7 +13,11 @@
 	<?php wp_head(); ?>
 </head>
 
-<body <?php body_class(); ?>>
+<body <?php body_class(); ?> <?php
+	$theme_options = get_option( 'dbcore_theme_options', array() );
+	$enable_dark_mode = ! empty( $theme_options['enable_dark_mode'] ) ? 'true' : 'false';
+	echo 'data-dark-mode-enabled="' . esc_attr( $enable_dark_mode ) . '"';
+?>>
 <?php wp_body_open(); ?>
 
 <div id="page" class="site db-page-transition">

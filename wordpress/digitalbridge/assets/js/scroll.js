@@ -78,8 +78,8 @@ var DBScroll = (function() {
 					// Close mobile menu if open
 					var mobileMenu = document.getElementById('mobile-menu');
 					var hamburger = document.querySelector('.db-navbar__hamburger');
-					if (mobileMenu && mobileMenu.classList.contains('active')) {
-						mobileMenu.classList.remove('active');
+				if (mobileMenu && mobileMenu.classList.contains('open')) {
+					mobileMenu.classList.remove('open');
 						if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
 						// Toggle icons
 						var openIcon = hamburger ? hamburger.querySelector('.menu-icon-open') : null;

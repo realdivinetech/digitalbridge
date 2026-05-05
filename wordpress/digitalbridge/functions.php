@@ -165,15 +165,9 @@ function digitalbridge_enqueue_scripts() {
 
 	/* Core scripts - always loaded */
 	wp_enqueue_script( 'digitalbridge-navbar', DIGITALBRIDGE_URI . '/assets/js/navbar.js', array(), DIGITALBRIDGE_VERSION, true );
+	wp_enqueue_script( 'digitalbridge-theme-toggle', DIGITALBRIDGE_URI . '/assets/js/theme-toggle.js', array(), DIGITALBRIDGE_VERSION, true );
 	wp_enqueue_script( 'digitalbridge-scroll', DIGITALBRIDGE_URI . '/assets/js/scroll.js', array(), DIGITALBRIDGE_VERSION, true );
 	wp_enqueue_script( 'digitalbridge-animations', DIGITALBRIDGE_URI . '/assets/js/animations.js', array(), DIGITALBRIDGE_VERSION, true );
-
-	/* Theme Toggle - only if enabled in plugin settings */
-	$theme_options = get_option( 'dbcore_theme_options', array() );
-	$enable_dark_mode = ! empty( $theme_options['enable_dark_mode'] );
-	if ( $enable_dark_mode ) {
-		wp_enqueue_script( 'digitalbridge-theme-toggle', DIGITALBRIDGE_URI . '/assets/js/theme-toggle.js', array(), DIGITALBRIDGE_VERSION, true );
-	}
 
 	/* Localize animations settings */
 	wp_localize_script( 'digitalbridge-animations', 'dbAnimationSettings', array(
@@ -243,10 +237,10 @@ function digitalbridge_enqueue_scripts() {
 	/* Main JS (calls init on all components) */
 	$js_deps = array(
 		'digitalbridge-navbar',
+		'digitalbridge-theme-toggle',
 		'digitalbridge-scroll',
 		'digitalbridge-animations',
 	);
-	if ( $enable_dark_mode ) $js_deps[] = 'digitalbridge-theme-toggle';
 	if ( $has_testimonials ) $js_deps[] = 'digitalbridge-testimonials';
 	if ( $has_stats ) $js_deps[] = 'digitalbridge-stats-counter';
 	if ( $has_contact ) $js_deps[] = 'digitalbridge-contact-form';
