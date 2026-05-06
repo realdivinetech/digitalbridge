@@ -33,6 +33,29 @@ html, body {
     max-width: 100vw;
 }
 
+/* Global Typography & Gap Stabilization */
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.heading-xl { font-size: clamp(2.5rem, 8vw, 4.25rem) !important; }
+.heading-lg { font-size: clamp(2rem, 5vw, 3.25rem) !important; }
+.heading-md { font-size: clamp(1.5rem, 3vw, 2.25rem) !important; }
+
+/* Global Grid Stabilization */
+.db-container, .container {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+}
+
+@media (max-width: 768px) {
+    .db-container, .container {
+        padding: 0 1.25rem !important;
+    }
+}
+
 /* ==========================================================================
    2. MORPHED PILL NAVIGATION (Matches Screenshots)
    ========================================================================== */
@@ -128,15 +151,43 @@ html, body {
 
 @media (max-width: 768px) {
     .db-hero {
-        padding-top: 160px !important;
+        padding-top: 150px !important;
+        padding-bottom: 4rem !important;
         min-height: auto !important;
+        text-align: center !important;
+    }
+
+    .db-hero__grid-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 3rem !important;
+    }
+
+    .db-hero__text {
+        order: 1 !important;
+    }
+
+    .db-hero__visual {
+        order: 2 !important;
+        width: 100% !important;
+    }
+
+    .db-hero__ctas {
+        flex-direction: column !important;
+        gap: 1rem !important;
+        width: 100% !important;
+    }
+
+    .db-hero__cta-primary,
+    .db-hero__cta-secondary {
+        width: 100% !important;
     }
 }
 
 /* Fluid Hero Typography */
 .db-hero__title {
-    font-size: clamp(2.5rem, 8vw, 4.25rem) !important;
-    line-height: 1.05 !important;
+    font-size: clamp(2.25rem, 8vw, 4.25rem) !important;
+    line-height: 1.1 !important;
     font-weight: 800 !important;
     letter-spacing: -0.04em !important;
     margin-bottom: 2rem !important;
@@ -188,7 +239,9 @@ section,
 /* Force Grid Stacking */
 [class*="grid-layout"],
 [class*="__grid"],
-.db-pillars__grid {
+.db-pillars__grid,
+.db-services__integrated-grid,
+.db-education-shift__grid {
     display: grid !important;
     gap: 2.5rem !important;
 }
@@ -196,7 +249,9 @@ section,
 @media (max-width: 768px) {
     [class*="grid-layout"],
     [class*="__grid"],
-    [class*="grid-cols-"] {
+    [class*="grid-cols-"],
+    .db-services__integrated-grid,
+    .db-education-shift__grid {
         grid-template-columns: 1fr !important;
     }
 }
@@ -284,6 +339,100 @@ section,
     max-width: 800px !important;
     margin: 4rem auto 0 !important;
     text-align: center !important;
+}
+
+/* ==========================================================================
+   7. UNIVERSAL UI REFINEMENTS (Global Polish)
+   ========================================================================== */
+
+/* Glassmorphism System */
+.glass-card, 
+[class*="glass-card"],
+.db-about__identity-card,
+.db-about__image-container {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(25px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    border-radius: 2rem !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.4s ease !important;
+}
+
+:where(.dark) .glass-card,
+:where(.dark) [class*="glass-card"],
+:where(.dark) .db-about__identity-card,
+:where(.dark) .db-about__image-container {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Section Background Fallbacks */
+.db-education-shift,
+.db-services,
+.db-pillars,
+.db-who-we-serve {
+    background: #ffffff !important;
+}
+
+:where(.dark) .db-education-shift,
+:where(.dark) .db-services,
+:where(.dark) .db-pillars,
+:where(.dark) .db-who-we-serve {
+    background: #020617 !important;
+}
+
+/* Image reveal animations visibility */
+.reveal-image {
+    opacity: 1 !important;
+    overflow: hidden !important;
+}
+
+.reveal-image img {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.reveal-image:hover img {
+    transform: scale(1.05) !important;
+}
+
+/* Button & CTA Standardization */
+.btn-primary, 
+.btn-primary-dark,
+.db-hero__cta-primary,
+.pill-button {
+    background: var(--color-primary) !important;
+    color: #ffffff !important;
+    padding: 1rem 2rem !important;
+    border-radius: 100px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-size: 0.875rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    border: none !important;
+    cursor: pointer !important;
+}
+
+.btn-primary:hover,
+.btn-primary-dark:hover,
+.db-hero__cta-primary:hover {
+    background: #d45d3d !important; /* Slightly darker accent */
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 25px rgba(238, 108, 77, 0.3) !important;
+}
+
+/* Fix for Button Icons */
+.db-hero__cta-arrow {
+    margin-left: 0.75rem !important;
+    transition: transform 0.3s ease !important;
+}
+
+.db-hero__cta-primary:hover .db-hero__cta-arrow {
+    transform: translateX(5px) !important;
 }
 
 /* ==========================================================================

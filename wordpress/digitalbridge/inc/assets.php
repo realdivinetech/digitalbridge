@@ -87,6 +87,7 @@ function digitalbridge_enqueue_scripts() {
 
     /* Main stylesheets - Consolidated for Performance */
     wp_enqueue_style( 'digitalbridge-style', DIGITALBRIDGE_URI . '/assets/css/style.css', array(), DIGITALBRIDGE_VERSION );
+    wp_enqueue_style( 'digitalbridge-animations', DIGITALBRIDGE_URI . '/assets/css/animations.css', array( 'digitalbridge-style' ), DIGITALBRIDGE_VERSION );
     wp_enqueue_style( 'digitalbridge-overrides', DIGITALBRIDGE_URI . '/assets/css/overrides.css', array( 'digitalbridge-style' ), DIGITALBRIDGE_VERSION . '-stable' );
 
     /* Dynamic CSS from Customizer */
