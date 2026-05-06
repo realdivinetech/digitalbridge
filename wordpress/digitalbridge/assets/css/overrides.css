@@ -70,7 +70,7 @@ h1, h2, h3, h4, h5, h6 {
     z-index: 99999 !important;
     background: transparent !important;
     padding: 2.5rem 0 !important; /* Increased to move it away from the very top */
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
     border: none !important;
 }
 
@@ -82,30 +82,80 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Scrolled State - Premium Floating Pill */
 .db-navbar.scrolled {
-    top: 1.5rem !important; /* Fixed offset from top */
-    width: calc(100% - 4rem) !important;
-    max-width: 1200px !important;
+    top: 1.25rem !important;
+    width: calc(100% - 2rem) !important;
+    max-width: 1300px !important; /* Increased for breathing room */
     padding: 0.65rem 0 !important;
-    background: rgba(255, 255, 255, 0.85) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
     backdrop-filter: blur(25px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
     border-radius: 100px !important;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1) !important;
     left: 50% !important;
-    transform: translateX(-50%) !important; /* Centering with transform for smoother animation */
-    margin: 0 !important;
+    transform: translateX(-50%) !important;
+}
+
+/* Ensure no double backgrounds from inner containers */
+.db-navbar.scrolled .db-navbar__inner,
+.db-navbar.scrolled .db-navbar__container {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
 }
 
 @media (max-width: 768px) {
     .db-navbar {
-        padding: 1.5rem 0 !important;
+        padding: 1rem 0 !important;
     }
     
     .db-navbar.scrolled {
-        width: 92% !important;
-        top: 1rem !important;
+        width: 95% !important;
+        top: 0.75rem !important;
         padding: 0.5rem 0 !important;
+    }
+    
+    .db-navbar__container {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    .db-navbar__mobile-toggle {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.75rem !important;
+    }
+
+    .db-navbar__theme-btn--mobile {
+        width: 38px !important;
+        height: 38px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(0, 0, 0, 0.04) !important;
+        border-radius: 50% !important;
+        border: none !important;
+    }
+
+    :where(.dark) .db-navbar__theme-btn--mobile {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+    }
+    
+    /* Handle long site titles on mobile */
+    .db-navbar__title {
+        font-size: 0.95rem !important;
+        max-width: 150px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 1 !important;
+        -webkit-box-orient: vertical !important;
+    }
+
+    .db-navbar__logo-wrapper {
+        flex-shrink: 0 !important;
     }
 }
 
@@ -251,7 +301,8 @@ section,
     [class*="__grid"],
     [class*="grid-cols-"],
     .db-services__integrated-grid,
-    .db-education-shift__grid {
+    .db-education-shift__grid,
+    .db-education-shift__curriculum-grid {
         grid-template-columns: 1fr !important;
     }
 }
@@ -266,7 +317,52 @@ section,
 }
 
 /* ==========================================================================
-   5. DARK MODE STABILIZATION
+   5. EDUCATION SHIFT (OUR MISSION) MOBILE POLISH
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .db-education-shift__image {
+        width: 100% !important;
+        margin-top: 3rem !important;
+    }
+
+    .db-education-shift__img-wrapper {
+        width: 100% !important;
+        height: auto !important;
+        padding: 1rem !important;
+    }
+
+    .db-education-shift__img-wrapper img {
+        width: 100% !important;
+        height: auto !important;
+        object-fit: contain !important;
+        border-radius: 1.5rem !important;
+    }
+
+    .db-education-shift__curriculum-card {
+        padding: 1.5rem !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 1rem !important;
+        text-align: left !important;
+    }
+
+    .db-education-shift__curriculum-icon {
+        flex-shrink: 0 !important;
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .db-education-shift__img-badge {
+        bottom: 1rem !important;
+        right: 1rem !important;
+        padding: 0.5rem 1rem !important;
+        font-size: 0.85rem !important;
+    }
+}
+
+/* ==========================================================================
+   6. DARK MODE STABILIZATION
    ========================================================================== */
 
 :where(.dark) .db-hero__title {
@@ -356,7 +452,7 @@ section,
     border: 1px solid rgba(255, 255, 255, 0.4) !important;
     border-radius: 2rem !important;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05) !important;
-    transition: all 0.4s ease !important;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease !important;
 }
 
 :where(.dark) .glass-card,
@@ -412,7 +508,7 @@ section,
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
     border: none !important;
     cursor: pointer !important;
 }

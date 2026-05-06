@@ -1696,7 +1696,7 @@ body, html {
 	margin-top: 1rem;
 	margin-left: 1rem;
 	margin-right: 1rem;
-	transition: all var(--transition-slow);
+	transition: opacity var(--transition-slow), transform var(--transition-slow);
 }
 
 @media(min-width:1024px) {
@@ -1735,7 +1735,7 @@ body, html {
 	text-transform: uppercase;
 	letter-spacing: 0.15em;
 	border-radius: 1rem;
-	transition: all var(--transition-normal);
+	transition: color var(--transition-normal), background-color var(--transition-normal);
 	color: rgba(13, 13, 13, 0.7);
 }
 
