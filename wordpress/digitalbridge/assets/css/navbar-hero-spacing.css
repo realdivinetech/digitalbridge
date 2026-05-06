@@ -1,0 +1,540 @@
+/* ==========================================================================
+   NAVBAR-TO-HERO TRANSITION & SECTION SPACING FIXES
+   WordPress DigitalBridge Theme
+   Fixes navbar visibility, section spacing, and color contrast issues
+   ========================================================================== */
+
+/* ==========================================================================
+   1. NAVBAR-TO-HERO TRANSITION FIX
+   Initially transparent, reveals pill on scroll
+   ========================================================================== */
+
+/* Hero section - ensure proper top spacing */
+#hero,
+.db-hero {
+    position: relative;
+    width: 100%;
+    margin-top: 0;
+    padding-top: 180px !important; /* Premium wide space for navbar clearance */
+}
+
+@media (max-width: 768px) {
+    #hero,
+    .db-hero {
+        padding-top: 6rem !important;
+    }
+}
+
+/* Navbar initial state - transparent, minimal */
+.db-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 999;
+    padding: 1.5rem 1rem !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Navbar container initial state */
+.db-navbar__container,
+.db-navbar__inner {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Navbar titles visible initially */
+.db-navbar__title {
+    opacity: 1;
+    color: rgba(13, 13, 13, 0.8) !important;
+    transition: opacity 0.3s ease, color 0.3s ease !important;
+}
+
+/* Navbar links - visible by default */
+.db-navbar__links {
+    display: flex !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+@media (min-width: 1025px) {
+    .db-navbar__links {
+        display: flex !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+}
+
+/* ON SCROLL: Navbar transforms to pill */
+.db-navbar.scrolled {
+    padding: 1rem 2rem !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+.db-navbar.scrolled .db-navbar__container,
+.db-navbar.scrolled .db-navbar__inner {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Navbar title on scroll - minimize/hide */
+.db-navbar.scrolled .db-navbar__title {
+    opacity: 0.7;
+    color: rgba(13, 13, 13, 1) !important;
+}
+
+/* Navbar links on scroll - show */
+.db-navbar.scrolled .db-navbar__links {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    display: flex !important;
+}
+
+/* Dark mode navbar initial */
+:where(.dark) .db-navbar {
+    background: transparent !important;
+}
+
+:where(.dark) .db-navbar__title {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Dark mode navbar on scroll */
+:where(.dark) .db-navbar.scrolled {
+    background: rgba(15, 23, 42, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+:where(.dark) .db-navbar.scrolled .db-navbar__title {
+    color: rgba(255, 255, 255, 1) !important;
+}
+
+/* ==========================================================================
+   2. SECTION SPACING FIXES
+   Proper padding and margins between sections
+   ========================================================================== */
+
+/* Base section spacing */
+section,
+.db-services,
+.db-about,
+.db-featured-books,
+.db-who-serve,
+.db-why-choose-us,
+.db-stats,
+.db-partnership,
+.db-contact,
+.db-education-shift,
+.db-core-pillars,
+[class*="db-"][class*="section"],
+[class*="elementor-section"] {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Add gap between sections */
+section + section,
+.db-services + .db-about,
+.db-about + .db-featured-books,
+.db-featured-books + .db-who-serve,
+.db-who-serve + .db-why-choose-us,
+.db-why-choose-us + .db-stats,
+.db-stats + .db-partnership,
+.db-partnership + .db-contact {
+    margin-top: 2rem !important;
+}
+
+/* Large screens: increase spacing */
+@media (min-width: 1025px) {
+    section,
+    .db-services,
+    .db-about,
+    .db-featured-books,
+    .db-who-serve,
+    .db-why-choose-us,
+    .db-stats,
+    .db-partnership,
+    .db-contact,
+    .db-education-shift,
+    .db-core-pillars {
+        padding-top: 6rem !important;
+        padding-bottom: 6rem !important;
+    }
+
+    section + section {
+        margin-top: 3rem !important;
+    }
+}
+
+/* Tablets: moderate spacing */
+@media (min-width: 769px) and (max-width: 1024px) {
+    section,
+    .db-services,
+    .db-about,
+    .db-featured-books,
+    .db-who-serve,
+    .db-why-choose-us,
+    .db-stats,
+    .db-partnership,
+    .db-contact,
+    .db-education-shift,
+    .db-core-pillars {
+        padding-top: 4rem !important;
+        padding-bottom: 4rem !important;
+    }
+}
+
+/* Mobile: compact spacing */
+@media (max-width: 768px) {
+    section,
+    .db-services,
+    .db-about,
+    .db-featured-books,
+    .db-who-serve,
+    .db-why-choose-us,
+    .db-stats,
+    .db-partnership,
+    .db-contact,
+    .db-education-shift,
+    .db-core-pillars {
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+    }
+
+    section + section {
+        margin-top: 1rem !important;
+    }
+}
+
+/* ==========================================================================
+   3. FIX WHITE TEXT ON WHITE BACKGROUNDS
+   Change backgrounds to dark blue (#1e3a8a or #1e293b)
+   ========================================================================== */
+
+/* Sections with white/light backgrounds that need dark background */
+.db-featured-books,
+.db-who-serve,
+.db-why-choose-us {
+    background-color: #1e293b !important; /* Dark blue-gray */
+    color: #ffffff !important;
+}
+
+.db-featured-books h1,
+.db-featured-books h2,
+.db-featured-books h3,
+.db-featured-books h4,
+.db-featured-books h5,
+.db-featured-books h6,
+.db-who-serve h1,
+.db-who-serve h2,
+.db-who-serve h3,
+.db-who-serve h4,
+.db-who-serve h5,
+.db-who-serve h6,
+.db-why-choose-us h1,
+.db-why-choose-us h2,
+.db-why-choose-us h3,
+.db-why-choose-us h4,
+.db-why-choose-us h5,
+.db-why-choose-us h6 {
+    color: #ffffff !important;
+}
+
+.db-featured-books p,
+.db-featured-books span,
+.db-featured-books a,
+.db-who-serve p,
+.db-who-serve span,
+.db-who-serve a,
+.db-why-choose-us p,
+.db-why-choose-us span,
+.db-why-choose-us a {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Card elements in these sections */
+.db-featured-books .glass-card,
+.db-who-serve .glass-card,
+.db-why-choose-us .glass-card {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.db-featured-books .glass-card h3,
+.db-featured-books .glass-card h4,
+.db-featured-books .glass-card p,
+.db-who-serve .glass-card h3,
+.db-who-serve .glass-card h4,
+.db-who-serve .glass-card p,
+.db-why-choose-us .glass-card h3,
+.db-why-choose-us .glass-card h4,
+.db-why-choose-us .glass-card p {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Stats section with dark background */
+.db-stats {
+    background-color: #0f172a !important; /* Even darker blue */
+    color: #ffffff !important;
+}
+
+:where(.dark) .db-stats {
+    background-color: #0f172a !important;
+}
+
+.db-stats h1,
+.db-stats h2,
+.db-stats h3,
+.db-stats h4,
+.db-stats h5,
+.db-stats h6 {
+    color: #ffffff !important;
+}
+
+.db-stats p,
+.db-stats span,
+.db-stats a {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Ensure accent colors stay visible */
+.db-featured-books .db-accent,
+.db-who-serve .db-accent,
+.db-why-choose-us .db-accent,
+.db-stats .db-accent {
+    color: #ff6b4a !important; /* Primary orange/red */
+}
+
+/* Partnership section */
+.db-partnership {
+    background-color: #ffffff !important;
+    color: #0d0d0d !important;
+}
+
+.db-partnership h1,
+.db-partnership h2,
+.db-partnership h3 {
+    color: #0d0d0d !important;
+}
+
+.db-partnership p,
+.db-partnership span {
+    color: #333333 !important;
+}
+
+/* Contact section */
+.db-contact {
+    background-color: #ffffff !important;
+    color: #0d0d0d !important;
+}
+
+.db-contact h1,
+.db-contact h2,
+.db-contact h3 {
+    color: #0d0d0d !important;
+}
+
+.db-contact p,
+.db-contact label {
+    color: #333333 !important;
+}
+
+.db-contact input,
+.db-contact textarea,
+.db-contact select {
+    background-color: #f5f5f5 !important;
+    color: #0d0d0d !important;
+    border: 1px solid #e0e0e0 !important;
+}
+
+.db-contact input::placeholder,
+.db-contact textarea::placeholder {
+    color: #999999 !important;
+}
+
+/* Services section - keep original */
+.db-services {
+    background-color: #ffffff !important;
+    color: #0d0d0d !important;
+}
+
+.db-services h1,
+.db-services h2,
+.db-services h3 {
+    color: #0d0d0d !important;
+}
+
+.db-services p {
+    color: #666666 !important;
+}
+
+/* About section - keep original */
+.db-about {
+    background-color: #ffffff !important;
+    color: #0d0d0d !important;
+}
+
+.db-about h1,
+.db-about h2,
+.db-about h3 {
+    color: #0d0d0d !important;
+}
+
+.db-about p {
+    color: #666666 !important;
+}
+
+/* ==========================================================================
+   4. ELEMENTOR SECTION ADJUSTMENTS
+   ========================================================================== */
+
+.elementor-section {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 768px) {
+    .elementor-section {
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+    }
+}
+
+@media (min-width: 1025px) {
+    .elementor-section {
+        padding-top: 6rem !important;
+        padding-bottom: 6rem !important;
+    }
+}
+
+/* Elementor containers */
+.elementor-container {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+}
+
+@media (max-width: 768px) {
+    .elementor-container {
+        padding: 0 1.25rem !important;
+    }
+}
+
+/* ==========================================================================
+   5. DARK MODE ADJUSTMENTS
+   ========================================================================== */
+
+:where(.dark) .db-featured-books,
+:where(.dark) .db-who-serve,
+:where(.dark) .db-why-choose-us {
+    background-color: #1e293b !important;
+}
+
+:where(.dark) .db-services,
+:where(.dark) .db-about {
+    background-color: #0f172a !important;
+}
+
+:where(.dark) .db-partnership,
+:where(.dark) .db-contact {
+    background-color: #1e293b !important;
+}
+
+:where(.dark) .db-partnership h2,
+:where(.dark) .db-partnership p,
+:where(.dark) .db-contact h2,
+:where(.dark) .db-contact p {
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   6. ENSURE PROPER CONTAINER WIDTHS
+   ========================================================================== */
+
+.db-container,
+.container {
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+@media (min-width: 1280px) {
+    .db-container,
+    .container {
+        max-width: 1280px !important;
+    }
+}
+
+@media (min-width: 1440px) {
+    .db-container,
+    .container {
+        max-width: 1400px !important;
+    }
+}
+
+@media (min-width: 1920px) {
+    .db-container,
+    .container {
+        max-width: 1600px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .db-container,
+    .container {
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+    }
+}
+
+/* ==========================================================================
+   7. HEADING SPACING WITHIN SECTIONS
+   ========================================================================== */
+
+section h1,
+section h2,
+section h3 {
+    margin-top: 0 !important;
+    margin-bottom: 1.5rem !important;
+}
+
+section p {
+    margin-bottom: 1rem !important;
+    line-height: 1.6 !important;
+}
+
+/* ==========================================================================
+   8. FOOTER SECTION SPACING
+   ========================================================================== */
+
+footer,
+.db-footer {
+    margin-top: 4rem !important;
+    padding-top: 4rem !important;
+    padding-bottom: 2rem !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+:where(.dark) footer,
+:where(.dark) .db-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ==========================================================================
+   END NAVBAR-TO-HERO & SPACING FIXES
+   ========================================================================== */

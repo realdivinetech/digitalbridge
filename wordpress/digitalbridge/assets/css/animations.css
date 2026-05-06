@@ -5,12 +5,34 @@
 
 .animate-on-scroll {
     opacity: 0;
-    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
 }
 
 .animate-on-scroll.animated {
     opacity: 1;
     transform: none !important;
+}
+
+/* Disable animations on mobile and reduce CPU load */
+@media (max-width: 768px) {
+    .animate-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+
+    .animate-on-scroll.animated {
+        opacity: 1 !important;
+    }
+}
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+    .animate-on-scroll {
+        transition: none !important;
+    }
 }
 
 .animate-fade-in { transform: none; }
@@ -25,3 +47,14 @@
 .animate-delay-300 { transition-delay: 300ms; }
 .animate-delay-400 { transition-delay: 400ms; }
 .animate-delay-500 { transition-delay: 500ms; }
+
+/* Disable animation delays on mobile */
+@media (max-width: 768px) {
+    .animate-delay-100,
+    .animate-delay-200,
+    .animate-delay-300,
+    .animate-delay-400,
+    .animate-delay-500 {
+        transition-delay: 0ms !important;
+    }
+}

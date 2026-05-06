@@ -1,0 +1,869 @@
+/* ==========================================================================
+   COMPREHENSIVE RESPONSIVE DESIGN FIXES
+   WordPress DigitalBridge Theme
+   Mobile-First, Production-Ready Responsive Audit Fixes
+   ========================================================================== */
+
+/* ==========================================================================
+   1. ULTRA-SMALL PHONES (320px - 375px)
+   ========================================================================== */
+
+@media (max-width: 375px) {
+    /* Override excessive padding on smallest screens */
+    .db-container {
+        padding: 0 1rem !important;
+    }
+
+    /* Hero section on tiny screens */
+    .db-hero {
+        padding-top: 7rem !important;
+        padding-bottom: 3rem !important;
+    }
+
+    /* Reduce title size on tiny phones */
+    .heading-xl {
+        font-size: clamp(1.75rem, 7vw, 2.25rem) !important;
+        letter-spacing: -0.03em !important;
+    }
+
+    /* Hide side indicators completely on tiny phones - CRITICAL FIX */
+    .db-hero__side-indicators {
+        display: none !important;
+    }
+
+    /* Hide corner label on tiny phones */
+    .db-hero__corner-label {
+        display: none !important;
+    }
+
+    /* Reduce orbital element on tiny screens */
+    .db-hero__orbital {
+        width: 120px !important;
+        height: 120px !important;
+        right: -40px !important;
+        bottom: 10% !important;
+    }
+
+    .db-hero__orbital-value {
+        font-size: 1.75rem !important;
+    }
+
+    .db-hero__orbital-label {
+        font-size: 0.65rem !important;
+    }
+
+    /* Hero image smaller on tiny phones */
+    .db-hero__image-wrapper {
+        max-height: 300px !important;
+    }
+
+    /* Reduce HUD card size */
+    .db-hero__hud {
+        padding: 0.75rem !important;
+    }
+
+    .db-hero__hud-caption {
+        font-size: 0.7rem !important;
+        letter-spacing: 0.15em !important;
+    }
+
+    .db-hero__hud-text {
+        font-size: 0.75rem !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Stack hero CTA buttons better on tiny screens */
+    .db-hero__ctas {
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+    }
+
+    .db-hero__cta-primary,
+    .db-hero__cta-secondary {
+        width: 100% !important;
+        padding: 0.875rem 1.5rem !important;
+        font-size: 0.875rem !important;
+    }
+
+    /* Reduce description text on tiny phones */
+    .db-hero__description {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Reduce badge size */
+    .db-hero__badge {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.7rem !important;
+        gap: 0.5rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .db-hero__badge-dot {
+        width: 1px !important;
+        height: 1px !important;
+    }
+
+    /* Reduce creators count text */
+    .db-hero__creators-count {
+        font-size: 0.875rem !important;
+    }
+
+    .db-hero__creators-label {
+        font-size: 0.7rem !important;
+    }
+
+    /* Form fields on tiny screens */
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+        font-size: 16px !important; /* Prevent iOS zoom */
+        padding: 0.75rem !important;
+    }
+
+    label {
+        font-size: 0.75rem !important;
+    }
+
+    /* All sections reduced padding on tiny phones */
+    .db-services,
+    .db-about,
+    .db-products,
+    .db-stats,
+    .db-partnership,
+    .db-contact,
+    .db-education-shift {
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+    }
+}
+
+/* ==========================================================================
+   2. SMALL PHONES (376px - 480px)
+   ========================================================================== */
+
+@media (max-width: 480px) {
+    /* Normalize container padding */
+    .db-container {
+        padding: 0 1.25rem !important;
+    }
+
+    /* Hide side indicators on all phones - CRITICAL FIX */
+    .db-hero__side-indicators {
+        display: none !important;
+    }
+
+    /* Optimize orbital position */
+    .db-hero__orbital {
+        width: 140px !important;
+        height: 140px !important;
+        right: -50px !important;
+        bottom: 5% !important;
+        opacity: 0.5 !important;
+    }
+
+    /* Hero layout improvements */
+    .db-hero__grid-layout {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+
+    .db-hero__title {
+        font-size: clamp(2rem, 8vw, 2.5rem) !important;
+        letter-spacing: -0.03em !important;
+    }
+
+    /* CTA buttons on phones */
+    .db-hero__ctas {
+        flex-direction: column !important;
+        gap: 1rem !important;
+        width: 100% !important;
+    }
+
+    .db-hero__cta-primary,
+    .db-hero__cta-secondary {
+        width: 100% !important;
+        padding: 1rem 1.5rem !important;
+        font-size: 0.9375rem !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    /* Services section on mobile */
+    .db-services__integrated-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+
+    .db-services__integrated-visual {
+        order: 2 !important;
+    }
+
+    .db-services__integrated-content {
+        order: 1 !important;
+    }
+
+    /* Reduce quote card size on mobile */
+    .db-services__integrated-quote {
+        padding: 1.25rem !important;
+        margin-top: 1rem !important;
+    }
+
+    .db-services__integrated-quote-text {
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .db-services__integrated-author-avatar {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    /* Product cards on mobile */
+    .db-products__card {
+        padding: 1.5rem !important;
+    }
+
+    .db-products__card-image {
+        height: 200px !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .db-products__card-title {
+        font-size: 1.125rem !important;
+    }
+
+    .db-products__card-desc {
+        font-size: 0.9rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .db-products__card-list-item {
+        font-size: 0.875rem !important;
+        gap: 0.75rem !important;
+    }
+
+    /* Contact form on mobile */
+    .db-contact__grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+
+    .db-contact__form-row {
+        grid-template-columns: 1fr !important;
+    }
+
+    .db-contact__field {
+        margin-bottom: 1.25rem !important;
+    }
+
+    label {
+        font-size: 0.8125rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+        font-size: 16px !important;
+        padding: 0.875rem !important;
+        border-radius: 0.75rem !important;
+    }
+
+    textarea {
+        min-height: 120px !important;
+    }
+
+    .db-contact__submit {
+        padding: 1rem !important;
+        font-size: 0.9375rem !important;
+        min-height: 44px !important;
+    }
+
+    /* Partnership section on mobile */
+    .db-partnership__items {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    .db-partnership__item {
+        padding: 1.5rem !important;
+        gap: 1rem !important;
+    }
+
+    .db-partnership__ctas {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+
+    .db-btn {
+        width: 100% !important;
+        padding: 1rem !important;
+        min-height: 44px !important;
+        font-size: 0.9375rem !important;
+    }
+
+    /* All sections normalized padding */
+    .db-hero,
+    .db-services,
+    .db-about,
+    .db-products,
+    .db-stats,
+    .db-partnership,
+    .db-contact,
+    .db-education-shift {
+        padding-top: 4rem !important;
+        padding-bottom: 4rem !important;
+    }
+
+    /* Global heading sizing on mobile */
+    .heading-lg {
+        font-size: clamp(1.75rem, 6vw, 2.5rem) !important;
+        line-height: 1.1 !important;
+    }
+
+    .heading-md {
+        font-size: clamp(1.25rem, 4vw, 1.75rem) !important;
+        line-height: 1.2 !important;
+    }
+
+    .heading-sm {
+        font-size: clamp(1rem, 3vw, 1.25rem) !important;
+    }
+
+    /* Ensure all touch targets are 44px minimum */
+    button,
+    a.btn,
+    .db-btn,
+    [class*="cta"],
+    .pill-button {
+        min-height: 44px !important;
+        min-width: 44px !important;
+        padding: 0.75rem 1.5rem !important;
+    }
+
+    /* Stats commitments on mobile */
+    .db-stats__commitments {
+        gap: 1.5rem !important;
+    }
+
+    .db-stats__commitment {
+        padding: 1.5rem !important;
+        gap: 1rem !important;
+    }
+
+    .db-stats__commitment-icon {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+    }
+
+    .db-stats__commitment-text {
+        font-size: 0.9rem !important;
+        line-height: 1.6 !important;
+    }
+
+    /* Reduce gap utilities on mobile */
+    .gap-20 {
+        gap: 1.5rem !important;
+    }
+
+    .gap-16 {
+        gap: 1.25rem !important;
+    }
+
+    /* Fix text wrapping on mobile */
+    p, span, div {
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+    }
+}
+
+/* ==========================================================================
+   3. LARGE PHONES & LANDSCAPE (481px - 640px)
+   ========================================================================== */
+
+@media (max-width: 640px) {
+    /* Increase container padding slightly */
+    .db-container {
+        padding: 0 1.5rem !important;
+    }
+
+    /* Still hide side indicators on phones */
+    .db-hero__side-indicators {
+        display: none !important;
+    }
+
+    /* Slightly larger hero on larger phones */
+    .db-hero {
+        padding-top: 6rem !important;
+        padding-bottom: 4rem !important;
+    }
+
+    .db-hero__title {
+        font-size: clamp(2.25rem, 8vw, 3rem) !important;
+    }
+
+    /* Hero grid - still stacked but with better spacing */
+    .db-hero__grid-layout {
+        grid-template-columns: 1fr !important;
+        gap: 2.5rem !important;
+    }
+
+    /* Orbital slightly larger */
+    .db-hero__orbital {
+        width: 160px !important;
+        height: 160px !important;
+        right: -60px !important;
+        opacity: 0.6 !important;
+    }
+
+    /* Services section improvements */
+    .db-services__integrated-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2.5rem !important;
+    }
+
+    /* Products cards can fit 2 on larger phones */
+    .db-products__grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+        gap: 1.5rem !important;
+    }
+
+    /* Adjust sections padding */
+    .db-hero,
+    .db-services,
+    .db-about,
+    .db-products,
+    .db-stats,
+    .db-partnership,
+    .db-contact,
+    .db-education-shift {
+        padding-top: 4.5rem !important;
+        padding-bottom: 4.5rem !important;
+    }
+
+    /* Better typography on larger phones */
+    .heading-lg {
+        font-size: clamp(2rem, 6vw, 2.75rem) !important;
+    }
+
+    /* Contact form can be 2-column on larger phones */
+    .db-contact__form-row {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+    }
+}
+
+/* ==========================================================================
+   4. TABLETS (641px - 1023px)
+   ========================================================================== */
+
+@media (min-width: 641px) and (max-width: 1023px) {
+    /* Tablet container padding */
+    .db-container {
+        padding: 0 2rem !important;
+    }
+
+    /* Hide side indicators still on tablets */
+    .db-hero__side-indicators {
+        display: none !important;
+    }
+
+    /* Hero section adjustments */
+    .db-hero {
+        padding-top: 6rem !important;
+        padding-bottom: 4rem !important;
+    }
+
+    .db-hero__grid-layout {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 3rem !important;
+        align-items: center !important;
+    }
+
+    .db-hero__title {
+        font-size: clamp(2.25rem, 7vw, 3.5rem) !important;
+    }
+
+    /* Services section on tablet - can be 2-column */
+    .db-services__integrated-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 3rem !important;
+    }
+
+    /* Products grid on tablet */
+    .db-products__grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 2rem !important;
+    }
+
+    /* Contact section on tablet */
+    .db-contact__grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 3rem !important;
+    }
+
+    .db-contact__form-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Partnership items in 2 columns */
+    .db-partnership__items {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 2rem !important;
+    }
+
+    /* Section padding on tablet */
+    .db-hero,
+    .db-services,
+    .db-about,
+    .db-products,
+    .db-stats,
+    .db-partnership,
+    .db-contact,
+    .db-education-shift {
+        padding-top: 5rem !important;
+        padding-bottom: 5rem !important;
+    }
+
+    /* Better typography on tablet */
+    .heading-lg {
+        font-size: clamp(2.25rem, 5vw, 3rem) !important;
+    }
+
+    /* Navbar adjustments for tablet */
+    .db-navbar__container {
+        height: 80px !important;
+    }
+
+    .db-navbar__title {
+        font-size: 1.125rem !important;
+    }
+
+    .db-navbar__logo {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+    }
+}
+
+/* ==========================================================================
+   5. DESKTOPS (1024px+)
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+    /* Desktop container padding */
+    .db-container {
+        padding: 0 3rem !important;
+    }
+
+    /* Show side indicators on desktop */
+    .db-hero__side-indicators {
+        display: flex !important;
+    }
+
+    /* Full hero layout on desktop */
+    .db-hero {
+        min-height: 100vh !important;
+        padding-top: 200px !important;
+    }
+
+    .db-hero__grid-layout {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4rem !important;
+        align-items: center !important;
+    }
+
+    .db-hero__title {
+        font-size: clamp(3rem, 5vw, 4.5rem) !important;
+    }
+
+    /* Desktop services layout */
+    .db-services__integrated-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4rem !important;
+    }
+
+    /* Desktop products - 3 columns */
+    .db-products__grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 2rem !important;
+    }
+
+    /* Desktop contact form */
+    .db-contact__grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4rem !important;
+    }
+
+    .db-contact__form-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Desktop partnership - 4 items */
+    .db-partnership__items {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 2.5rem !important;
+    }
+
+    /* Normal section padding on desktop */
+    .db-hero,
+    .db-services,
+    .db-about,
+    .db-products,
+    .db-stats,
+    .db-partnership,
+    .db-contact,
+    .db-education-shift {
+        padding-top: 8rem !important;
+        padding-bottom: 8rem !important;
+    }
+
+    /* Desktop navbar */
+    .db-navbar__container {
+        height: 100px !important;
+    }
+
+    .db-navbar__title {
+        font-size: 1.5rem !important;
+    }
+
+    .db-navbar__logo {
+        width: 3rem !important;
+        height: 3rem !important;
+    }
+
+    /* Show desktop nav properly */
+    .db-navbar__desktop {
+        display: flex !important;
+    }
+
+    .db-navbar__mobile-toggle {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   6. ULTRA-WIDE SCREENS (1440px+)
+   ========================================================================== */
+
+@media (min-width: 1440px) {
+    /* Max container width on ultra-wide */
+    .db-container {
+        max-width: 1400px !important;
+    }
+
+    /* Hero improvements on ultra-wide */
+    .db-hero__title {
+        font-size: clamp(4rem, 5vw, 5rem) !important;
+    }
+
+    /* Proper gap on ultra-wide screens */
+    .db-hero__grid-layout {
+        gap: 5rem !important;
+    }
+
+    .db-services__integrated-grid {
+        gap: 5rem !important;
+    }
+
+    /* Larger spacing between sections */
+    .db-hero,
+    .db-services,
+    .db-about,
+    .db-products,
+    .db-stats,
+    .db-partnership,
+    .db-contact,
+    .db-education-shift {
+        padding-top: 10rem !important;
+        padding-bottom: 10rem !important;
+    }
+}
+
+/* ==========================================================================
+   7. GLOBAL MOBILE-FIRST FIXES (All Breakpoints)
+   ========================================================================== */
+
+/* Prevent horizontal scrolling on all devices */
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw;
+}
+
+/* Ensure all sections properly constrain width */
+main, .site-main, #primary {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+/* Global fix for images - never overflow container */
+img, svg, video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* All text elements prevent overflow */
+p, h1, h2, h3, h4, h5, h6, span, label {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Forms responsive fix */
+form {
+    width: 100%;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+textarea,
+select {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 16px !important; /* Prevents iOS zoom */
+    padding: 0.75rem !important;
+    box-sizing: border-box !important;
+}
+
+/* Glass card responsive */
+.glass-card {
+    padding: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+    .glass-card {
+        padding: 2rem !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .glass-card {
+        padding: 2.5rem !important;
+    }
+}
+
+/* Pill buttons responsive */
+.pill-button {
+    min-height: 44px !important;
+    padding: 0.875rem 1.5rem !important;
+    font-size: 0.9375rem !important;
+}
+
+@media (min-width: 768px) {
+    .pill-button {
+        padding: 1rem 2.25rem !important;
+        font-size: 1rem !important;
+    }
+}
+
+/* Section spacing utilities */
+section {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Navbar fixes */
+.db-navbar {
+    width: 100%;
+    z-index: 1050;
+}
+
+/* Ensure proper stacking context for fixed elements */
+.db-navbar, 
+[class*="fixed"],
+[class*="sticky"] {
+    z-index: auto;
+}
+
+.db-navbar {
+    z-index: 1050 !important;
+}
+
+/* ==========================================================================
+   8. ANIMATION RESPONSIVENESS
+   ========================================================================== */
+
+/* Reduce animations on mobile for better performance */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+    * {
+        animation-duration: 0.5s !important;
+        transition-duration: 0.3s !important;
+    }
+
+    .animate-on-scroll {
+        animation: none !important;
+    }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   9. ACCESSIBILITY IMPROVEMENTS
+   ========================================================================== */
+
+/* Better focus states for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-primary) !important;
+    outline-offset: 2px !important;
+}
+
+/* Skip link accessibility */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    z-index: 9999;
+    border-radius: 0 0 4px 4px;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ==========================================================================
+   10. FINAL VALIDATION & PRODUCTION READY
+   ========================================================================== */
+
+/* Normalize all defaults */
+* {
+    box-sizing: border-box;
+}
+
+/* Viewport sizing for modern browsers */
+html {
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#page, main {
+    flex: 1;
+}
+
+/* End of responsive fixes */

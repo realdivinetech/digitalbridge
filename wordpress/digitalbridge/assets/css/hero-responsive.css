@@ -1,0 +1,593 @@
+/* ==========================================================================
+   HERO SECTION - MOBILE RESPONSIVE AUDIT FIXES
+   Specific fixes for hero section visibility, overflow, and layout
+   ========================================================================== */
+
+/* ==========================================================================
+   1. HERO SECTION - MOBILE (All Phones: 320px - 640px)
+   ========================================================================== */
+
+@media (max-width: 640px) {
+    /* === CRITICAL: Hide side indicators completely on mobile === */
+    .db-hero__side-indicators {
+        display: none !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* === CRITICAL: Hide corner label on mobile === */
+    .db-hero__corner-label {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* === CRITICAL: Reposition orbital to prevent overflow === */
+    .db-hero__orbital {
+        position: absolute !important;
+        width: 120px !important;
+        height: 120px !important;
+        right: -50px !important;
+        bottom: 5% !important;
+        opacity: 0.4 !important;
+        z-index: 1 !important;
+    }
+
+    .db-hero__orbital-value {
+        font-size: 1.25rem !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em !important;
+    }
+
+    .db-hero__orbital-label {
+        font-size: 0.5rem !important;
+        letter-spacing: 0.1em !important;
+        font-weight: 700 !important;
+    }
+
+    /* === Hero container fixes === */
+    .db-hero {
+        position: relative !important;
+        overflow: hidden !important;
+        padding-top: 7rem !important;
+        padding-bottom: 3rem !important;
+        min-height: auto !important;
+    }
+
+    .db-hero__content {
+        overflow: hidden !important;
+    }
+
+    .db-hero__grid-layout {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* === Hero text section === */
+    .db-hero__text {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    .db-hero__badge {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        padding: 0.5rem 1rem !important;
+        margin-bottom: 1.5rem !important;
+        border: 1px solid rgba(238, 108, 77, 0.2) !important;
+        border-radius: 50px !important;
+        background: rgba(238, 108, 77, 0.03) !important;
+        font-size: 0.7rem !important;
+        letter-spacing: 0.15em !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+    }
+
+    .db-hero__badge-dot {
+        display: inline-block !important;
+        width: 1px !important;
+        height: 1px !important;
+        background: var(--color-primary) !important;
+        border-radius: 50% !important;
+    }
+
+    .db-hero__badge-text {
+        color: var(--color-primary) !important;
+        font-weight: 700 !important;
+    }
+
+    /* === Hero title responsive === */
+    .db-hero__title {
+        font-size: clamp(1.75rem, 8vw, 2.5rem) !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.04em !important;
+        line-height: 1.05 !important;
+        margin: 1rem 0 1.5rem 0 !important;
+        text-wrap: balance !important;
+        word-break: break-word !important;
+    }
+
+    .db-hero__title-underline {
+        position: relative !important;
+        display: inline !important;
+    }
+
+    .db-hero__title-accent {
+        position: relative !important;
+        display: inline !important;
+        font-style: italic !important;
+        color: var(--color-primary) !important;
+    }
+
+    /* === Hero description === */
+    .db-hero__description {
+        font-size: 0.95rem !important;
+        line-height: 1.6 !important;
+        color: var(--text-muted) !important;
+        margin-bottom: 2rem !important;
+        max-width: 100% !important;
+        word-break: break-word !important;
+    }
+
+    /* === Hero CTAs (buttons) === */
+    .db-hero__ctas {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+        width: 100% !important;
+        margin-top: 1rem !important;
+    }
+
+    .db-hero__cta-primary,
+    .db-hero__cta-secondary {
+        width: 100% !important;
+        padding: 1rem 1.5rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.5rem !important;
+        text-align: center !important;
+        font-size: 0.9375rem !important;
+        font-weight: 700 !important;
+        border-radius: 50px !important;
+        transition: all 0.3s ease !important;
+        cursor: pointer !important;
+        border: none !important;
+        text-decoration: none !important;
+    }
+
+    .db-hero__cta-primary {
+        background: var(--color-primary) !important;
+        color: white !important;
+        box-shadow: 0 10px 30px -10px rgba(238, 108, 77, 0.3) !important;
+    }
+
+    .db-hero__cta-primary:active {
+        transform: scale(0.95) !important;
+    }
+
+    .db-hero__cta-secondary {
+        background: transparent !important;
+        color: var(--text-primary) !important;
+        border: 1px solid var(--border-color) !important;
+    }
+
+    .db-hero__cta-arrow {
+        opacity: 0.6 !important;
+        transition: opacity 0.3s ease, transform 0.3s ease !important;
+    }
+
+    .db-hero__cta-primary:hover .db-hero__cta-arrow {
+        opacity: 1 !important;
+        transform: translateX(2px) !important;
+    }
+
+    /* === Hero visual section === */
+    .db-hero__visual {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    /* === Hero image wrapper === */
+    .db-hero__image-wrapper,
+    .reveal-image {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: 350px !important;
+        border-radius: 2rem !important;
+        overflow: hidden !important;
+    }
+
+    .db-hero__image-card {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1.25 !important;
+        border-radius: 2rem !important;
+        overflow: hidden !important;
+    }
+
+    .db-hero__image {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+    }
+
+    .db-hero__image-overlay {
+        position: absolute !important;
+        inset: 0 !important;
+        background: linear-gradient(
+            135deg,
+            rgba(13, 13, 13, 0.4) 0%,
+            rgba(13, 13, 13, 0.1) 100%
+        ) !important;
+        z-index: 1 !important;
+    }
+
+    /* === HUD Card on image === */
+    .db-hero__hud {
+        position: absolute !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        right: 1rem !important;
+        background: rgba(255, 255, 255, 0.9) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.4) !important;
+        border-radius: 1.25rem !important;
+        padding: 0.75rem !important;
+        z-index: 10 !important;
+        max-width: calc(100% - 2rem) !important;
+    }
+
+    .db-hero__hud-caption {
+        font-family: var(--font-mono) !important;
+        font-size: 0.65rem !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.15em !important;
+        color: var(--color-primary) !important;
+        margin-bottom: 0.5rem !important;
+        display: block !important;
+    }
+
+    .db-hero__hud-dots {
+        display: flex !important;
+        gap: 0.4rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .db-hero__hud-dot {
+        display: inline-block !important;
+        width: 1px !important;
+        height: 1px !important;
+        border-radius: 50% !important;
+    }
+
+    .db-hero__hud-dot--active {
+        background: var(--color-primary) !important;
+        animation: pulse 2s ease-in-out infinite !important;
+    }
+
+    .db-hero__hud-dot--inactive {
+        background: var(--color-primary) !important;
+        opacity: 0.2 !important;
+    }
+
+    .db-hero__hud-text {
+        font-size: 0.75rem !important;
+        line-height: 1.4 !important;
+        color: var(--text-muted) !important;
+        word-break: break-word !important;
+    }
+
+    /* === Hero bottom bar (creators) === */
+    .db-hero__bottom-bar {
+        position: absolute !important;
+        bottom: 1rem !important;
+        left: 1rem !important;
+        right: 1rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        z-index: 10 !important;
+        max-width: calc(100% - 2rem) !important;
+    }
+
+    .db-hero__creators {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.75rem !important;
+    }
+
+    .db-hero__creators-avatars {
+        display: flex !important;
+        gap: -0.5rem !important;
+        position: relative !important;
+    }
+
+    .db-hero__creators-avatar {
+        width: 2rem !important;
+        height: 2rem !important;
+        border-radius: 50% !important;
+        background: linear-gradient(135deg, var(--color-primary), var(--color-primary) 30%) !important;
+        border: 2px solid rgba(255, 255, 255, 0.8) !important;
+        position: relative !important;
+    }
+
+    .db-hero__creators-avatar:not(:first-child) {
+        margin-left: -0.5rem !important;
+    }
+
+    .db-hero__creators-info {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.2rem !important;
+    }
+
+    .db-hero__creators-count {
+        font-size: 0.75rem !important;
+        font-weight: 800 !important;
+        color: white !important;
+    }
+
+    .db-hero__creators-label {
+        font-size: 0.6rem !important;
+        color: rgba(255, 255, 255, 0.6) !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.1em !important;
+        font-weight: 700 !important;
+    }
+
+    .db-hero__arrow-btn {
+        width: 2rem !important;
+        height: 2rem !important;
+        border-radius: 50% !important;
+        background: rgba(255, 255, 255, 0.2) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: white !important;
+        cursor: pointer !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .db-hero__arrow-btn:hover {
+        background: rgba(255, 255, 255, 0.3) !important;
+        transform: translateY(-2px) !important;
+    }
+}
+
+/* ==========================================================================
+   2. HERO SECTION - TABLET (641px - 1023px)
+   ========================================================================== */
+
+@media (min-width: 641px) and (max-width: 1023px) {
+    /* Still hide indicators on tablet */
+    .db-hero__side-indicators {
+        display: none !important;
+    }
+
+    .db-hero__corner-label {
+        display: none !important;
+    }
+
+    /* Hero layout for tablet */
+    .db-hero {
+        padding-top: 6rem !important;
+        padding-bottom: 4rem !important;
+    }
+
+    .db-hero__grid-layout {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 3rem !important;
+        align-items: center !important;
+    }
+
+    .db-hero__title {
+        font-size: clamp(2.25rem, 6vw, 3.25rem) !important;
+    }
+
+    .db-hero__description {
+        font-size: 1rem !important;
+        line-height: 1.6 !important;
+    }
+
+    .db-hero__ctas {
+        flex-direction: row !important;
+        gap: 1rem !important;
+    }
+
+    .db-hero__cta-primary,
+    .db-hero__cta-secondary {
+        width: auto !important;
+        padding: 0.875rem 2rem !important;
+    }
+
+    .db-hero__image-card {
+        aspect-ratio: 3 / 4 !important;
+    }
+
+    .db-hero__orbital {
+        display: flex !important;
+        width: 150px !important;
+        height: 150px !important;
+    }
+}
+
+/* ==========================================================================
+   3. HERO SECTION - DESKTOP (1024px+)
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+    /* Show indicators on desktop */
+    .db-hero__side-indicators {
+        display: flex !important;
+        flex-direction: column !important;
+        position: absolute !important;
+        left: 2% !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        gap: 3rem !important;
+        z-index: 5 !important;
+    }
+
+    .db-hero__side-indicator {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.75rem !important;
+    }
+
+    .db-hero__side-text {
+        font-family: var(--font-mono) !important;
+        font-size: 0.65rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.2em !important;
+        text-transform: uppercase !important;
+        color: var(--text-muted) !important;
+        writing-mode: vertical-rl !important;
+        transform: rotate(180deg) !important;
+        white-space: nowrap !important;
+    }
+
+    .db-hero__side-dot {
+        width: 6px !important;
+        height: 6px !important;
+        background: var(--color-primary) !important;
+        border-radius: 50% !important;
+    }
+
+    .db-hero__side-dot--ping {
+        animation: pingDot 1.5s ease-in-out infinite !important;
+    }
+
+    /* Show corner label on desktop */
+    .db-hero__corner-label {
+        position: absolute !important;
+        bottom: 2rem !important;
+        left: 2% !important;
+        z-index: 5 !important;
+    }
+
+    .db-hero__corner-text {
+        font-family: var(--font-mono) !important;
+        font-size: 0.65rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.2em !important;
+        text-transform: uppercase !important;
+        color: var(--text-muted) !important;
+    }
+
+    /* Hero layout for desktop */
+    .db-hero {
+        min-height: 100vh !important;
+        padding-top: 200px !important;
+        padding-bottom: 5rem !important;
+    }
+
+    .db-hero__grid-layout {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4rem !important;
+        align-items: center !important;
+    }
+
+    .db-hero__title {
+        font-size: clamp(3rem, 5vw, 4.5rem) !important;
+    }
+
+    .db-hero__description {
+        font-size: 1.125rem !important;
+        line-height: 1.7 !important;
+    }
+
+    .db-hero__ctas {
+        flex-direction: row !important;
+        gap: 1.5rem !important;
+    }
+
+    .db-hero__cta-primary,
+    .db-hero__cta-secondary {
+        width: auto !important;
+        padding: 1rem 2.5rem !important;
+        font-size: 1rem !important;
+    }
+
+    .db-hero__orbital {
+        display: flex !important;
+        width: 200px !important;
+        height: 200px !important;
+        right: -80px !important;
+        opacity: 0.8 !important;
+    }
+
+    .db-hero__orbital-value {
+        font-size: 2.25rem !important;
+    }
+
+    .db-hero__orbital-label {
+        font-size: 0.75rem !important;
+    }
+}
+
+/* ==========================================================================
+   4. KEYFRAME ANIMATIONS
+   ========================================================================== */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes pingDot {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    75%, 100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   5. DARK MODE HERO FIXES
+   ========================================================================== */
+
+:where(.dark) .db-hero__hud {
+    background: rgba(13, 13, 13, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+:where(.dark) .db-hero__hud-text {
+    color: var(--text-secondary) !important;
+}
+
+:where(.dark) .db-hero__hud-caption {
+    color: var(--color-primary) !important;
+}
+
+:where(.dark) .db-hero__title {
+    color: var(--text-primary) !important;
+}
+
+:where(.dark) .db-hero__description {
+    color: var(--text-secondary) !important;
+}
+
+/* End of hero responsive fixes */

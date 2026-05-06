@@ -1,0 +1,352 @@
+/* ==========================================================================
+   PERFORMANCE & SCROLL OPTIMIZATION FIXES
+   WordPress DigitalBridge Theme
+   Fixes scroll jank, animation performance, and responsive issues
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CRITICAL: Fix transition: all to specific properties
+   ========================================================================== */
+
+/* Glass card - specific transitions only */
+.glass-card {
+    transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: transform, box-shadow;
+}
+
+.glass-card:hover {
+    will-change: transform, box-shadow;
+}
+
+/* Buttons and clickable elements */
+button, .btn, [class*="btn"], a[class*="cta"] {
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                color 0.3s ease !important;
+}
+
+button:hover, .btn:hover {
+    will-change: transform;
+}
+
+/* Links */
+a:not([class]) {
+    transition: color 0.3s ease !important;
+}
+
+/* Nav elements */
+.db-navbar, .navbar {
+    transition: background-color 0.3s ease,
+                box-shadow 0.3s ease,
+                top 0.3s ease !important;
+}
+
+.db-navbar__link, .nav-link {
+    transition: color 0.3s ease,
+                background-color 0.3s ease !important;
+}
+
+/* Form elements */
+input, textarea, select {
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.3s ease !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+}
+
+/* Remove generic transition: all declarations */
+[class*="card"]:not(.glass-card),
+[class*="container"],
+[class*="section"],
+[class*="hero"],
+[class*="feature"] {
+    transition: none !important;
+}
+
+/* ==========================================================================
+   2. OPTIMIZE WILL-CHANGE USAGE
+   ========================================================================== */
+
+/* Only use will-change on elements that actually animate on hover */
+button:hover,
+.btn:hover,
+[class*="cta"]:hover,
+a[class*="btn"]:hover {
+    will-change: transform, box-shadow;
+}
+
+/* Remove will-change from static elements */
+.db-container,
+.db-section,
+section {
+    will-change: auto !important;
+}
+
+/* ==========================================================================
+   3. MOBILE OPTIMIZATIONS - REDUCE ANIMATIONS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    /* Disable heavy animations on mobile */
+    .animate-on-scroll {
+        animation: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+
+    /* Simplify button transitions on mobile */
+    button, .btn, [class*="btn"] {
+        transition: none !important;
+        will-change: auto !important;
+    }
+
+    /* Remove will-change globally on mobile */
+    * {
+        will-change: auto !important;
+    }
+
+    /* Restore only for essential interactive elements */
+    button:active,
+    .btn:active,
+    input:focus,
+    textarea:focus {
+        transition: transform 0.2s ease !important;
+        will-change: transform !important;
+    }
+
+    /* Simplify card transitions */
+    .glass-card {
+        transition: background-color 0.2s ease !important;
+    }
+
+    .glass-card:hover {
+        will-change: auto !important;
+        transform: none !important;
+    }
+
+    /* Disable smooth scroll behavior on mobile for snap scrolling */
+    html {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==========================================================================
+   4. TABLET OPTIMIZATIONS
+   ========================================================================== */
+
+@media (min-width: 769px) and (max-width: 1023px) {
+    /* Reduce animation intensity on tablet */
+    .glass-card {
+        transition: background-color 0.3s ease,
+                    box-shadow 0.3s ease,
+                    transform 0.3s ease !important;
+    }
+
+    /* Optimize will-change on tablet */
+    * {
+        will-change: auto !important;
+    }
+}
+
+/* ==========================================================================
+   5. DESKTOP OPTIMIZATIONS
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+    /* Enable full animations on desktop */
+    .animate-on-scroll {
+        transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        will-change: opacity, transform;
+    }
+
+    /* Full glass card animations */
+    .glass-card {
+        transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+}
+
+/* ==========================================================================
+   6. REDUCE MOTION SUPPORT
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        will-change: auto !important;
+    }
+}
+
+/* ==========================================================================
+   7. CONTAIN LAYOUT FOR BETTER PERFORMANCE
+   ========================================================================== */
+
+.db-section,
+[class*="section"],
+.db-container,
+[class*="card"] {
+    contain: layout style paint;
+}
+
+.animate-on-scroll {
+    contain: content;
+}
+
+/* ==========================================================================
+   8. CRITICAL RESPONSIVE FIXES
+   ========================================================================== */
+
+/* Ultra-small phones (320px - 375px) */
+@media (max-width: 375px) {
+    body, html {
+        font-size: 15px;
+    }
+
+    [class*="heading-"] {
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .db-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    [class*="btn"],
+    button,
+    input,
+    textarea {
+        font-size: 16px !important; /* Prevents iOS zoom */
+        min-height: 44px !important;
+        min-width: 44px !important;
+    }
+}
+
+/* Small phones (376px - 480px) */
+@media (min-width: 376px) and (max-width: 480px) {
+    .db-container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    [class*="grid"] {
+        gap: 1rem !important;
+    }
+
+    /* Stack elements on small phones */
+    .flex-row {
+        flex-direction: column !important;
+    }
+}
+
+/* Large phones (481px - 640px) */
+@media (min-width: 481px) and (max-width: 640px) {
+    .db-container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    [class*="grid-cols-2"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Tablets (641px - 1023px) */
+@media (min-width: 641px) and (max-width: 1023px) {
+    .db-container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    /* Allow 2-column layouts on tablet */
+    [class*="grid-cols-3"],
+    [class*="grid-cols-4"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+    .db-container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Allow full grid layouts */
+    [class*="grid-cols-2"],
+    [class*="grid-cols-3"],
+    [class*="grid-cols-4"] {
+        grid-template-columns: auto !important;
+    }
+}
+
+/* Large desktop (1440px+) */
+@media (min-width: 1440px) {
+    .db-container {
+        max-width: 1600px;
+    }
+}
+
+/* ==========================================================================
+   9. SMOOTH SCROLL WITH PERFORMANCE
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+    /* Use GPU for scroll transformations */
+    transform: translate3d(0, 0, 0);
+}
+
+/* Prevent layout thrashing on scroll */
+body {
+    overscroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Custom scrollbar for performance */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   10. FONT SMOOTHING
+   ========================================================================== */
+
+body, html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* ==========================================================================
+   END PERFORMANCE FIXES
+   ========================================================================== */

@@ -88,6 +88,9 @@ function digitalbridge_enqueue_scripts() {
     /* Main stylesheets */
     wp_enqueue_style( 'digitalbridge-style', DIGITALBRIDGE_URI . '/assets/css/style.css', array(), DIGITALBRIDGE_VERSION );
     wp_enqueue_style( 'digitalbridge-overrides', DIGITALBRIDGE_URI . '/assets/css/overrides.css', array( 'digitalbridge-style' ), DIGITALBRIDGE_VERSION . '-final' );
+    wp_enqueue_style( 'digitalbridge-performance-fixes', DIGITALBRIDGE_URI . '/assets/css/performance-fixes.css', array( 'digitalbridge-overrides' ), DIGITALBRIDGE_VERSION . '-perf' );
+    wp_enqueue_style( 'digitalbridge-sections-responsive', DIGITALBRIDGE_URI . '/assets/css/sections-responsive.css', array( 'digitalbridge-performance-fixes' ), DIGITALBRIDGE_VERSION . '-sect-resp' );
+    wp_enqueue_style( 'digitalbridge-navbar-hero-spacing', DIGITALBRIDGE_URI . '/assets/css/navbar-hero-spacing.css', array( 'digitalbridge-sections-responsive' ), DIGITALBRIDGE_VERSION . '-navbar-hero' );
 
     /* Dynamic CSS from Customizer */
     wp_add_inline_style( 'digitalbridge-style', digitalbridge_generate_custom_css() );

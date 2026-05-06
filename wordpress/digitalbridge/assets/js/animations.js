@@ -93,6 +93,20 @@ var DBAnimations = (function() {
 			return;
 		}
 
+		// PERFORMANCE FIX: Disable animations on mobile devices (≤ 768px)
+		var isMobile = window.innerWidth <= 768;
+		if (isMobile) {
+			// On mobile, show all elements immediately without animation
+			var els = document.querySelectorAll(defaults.selector);
+			els.forEach(function(el) {
+				el.classList.add(defaults.visibleClass);
+				el.style.opacity = '1';
+				el.style.transform = 'none';
+			});
+			initialized = true;
+			return;
+		}
+
 		var settings = getSettings();
 		initMagnetic();
 		if (!settings.enabled) {
