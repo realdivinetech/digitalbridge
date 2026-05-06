@@ -8715,9 +8715,10 @@ body, html {
    35. Philosophy/Values Grid
    ========================================================================== */
 .db-philosophy {
-	padding: 6rem 0;
+	padding: 4rem 0;
 	background: var(--color-white);
 	transition: background-color var(--transition-normal);
+	overflow: hidden;
 }
 
 :where(.dark) .db-philosophy {
@@ -8744,13 +8745,20 @@ body, html {
 
 .db-philosophy__grid {
 	display: grid;
-	gap: 5rem;
+	gap: 3rem;
 	align-items: center;
+}
+
+@media(min-width:640px) {
+	.db-philosophy__grid {
+		gap: 4rem;
+	}
 }
 
 @media(min-width:1024px) {
 	.db-philosophy__grid {
 		grid-template-columns: repeat(2, 1fr);
+		gap: 5rem;
 	}
 }
 
@@ -8781,8 +8789,13 @@ body, html {
 
 .db-philosophy__values {
 	display: grid;
-	grid-template-columns: repeat(2, 1fr);
 	gap: 2rem;
+}
+
+@media(min-width:640px) {
+	.db-philosophy__values {
+		grid-template-columns: repeat(2, 1fr);
+	}
 }
 
 .db-philosophy__value {
@@ -8831,6 +8844,8 @@ body, html {
 	border-radius: 3rem;
 	overflow: hidden;
 	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+	max-width: 100%;
+	height: auto;
 }
 
 .db-philosophy__image-wrapper img {
@@ -8849,6 +8864,28 @@ body, html {
 	color: var(--color-white);
 	box-shadow: 0 1rem 1.5rem -0.5rem rgba(238, 108, 77, 0.1);
 	display: none;
+}
+
+@media(min-width:768px) {
+	.db-philosophy__experience-badge {
+		display: block;
+	}
+}
+
+/* Adjust badge size on smaller screens to prevent overflow */
+@media(max-width:480px) {
+	.db-philosophy__experience-badge {
+		padding: 1.5rem;
+		border-radius: 1rem;
+		bottom: -1rem;
+		left: -1rem;
+	}
+	.db-philosophy__experience-value {
+		font-size: 1.5rem;
+	}
+	.db-philosophy__experience-label {
+		font-size: 0.65rem;
+	}
 }
 
 @media(min-width:768px) {

@@ -1,202 +1,291 @@
-/* ================================================================
-   DIGITALBRIDGE - CLEAN RESPONSIVE OVERRIDES
-   Essential fixes only - Minimal CSS for performance
-   ================================================================ */
+/* ==========================================================================
+   DIGITALBRIDGE MASTER STABILIZATION OVERRIDES
+   Version: 3.0.0 (Consolidated & Production-Ready)
+   Resolves: CSS Wars, Section Visibility, Mobile Navigation, Hero Spacing
+   ========================================================================== */
 
-/* Prevent horizontal overflow */
+/* ==========================================================================
+   1. GLOBAL VISIBILITY & PERFORMANCE (Fixes "White Space" Bug)
+   ========================================================================== */
+
+/* Force all sections to be visible by default to prevent "White Spaces" */
+.animate-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    transition: opacity 0.6s ease, transform 0.6s ease !important;
+}
+
+/* Re-enable animations ONLY if JS successfully adds is-visible */
+.js-active .animate-on-scroll:not(.is-visible) {
+    opacity: 0 !important;
+    transform: translateY(20px) !important;
+}
+
+.js-active .animate-on-scroll.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Prevent horizontal overflow globally */
 html, body {
     overflow-x: hidden !important;
-    width: 100%;
     max-width: 100vw;
 }
 
-/* Admin bar fix */
-.admin-bar .db-navbar {
-    top: 32px !important;
+/* ==========================================================================
+   2. MORPHED PILL NAVIGATION (Matches Screenshots)
+   ========================================================================== */
+
+/* Navbar Initial State - Transparent & Wide */
+.db-navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100% !important;
+    z-index: 99999 !important;
+    background: transparent !important;
+    padding: 2.5rem 0 !important; /* Increased to move it away from the very top */
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    border: none !important;
 }
 
-@media (max-width: 782px) {
-    .admin-bar .db-navbar {
-        top: 46px !important;
-    }
+.db-navbar__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
 }
 
-/* ================================================================
-   MOBILE RESPONSIVE FIXES (max-width: 768px)
-   ================================================================ */
+/* Scrolled State - Premium Floating Pill */
+.db-navbar.scrolled {
+    top: 1.5rem !important; /* Fixed offset from top */
+    width: calc(100% - 4rem) !important;
+    max-width: 1200px !important;
+    padding: 0.65rem 0 !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(25px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 100px !important;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important; /* Centering with transform for smoother animation */
+    margin: 0 !important;
+}
 
 @media (max-width: 768px) {
-    /* Grid collapse to 1 column */
-    [class*="__grid"],
-    .grid-cols-2,
-    .grid-cols-3,
-    .grid-cols-4 {
-        grid-template-columns: 1fr !important;
+    .db-navbar {
+        padding: 1.5rem 0 !important;
     }
-
-    /* Container padding */
-    .db-container {
-        padding-left: 1.25rem !important;
-        padding-right: 1.25rem !important;
-    }
-
-    /* Hero critical fixes */
-    .db-hero__side-indicators {
-        display: none !important;
-    }
-
-    .db-hero__orbital {
-        width: 100px !important;
-        height: 100px !important;
-        right: -80px !important;
-    }
-
-    /* Stack CTA buttons */
-    .db-hero__ctas {
-        flex-direction: column !important;
-        gap: 1rem !important;
-    }
-
-    .db-hero__cta-primary,
-    .db-hero__cta-secondary {
-        width: 100% !important;
-    }
-
-    /* Form optimization */
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="search"],
-    textarea,
-    select {
-        font-size: 16px !important;
-    }
-
-    /* Touch targets minimum 44px */
-    button,
-    a.btn,
-    .db-btn,
-    [class*="cta"] {
-        min-height: 44px !important;
-        min-width: 44px !important;
+    
+    .db-navbar.scrolled {
+        width: 92% !important;
+        top: 1rem !important;
+        padding: 0.5rem 0 !important;
     }
 }
 
-/* Hero Title & Description Stabilization */
+/* Navbar Links Visibility Fix */
+.db-navbar__links {
+    display: flex !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Logo & Brand Scaling */
+.db-navbar__logo-img {
+    max-height: 40px !important;
+    width: auto !important;
+}
+
+.db-navbar__title {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.02em !important;
+}
+
+.db-navbar__logo {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 1.25rem !important;
+}
+
+/* ==========================================================================
+   3. HERO STABILIZATION (Fixes "Wide Space" & Title Clipping)
+   ========================================================================== */
+
+.db-hero {
+    position: relative !important;
+    padding-top: 240px !important; /* Increased space to prevent overlap */
+    padding-bottom: 6rem !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: visible !important; /* Prevent title clipping */
+}
+
+@media (max-width: 768px) {
+    .db-hero {
+        padding-top: 160px !important;
+        min-height: auto !important;
+    }
+}
+
+/* Fluid Hero Typography */
 .db-hero__title {
-    font-size: clamp(3rem, 6vw, 4.5rem) !important;
-    line-height: 1.1 !important;
-    color: #0d0d0d !important;
-    margin-bottom: 2rem !important;
+    font-size: clamp(2.5rem, 8vw, 4.25rem) !important;
+    line-height: 1.05 !important;
     font-weight: 800 !important;
     letter-spacing: -0.04em !important;
+    margin-bottom: 2rem !important;
+    color: #1a1a1a !important;
+}
+
+.db-hero__badge {
+    margin-bottom: 2.5rem !important;
 }
 
 .db-hero__description {
     font-size: clamp(1.1rem, 2vw, 1.25rem) !important;
     line-height: 1.6 !important;
-    max-width: 65ch !important;
-    margin-bottom: 3rem !important;
+    max-width: 60ch !important;
+    margin-bottom: 2.5rem !important;
+    color: #4a4a4a !important;
 }
 
-/* Z-index fixes */
-.db-hero__orbital {
-    z-index: 5 !important;
+/* ==========================================================================
+   4. UNIVERSAL SECTION RESPONSIVENESS & GRIDS
+   ========================================================================== */
+
+/* Section Specific Backgrounds for Visibility */
+.db-pillars {
+    background-color: #f8fafc !important; /* Subtle gray to make glass cards pop */
 }
 
-/* Glass card transitions - smooth */
-.glass-card {
-    transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+:where(.dark) .db-pillars {
+    background-color: #0f172a !important;
 }
 
-.glass-card:hover {
-    transform: translateY(-8px) !important;
+/* Consistent Vertical Rhythm */
+section, 
+.db-section,
+[class*="db-"][class*="section"] {
+    padding-top: 9rem !important;
+    padding-bottom: 9rem !important;
 }
 
-/* Dark mode text visibility */
-.dark h1, .dark h2, .dark h3,
-.dark p, .dark span, .dark a {
+@media (max-width: 768px) {
+    section, 
+    .db-section,
+    [class*="db-"][class*="section"] {
+        padding-top: 5rem !important;
+        padding-bottom: 5rem !important;
+    }
+}
+
+/* Force Grid Stacking */
+[class*="grid-layout"],
+[class*="__grid"],
+.db-pillars__grid {
+    display: grid !important;
+    gap: 2.5rem !important;
+}
+
+@media (max-width: 768px) {
+    [class*="grid-layout"],
+    [class*="__grid"],
+    [class*="grid-cols-"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    [class*="grid-layout"],
+    [class*="__grid"],
+    .grid-cols-3,
+    .grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ==========================================================================
+   5. DARK MODE STABILIZATION
+   ========================================================================== */
+
+:where(.dark) .db-hero__title {
     color: #ffffff !important;
 }
 
-/* ================================================================
-   WHY CHOOSE US SECTION - Enhanced Mobile
-   ================================================================ */
-
-@media (max-width: 768px) {
-    .db-why-choose-us {
-        padding-top: 3.5rem !important;
-        padding-bottom: 3.5rem !important;
-    }
-
-    .db-why-choose-us__grid {
-        grid-template-columns: 1fr !important;
-        gap: 2.5rem !important;
-    }
-
-    .db-why-choose-us__text {
-        margin-bottom: 2rem;
-    }
-
-    .db-why-choose-us__cards {
-        grid-template-columns: 1fr !important;
-        gap: 1.25rem !important;
-    }
-
-    .db-why-choose-us__card {
-        padding: 1.5rem !important;
-    }
+:where(.dark) .db-hero__description {
+    color: rgba(255, 255, 255, 0.7) !important;
 }
 
-/* ================================================================
-   STATS/VISION SECTION - Enhanced Mobile
-   ================================================================ */
-
-@media (max-width: 768px) {
-    .db-stats {
-        padding-top: 3rem !important;
-        padding-bottom: 3rem !important;
-    }
-
-    .db-stats__header {
-        margin-bottom: 3rem !important;
-    }
-
-    .db-stats__commitments {
-        grid-template-columns: 1fr !important;
-        gap: 1.5rem !important;
-    }
-
-    .db-stats__commitment {
-        padding: 1.25rem !important;
-    }
-
-    .db-stats__commitment-icon {
-        width: 2.5rem !important;
-        height: 2.5rem !important;
-        margin-bottom: 1rem !important;
-    }
-
-    .db-stats__commitment-text {
-        font-size: 0.95rem !important;
-        line-height: 1.5 !important;
-    }
-
-    .db-stats__footer {
-        margin-top: 3rem !important;
-        padding: 2rem !important;
-        background: rgba(238, 108, 77, 0.05) !important;
-        border-radius: 1.5rem !important;
-    }
-
-    .db-stats__footer-text {
-        font-size: 0.9rem !important;
-        line-height: 1.6 !important;
-    }
+:where(.dark) .db-navbar.scrolled {
+    background: rgba(15, 23, 42, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
 }
 
-/* ================================================================
-   END OVERRIDES
-   ================================================================ */
+:where(.dark) .db-navbar.scrolled .db-navbar__title,
+:where(.dark) .db-navbar__hamburger {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   6. IMPACT VISION / OUR VISION STABILIZATION
+   ========================================================================== */
+
+.db-stats {
+    background-color: #0f172a !important; /* Deep Premium Slate */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(238, 108, 77, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(238, 108, 77, 0.08) 0px, transparent 50%) !important;
+    color: #ffffff !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.db-stats .db-container {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.db-stats .caption-mono {
+    color: #ee6c4d !important; /* Force primary color for caption */
+    opacity: 1 !important;
+    font-weight: 700 !important;
+}
+
+.db-stats .heading-lg,
+.db-stats .heading-lg span {
+    color: #ffffff !important;
+}
+
+.db-stats__commitment {
+    background: rgba(255, 255, 255, 0.04) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 2rem !important;
+    border-radius: 1.5rem !important;
+}
+
+.db-stats__commitment-text {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 1.1rem !important;
+    margin: 0 !important;
+}
+
+.db-stats__footer-text {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 1.15rem !important;
+    max-width: 800px !important;
+    margin: 4rem auto 0 !important;
+    text-align: center !important;
+}
+
+/* ==========================================================================
+   END MASTER STABILIZATION
+   ========================================================================== */
