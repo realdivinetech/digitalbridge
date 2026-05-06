@@ -671,44 +671,32 @@ body {
 /* ==========================================================================
    5. Typography Utilities
    ========================================================================== */
+/* 5. Typography Utilities - Consolidated & Fluid */
 .heading-xl {
 	font-family: var(--font-display);
-	font-size: clamp(2.25rem, 6vw, 3.5rem);
-	font-weight: 700;
+	font-size: clamp(2.5rem, 8vw, 5rem);
+	font-weight: 800;
 	letter-spacing: -0.04em;
+	line-height: 0.95;
+	text-wrap: balance;
+	color: var(--text-primary);
+}
+
+.heading-lg {
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 5vw, 3.5rem);
+	font-weight: 800;
+	letter-spacing: -0.03em;
 	line-height: 1.05;
 	text-wrap: balance;
 	color: var(--text-primary);
 }
 
-@media(min-width:768px) {
-	.heading-xl {
-		font-size: clamp(3rem, 5vw, 4.5rem);
-		line-height: 1.0;
-	}
-}
-
-@media(min-width:1024px) {
-	.heading-xl {
-		font-size: clamp(2rem, 3.5vw, 3rem);
-		line-height: 1.0;
-	}
-}
-
-.heading-lg {
+.heading-md {
 	font-family: var(--font-display);
-	font-size: clamp(2rem, 4vw, 2.75rem);
+	font-size: clamp(1.5rem, 4vw, 2.25rem);
 	font-weight: 700;
-	letter-spacing: -0.03em;
-	line-height: 1.1;
-	text-wrap: balance;
-	color: var(--text-primary);
-}
-
-@media(min-width:768px) {
-	.heading-lg {
-		font-size: 4.5rem;
-	}
+	line-height: 1.2;
 }
 
 .caption-mono {
@@ -12778,85 +12766,6 @@ button.db-partnership__cta:hover,
 	/* ==========================================================================
     18. ONE-PAGE — Education Shift
    ========================================================================== */
-	.db-education-shift {
-		padding: var(--section-padding) 0;
-		position: relative;
-	}
-
-	.db-education-shift__header {
-		text-align: center;
-		max-width: 48rem;
-		margin: 0 auto 4rem;
-	}
-
-	.db-education-shift__header .heading-lg {
-		margin-bottom: 1.5rem;
-	}
-
-	.db-education-shift__desc {
-		font-size: 1.125rem;
-		line-height: 1.75;
-		color: var(--text-secondary);
-		max-width: 36rem;
-		margin: 0 auto;
-	}
-
-	.db-education-shift__stats {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 2rem;
-		margin-bottom: 3rem;
-	}
-
-	.db-education-shift__stat {
-		padding: 2.5rem 2rem;
-		border-radius: var(--radius-xl);
-		text-align: center;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.75rem;
-		transition: var(--transition-smooth);
-	}
-
-	.db-education-shift__stat:hover {
-		transform: translateY(-4px);
-		box-shadow: var(--shadow-premium);
-	}
-
-	.db-education-shift__stat-value {
-		font-family: var(--font-display);
-		font-size: clamp(2.5rem, 5vw, 4rem);
-		font-weight: 800;
-		color: var(--color-primary);
-		line-height: 1;
-		letter-spacing: -0.03em;
-	}
-
-	.db-education-shift__stat-label {
-		font-size: 0.9375rem;
-		color: var(--text-secondary);
-		line-height: 1.5;
-		max-width: 16rem;
-	}
-
-	.db-education-shift__closing {
-		font-size: 1.125rem;
-		line-height: 1.75;
-		color: var(--text-secondary);
-		max-width: 40rem;
-		margin: 0 auto;
-		font-style: italic;
-		border-left: 3px solid var(--color-primary);
-		padding-left: 1.5rem;
-	}
-
-	@media (max-width: 768px) {
-		.db-education-shift__stats {
-			grid-template-columns: 1fr;
-			gap: 1.25rem;
-		}
-	}
 
 	/* ==========================================================================
     19. ONE-PAGE — Core Pillars
@@ -15978,141 +15887,113 @@ button.db-partnership__cta:hover,
 		position: relative;
 	}
 
+	/* ==========================================================================
+       18. ONE-PAGE — Education Shift (Consolidated)
+       ========================================================================== */
+	.db-education-shift {
+		padding: 8rem 0;
+		position: relative;
+		overflow: hidden;
+	}
+
 	.db-education-shift__grid {
 		display: grid;
-		grid-template-columns: 1.1fr 0.9fr;
-		gap: 4rem;
+		grid-template-columns: 1.4fr 0.6fr;
+		gap: 6rem;
 		align-items: center;
 	}
 
 	.db-education-shift__header {
-		margin-bottom: 4rem;
-	}
-
-	.db-education-shift__header .caption-mono {
-		color: var(--color-primary);
-		font-weight: 700;
-		letter-spacing: 0.15em;
-		display: block;
-		margin-bottom: 1.5rem;
-	}
-
-	.db-education-shift__header .heading-lg {
-		font-size: clamp(32px, 5vw, 60px);
-		line-height: 1.1;
-		font-weight: 800;
-		letter-spacing: -0.04em;
+		margin-bottom: 3.5rem;
 	}
 
 	.db-education-shift__curriculum-intro {
 		font-size: 1.125rem;
-		color: #666;
-		margin-bottom: 2rem;
+		color: var(--text-secondary);
+		margin-bottom: 2.5rem;
+		font-weight: 500;
 	}
 
 	.db-education-shift__curriculum-grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(3, 1fr);
 		gap: 2rem;
 		margin-bottom: 5rem;
 	}
 
-	@media (max-width: 1100px) {
-		.db-education-shift__curriculum-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (max-width: 768px) {
-		.db-education-shift__grid {
-			grid-template-columns: 1fr;
-			gap: 3rem;
-		}
-
-		.db-education-shift__curriculum-grid {
-			grid-template-columns: 1fr;
-			gap: 1.5rem;
-		}
-	}
-
 	.db-education-shift__curriculum-card {
-		padding: 2rem;
-		background: #f8fafc;
-		border-radius: 1.5rem;
-		border: 1px solid rgba(0, 0, 0, 0.03);
-		transition: all 0.4s ease;
+		padding: 2.5rem 2rem;
+		background: #ffffff;
+		border-radius: 2rem;
+		border: 1px solid rgba(0, 0, 0, 0.04);
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+		transition: var(--transition-smooth);
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
 	}
 
 	.db-education-shift__curriculum-card:hover {
-		background: #ffffff;
 		transform: translateY(-8px);
-		box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+		box-shadow: var(--shadow-premium);
 		border-color: rgba(238, 108, 77, 0.1);
 	}
 
 	.db-education-shift__curriculum-icon {
+		width: 3.5rem;
+		height: 3.5rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(238, 108, 77, 0.05);
+		border-radius: 1.25rem;
 		color: var(--color-primary);
-		margin-bottom: 1.5rem;
 	}
 
 	.db-education-shift__curriculum-text {
-		font-size: 1rem;
+		font-size: 1.0625rem;
 		font-weight: 700;
 		line-height: 1.4;
-		color: #1a1a1a;
+		color: var(--text-primary);
 	}
 
 	.db-education-shift__challenges {
-		background: #ffffff !important;
-		padding: 3.5rem !important;
-		border-radius: 2.5rem !important;
-		border: 1px solid rgba(238, 108, 77, 0.15) !important;
-		margin-bottom: 3rem;
-		box-shadow: 0 15px 40px rgba(238, 108, 77, 0.04) !important;
+		background: #ffffff;
+		padding: 4rem;
+		border-radius: 3rem;
+		border: 1px solid rgba(238, 108, 77, 0.1);
+		margin-bottom: 4rem;
+		box-shadow: 0 20px 50px rgba(238, 108, 77, 0.05);
 	}
 
 	.db-education-shift__challenges-title {
 		font-size: 1.5rem;
 		font-weight: 800;
 		margin-bottom: 2.5rem;
-		color: #1a1a1a;
+		color: var(--text-primary);
 		display: flex;
 		align-items: center;
-		gap: 1rem;
+		gap: 1.25rem;
 	}
 
 	.db-education-shift__challenges-title::before {
 		content: "";
-		display: inline-block;
-		width: 10px;
-		height: 10px;
-		background: #ef4444;
+		width: 12px;
+		height: 12px;
+		background: #ff4d4f;
 		border-radius: 50%;
+		flex-shrink: 0;
 	}
 
-	.db-education-shift__challenge-icon {
-		background: transparent !important;
-		color: #ef4444 !important;
-		opacity: 0.7;
-	}
-
-	.db-education-shift__challenge-text {
-		font-weight: 500;
-		color: #555 !important;
-	}
-
-	.db-education-shift__challenges-title {
-		font-size: 1.25rem;
-		font-weight: 800;
-		margin-bottom: 1.5rem;
-		color: #1a1a1a;
+	.db-education-shift__challenges-list {
+		display: grid;
+		gap: 1.5rem;
 	}
 
 	.db-education-shift__challenge-item {
 		display: flex;
 		align-items: flex-start;
-		gap: 1rem;
-		margin-bottom: 1rem;
+		gap: 1.25rem;
 	}
 
 	.db-education-shift__challenge-icon {
@@ -16122,50 +16003,51 @@ button.db-partnership__cta:hover,
 	}
 
 	.db-education-shift__challenge-text {
-		font-size: 1rem;
+		font-size: 1.125rem;
 		font-weight: 500;
-		color: #555;
+		color: var(--text-secondary);
+		line-height: 1.5;
 	}
 
 	.db-education-shift__closing-text {
-		font-size: 1.25rem;
+		font-size: 1.35rem;
 		line-height: 1.6;
-		color: #1a1a1a;
+		color: var(--text-primary);
 		font-weight: 700;
-		max-width: 540px;
+		border-left: 4px solid var(--color-primary);
+		padding-left: 2rem;
+		max-width: 600px;
 	}
 
 	.db-education-shift__img-wrapper {
-		border-radius: 4rem;
+		border-radius: 3rem;
 		overflow: hidden;
 		position: relative;
-		box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.15);
+		box-shadow: var(--shadow-premium);
 		aspect-ratio: 4/5;
-		background: #f8f9fa;
+		max-width: 460px;
+		max-height: 580px;
+		margin-left: auto;
 	}
 
 	.db-education-shift__img-wrapper img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		display: block;
+		transition: transform 0.8s ease;
 	}
 
-	.db-education-shift__img-overlay {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.18) 100%);
-		pointer-events: none;
+	.db-education-shift__img-wrapper:hover img {
+		transform: scale(1.05);
 	}
 
 	.db-education-shift__img-badge {
 		position: absolute;
-		top: 2rem;
-		right: 2rem;
-		left: auto;
+		top: 2.5rem;
+		right: 2.5rem;
 		background: #ffffff;
-		padding: 1.5rem 2rem;
-		border-radius: 5rem;
+		padding: 1.5rem 2.25rem;
+		border-radius: 10rem;
 		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
 		display: flex;
 		align-items: center;
@@ -16182,50 +16064,15 @@ button.db-partnership__cta:hover,
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-weight: 800;
+		font-size: 14px;
 	}
 
 	.db-education-shift__badge-text {
 		font-weight: 800;
 		font-size: 0.9375rem;
-		color: #1a1a1a;
-	}
-
-	.dark .db-education-shift {
-		background: #020617;
-	}
-
-	.dark .db-education-shift__header .heading-lg {
-		color: #fff;
-	}
-
-	.dark .db-education-shift__curriculum-card {
-		background: rgba(255, 255, 255, 0.03);
-		border-color: rgba(255, 255, 255, 0.05);
-	}
-
-	.dark .db-education-shift__curriculum-text {
-		color: #fff;
-	}
-
-	.dark .db-education-shift__challenges {
-		background: rgba(238, 108, 77, 0.05);
-	}
-
-	.dark .db-education-shift__challenges-title {
-		color: #fff;
-	}
-
-	.dark .db-education-shift__closing-text {
-		color: #fff;
-	}
-
-	.dark .db-education-shift__img-badge {
-		background: #1e293b;
-	}
-
-	.dark .db-education-shift__badge-text {
-		color: #fff;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--text-primary);
 	}
 
 	/* ================================================================
